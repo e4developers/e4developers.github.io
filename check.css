@@ -59,3 +59,8 @@
 @media (max-width: 420px) {
   .picks input { width: 46px; height: 46px; font-size: 16px; }
 }
+
+/* New York games (check-ny.js): Take 5 balls, NY Lotto balls and its bonus. */
+.ball.t5 { --b0: #D9E7FF; --b1: #4C8DFF; --b2: #1F5FD1; --b3: #0C3685; --bt: #fff; }
+.ball.nylb { --b0: #FFF0C2; --b1: #FFC23D; --b2: #D48A00; --b3: #8A5600; --bt: #1D1400; }
+.picks input.digit { width: 52px; border-radius: 14px; }
