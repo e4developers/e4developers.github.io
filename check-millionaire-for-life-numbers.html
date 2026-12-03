@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+/* Same device switch as drawwatch.html: Android gets the Play badge,
+   iPhone the App Store badge, desktop a QR code. */
+(function () {
+  var u = navigator.userAgent || "", d = "desktop";
+  if (/Android/i.test(u)) d = "android";
+  else if (/iPhone|iPad|iPod/i.test(u) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) d = "ios";
+  document.documentElement.setAttribute("data-device", d);
+})();
+</script>
+<title>Check your Millionaire for Life numbers: latest results and ticket checker | DrawWatch</title>
+<meta name="description" content="The latest Millionaire for Life winning numbers and Millionaire Ball, and a free checker: enter your numbers to see what they matched and won in the last 10 drawings.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://drawwatch.app/check-millionaire-for-life-numbers">
+<meta name="theme-color" content="#F5F5F2">
+<meta property="og:title" content="Check your Millionaire for Life numbers">
+<meta property="og:description" content="The latest Millionaire for Life winning numbers and Millionaire Ball, and a free checker: enter your numbers to see what they matched and won in the last 10 drawings.">
+<meta property="og:url" content="https://drawwatch.app/check-millionaire-for-life-numbers">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DrawWatch">
+<meta property="og:image" content="https://drawwatch.app/img/drawwatch/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/drawwatch/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Unbounded:wght@700&display=swap">
+<link rel="stylesheet" href="drawwatch.css">
+<link rel="stylesheet" href="check.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I check my Millionaire for Life numbers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each line has 5 numbers and a Millionaire Ball. Compare your 5 numbers with the 5 drawn, in any order, and your Millionaire Ball with the one drawn. You need at least 2 numbers, or 1 number and the Millionaire Ball, to win. You can also enter your numbers in the checker on this page, or scan the ticket with DrawWatch."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When is the Millionaire for Life drawing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every night at 11:15 PM Eastern."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the top prize pay?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Matching all 5 numbers and the Millionaire Ball pays $1,000,000 a year for life, or $18,000,000 as one cash payment. Matching the 5 numbers alone pays $100,000 a year for life, or $2,200,000 in cash. There are no add-ons or multipliers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does DrawWatch check a Millionaire for Life ticket?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Scan your ticket or type in the numbers. DrawWatch checks each line against every drawing the ticket covers and shows what each line won. It works for tickets from any state that sells Millionaire for Life. It's free, with no account."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="top-brand" href="drawwatch.html"><img src="img/drawwatch/icon-192.png" alt="" width="32" height="32">DrawWatch</a>
+    <nav aria-label="Site">
+      <a class="hide-sm" href="check-mega-millions-numbers">Mega Millions</a>
+      <a class="get" href="get?c=web_mfl_header">Get the app</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" data-game="millionaire">
+  <section class="check-hero">
+    <div class="wrap">
+      <h1>Check your Millionaire for Life numbers</h1>
+      <p class="lead">See the latest Millionaire for Life winning numbers, then enter the numbers on your ticket to see what they matched in the last 10 drawings. Millionaire for Life draws every night at 11:15 PM Eastern.</p>
+      <div class="check-grid">
+        <div class="box latest" id="latest">
+<!--dw:latest-->
+          <p class="when">Latest Millionaire for Life numbers</p>
+          <p>See the latest numbers in <a href="get?c=web_mfl_latest">the app</a>.</p>
+<!--/dw:latest-->
+        </div>
+        <div class="checker">
+          <h2>Did your numbers win?</h2>
+          <form id="checker" novalidate>
+            <div class="picks">
+              <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" data-pick aria-label="Number 1" required>
+              <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" data-pick aria-label="Number 2" required>
+              <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" data-pick aria-label="Number 3" required>
+              <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" data-pick aria-label="Number 4" required>
+              <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" data-pick aria-label="Number 5" required>
+              <span class="plus" aria-hidden="true">+</span>
+              <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" class="bonus" data-bonus aria-label="Millionaire Ball" required>
+            </div>
+            <p class="check-fine">5 numbers from 1 to 58, then the Millionaire Ball from 1 to 5.</p>
+            <button class="go" type="submit">Check my numbers</button>
+          </form>
+          <div id="results" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="check-pays">
+    <div class="wrap">
+      <h2>What each Millionaire for Life match pays</h2>
+      <table class="pays">
+        <thead><tr><th scope="col">You match</th><th scope="col">Prize</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">5 numbers + Millionaire Ball</th><td>$1,000,000 a year for life</td></tr>
+          <tr><th scope="row">5 numbers</th><td>$100,000 a year for life</td></tr>
+          <tr><th scope="row">4 numbers + Millionaire Ball</th><td>$7,500</td></tr>
+          <tr><th scope="row">4 numbers</th><td>$500</td></tr>
+          <tr><th scope="row">3 numbers + Millionaire Ball</th><td>$250</td></tr>
+          <tr><th scope="row">3 numbers</th><td>$50</td></tr>
+          <tr><th scope="row">2 numbers + Millionaire Ball</th><td>$25</td></tr>
+          <tr><th scope="row">2 numbers</th><td>$8</td></tr>
+          <tr><th scope="row">1 number + Millionaire Ball</th><td>$8</td></tr>
+        </tbody>
+      </table>
+      <p class="check-fine">A Millionaire for Life play costs $5, and there are no add-ons. The top two prizes can be paid every year for life, or as one cash payment: $18,000,000 instead of $1,000,000 a year, or $2,200,000 instead of $100,000 a year. The top prize can be shared when more than one play wins it.</p>
+    </div>
+  </section>
+
+  <section class="check-how">
+    <div class="wrap">
+      <h2>How to check a Millionaire for Life ticket</h2>
+      <div class="qa-grid">
+        <div class="qa"><h3>How do I check my Millionaire for Life numbers?</h3><p>Each line has 5 numbers and a Millionaire Ball. Compare your 5 numbers with the 5 drawn, in any order, and your Millionaire Ball with the one drawn. You need at least 2 numbers, or 1 number and the Millionaire Ball, to win. You can also enter your numbers in the checker on this page, or scan the ticket with DrawWatch.</p></div>
+        <div class="qa"><h3>When is the Millionaire for Life drawing?</h3><p>Every night at 11:15 PM Eastern.</p></div>
+        <div class="qa"><h3>What does the top prize pay?</h3><p>Matching all 5 numbers and the Millionaire Ball pays $1,000,000 a year for life, or $18,000,000 as one cash payment. Matching the 5 numbers alone pays $100,000 a year for life, or $2,200,000 in cash. There are no add-ons or multipliers.</p></div>
+        <div class="qa"><h3>How does DrawWatch check a Millionaire for Life ticket?</h3><p>Scan your ticket or type in the numbers. DrawWatch checks each line against every drawing the ticket covers and shows what each line won. It works for tickets from any state that sells Millionaire for Life. It's free, with no account.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="check-cta">
+    <div class="wrap">
+      <div class="box">
+        <h2>Let DrawWatch check every drawing for you</h2>
+        <p>Scan your ticket once. DrawWatch checks it against every drawing it covers, shows what each line won, and shows where to claim a win. Free, no account.</p>
+        <div class="get-block for-android">
+          <a class="badge" href="https://play.google.com/store/apps/details?id=com.numcheck.app&amp;referrer=utm_source%3Dweb_mfl_check%26utm_medium%3Dbutton" rel="noopener"><img src="img/drawwatch/google-play-badge.png" alt="Get it on Google Play" width="564" height="168" loading="lazy"></a>
+        </div>
+        <div class="get-block for-desktop">
+          <div class="qr">
+            <img src="img/drawwatch/qr-get.svg" alt="QR code that opens DrawWatch in your phone's app store" width="112" height="112" loading="lazy">
+            <div><strong>Scan with your phone</strong><span>Opens DrawWatch in your phone's app store.</span></div>
+          </div>
+          <a class="badge" href="https://play.google.com/store/apps/details?id=com.numcheck.app&amp;referrer=utm_source%3Dweb_mfl_desktop%26utm_medium%3Dbutton" rel="noopener"><img src="img/drawwatch/google-play-badge.png" alt="Get it on Google Play" width="564" height="168" loading="lazy"></a>
+          <a class="badge apple" href="https://apps.apple.com/us/app/id6760988938?ct=web_mfl_desktop" rel="noopener"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="120" height="40" loading="lazy"></a>
+        </div>
+        <div class="get-block for-ios">
+          <a class="badge apple" href="https://apps.apple.com/us/app/id6760988938?ct=web_mfl_check" rel="noopener"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="120" height="40" loading="lazy"></a>
+        </div>
+      </div>
+      <p class="check-fine">The numbers on this page come from the same results DrawWatch uses in the app and usually show here within an hour of the drawing. Always confirm a win with your state lottery before you throw a ticket away. DrawWatch isn't affiliated with any lottery and doesn't sell tickets. Drawings are random, and past results don't predict future ones. If gambling stops being fun, call or text 1-800-GAMBLER.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Number checkers">
+      <a href="check-powerball-numbers">Powerball</a>
+      <a href="check-mega-millions-numbers">Mega Millions</a>
+      <a href="check-lotto-america-numbers">Lotto America</a>
+      <a href="check-millionaire-for-life-numbers" aria-current="page">Millionaire for Life</a>
+      <a href="check-take-5-numbers">Take 5</a>
+      <a href="check-ny-lotto-numbers">NY Lotto</a>
+      <a href="check-ny-numbers">NY Numbers</a>
+      <a href="check-win-4-numbers">Win 4</a>
+      <a href="check-texas-cash-five-numbers">Texas Cash Five</a>
+      <a href="check-lotto-texas-numbers">Lotto Texas</a>
+      <a href="check-texas-two-step-numbers">Texas Two Step</a>
+      <a href="check-texas-pick-3-numbers">Texas Pick 3</a>
+      <a href="check-texas-daily-4-numbers">Texas Daily 4</a>
+      <a href="check-texas-all-or-nothing-numbers">All or Nothing</a>
+      <a href="check-pa-cash-5-numbers">PA Cash 5</a>
+    </nav>
+    <nav aria-label="Footer">
+      <a href="drawwatch.html">DrawWatch</a>
+      <a href="privacy-policy.html">Privacy policy</a>
+      <a href="terms-of-service.html">Terms of service</a>
+    </nav>
+    <p class="fine">Game names are trademarks of their owners. Please play responsibly. &copy; 2026 E4 Developers.</p>
+  </div>
+</footer>
+<script src="check-state.js" defer></script>
+</body>
+</html>

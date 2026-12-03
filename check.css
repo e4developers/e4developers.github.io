@@ -64,3 +64,39 @@
 .ball.t5 { --b0: #D9E7FF; --b1: #4C8DFF; --b2: #1F5FD1; --b3: #0C3685; --bt: #fff; }
 .ball.nylb { --b0: #FFF0C2; --b1: #FFC23D; --b2: #D48A00; --b3: #8A5600; --bt: #1D1400; }
 .picks input.digit { width: 52px; border-radius: 14px; }
+
+/* Texas, Pennsylvania, Lotto America and Millionaire for Life pages
+   (check-state.js). Ball colors are the app's game colors. */
+.ball.tx5 { --b0: #FFE1CC; --b1: #FF8A3D; --b2: #D45F12; --b3: #7F3305; --bt: #2A1200; }
+.ball.ltx { --b0: #D2F3FC; --b1: #26C6F0; --b2: #0E93BA; --b3: #05506A; --bt: #00232E; }
+.ball.tts { --b0: #DDF1C9; --b1: #7BC639; --b2: #559A22; --b3: #2B5410; --bt: #112400; }
+.ball.p3 { --b0: #FFE2D9; --b1: #DE8778; --b2: #AD6050; --b3: #693B34; --bt: #381A17; }
+.ball.d4 { --b0: #D6F5DA; --b1: #73C782; --b2: #489F5A; --b3: #2B5B37; --bt: #142918; }
+.ball.aon { --b0: #E6E6FF; --b1: #9999E1; --b2: #6C70BA; --b3: #484C83; --bt: #1E203B; }
+.ball.pa5 { --b0: #F5D6FC; --b1: #DB5CF5; --b2: #A62DC4; --b3: #58106B; --bt: #2A0033; }
+.fb { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; align-self: center; margin-left: 6px; }
+.latest .sessions { list-style: none; margin-top: 6px; }
+.latest .sessions li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.latest .sessions li:last-child { border-bottom: 0; }
+.latest .sessions .d { color: var(--text); font-weight: 700; font-size: 15px; }
+.latest .sessions .balls { margin: 8px 0 0; gap: 6px; }
+.latest .sessions .ball { width: 34px; height: 34px; font-size: 14px; }
+.pays thead th + th { text-align: right; }
+.pays td + td { padding-left: 16px; }
+
+.check-how { padding: 32px 0 8px; }
+.check-how h2 { font-size: clamp(24px, 3vw, 32px); }
+.qa-grid { display: grid; gap: 18px 48px; margin-top: 18px; max-width: 1040px; }
+.qa h3 { font-family: var(--body); font-size: 17px; }
+.qa p { margin-top: 4px; font-size: 16px; }
+.check-cta .get-block { margin-top: 4px; }
+.check-cta .qr { background: var(--bg); }
+@media (min-width: 760px) {
+  .qa-grid { grid-template-columns: 1fr 1fr; }
+}
+/* The header button opens /get, which sends iPhones to the App Store. */
+html[data-device="ios"] .top a.get[href^="get"] { display: inline; }
+/* Very narrow screens, or large text: keep "numbers" inside the page. */
+@media (max-width: 300px) {
+  .check-hero h1 { font-size: 34px; }
+}

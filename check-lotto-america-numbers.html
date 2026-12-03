@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+/* Same device switch as drawwatch.html: Android gets the Play badge,
+   iPhone the App Store badge, desktop a QR code. */
+(function () {
+  var u = navigator.userAgent || "", d = "desktop";
+  if (/Android/i.test(u)) d = "android";
+  else if (/iPhone|iPad|iPod/i.test(u) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) d = "ios";
+  document.documentElement.setAttribute("data-device", d);
+})();
+</script>
+<title>Check your Lotto America numbers: latest results, All Star Bonus and ticket checker | DrawWatch</title>
+<meta name="description" content="The latest Lotto America winning numbers, Star Ball and All Star Bonus, and a free checker: enter your numbers to see what they matched and won in the last 10 drawings.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://drawwatch.app/check-lotto-america-numbers">
+<meta name="theme-color" content="#F5F5F2">
+<meta property="og:title" content="Check your Lotto America numbers">
+<meta property="og:description" content="The latest Lotto America winning numbers, Star Ball and All Star Bonus, and a free checker: enter your numbers to see what they matched and won in the last 10 drawings.">
+<meta property="og:url" content="https://drawwatch.app/check-lotto-america-numbers">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DrawWatch">
+<meta property="og:image" content="https://drawwatch.app/img/drawwatch/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/drawwatch/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Unbounded:wght@700&display=swap">
+<link rel="stylesheet" href="drawwatch.css">
+<link rel="stylesheet" href="check.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I check my Lotto America numbers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each line has 5 numbers and a Star Ball. Compare your 5 numbers with the 5 drawn, in any order, and your Star Ball with the Star Ball drawn. Matching only the Star Ball wins $2. You can also enter your numbers in the checker on this page, or scan the ticket with DrawWatch."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When is the Lotto America drawing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Monday, Wednesday and Saturday at 10:15 PM Eastern (9:15 PM Central)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does All Star Bonus do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "All Star Bonus costs $1 more a play and is sold in some states. A multiplier from 2 to 5 is drawn with the numbers, and it multiplies every prize except the jackpot. With a multiplier of 3, a $20 prize pays $60."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does DrawWatch check a Lotto America ticket?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Scan your ticket or type in the numbers. DrawWatch checks each line against every drawing the ticket covers, with All Star Bonus when you bought it, and shows what each line won. It works for tickets from any state that sells Lotto America. It's free, with no account."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="top-brand" href="drawwatch.html"><img src="img/drawwatch/icon-192.png" alt="" width="32" height="32">DrawWatch</a>
+    <nav aria-label="Site">
+      <a class="hide-sm" href="check-powerball-numbers">Powerball</a>
+      <a class="get" href="get?c=web_la_header">Get the app</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" data-game="lottoamerica">
+  <section class="check-hero">
+    <div class="wrap">
+      <h1>Check your Lotto America numbers</h1>
+      <p class="lead">See the latest Lotto America winning numbers and the next jackpot, then enter the numbers on your ticket to see what they matched in the last 10 drawings. Lotto America draws Monday, Wednesday and Saturday at 10:15 PM Eastern.</p>
+      <div class="check-grid">
+        <div class="box latest" id="latest">
+<!--dw:latest-->
+          <p class="when">Latest Lotto America numbers</p>
+          <p>See the latest numbers in <a href="get?c=web_la_latest">the app</a>.</p>
+<!--/dw:latest-->
+        </div>
+        <div class="checker">
+          <h2>Did your numbers win?</h2>
+          <form id="checker" novalidate>
+            <div class="picks">
+              <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" data-pick aria-label="Number 1" required>
+              <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" data-pick aria-label="Number 2" required>
+              <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" data-pick aria-label="Number 3" required>
+              <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" data-pick aria-label="Number 4" required>
+              <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" data-pick aria-label="Number 5" required>
+              <span class="plus" aria-hidden="true">+</span>
+              <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" class="bonus" data-bonus aria-label="Star Ball" required>
+            </div>
+            <p class="check-fine">5 numbers from 1 to 52, then the Star Ball from 1 to 10.</p>
+            <div class="opts"><label><input type="checkbox" id="addon"> I added All Star Bonus</label></div>
+            <button class="go" type="submit">Check my numbers</button>
+          </form>
+          <div id="results" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="check-pays">
+    <div class="wrap">
+      <h2>What each Lotto America match pays</h2>
+      <table class="pays">
+        <thead><tr><th scope="col">You match</th><th scope="col">Prize</th><th scope="col">With All Star Bonus</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">5 numbers + Star Ball</th><td>Jackpot</td><td>Jackpot</td></tr>
+          <tr><th scope="row">5 numbers</th><td>$20,000</td><td>$40,000 to $100,000</td></tr>
+          <tr><th scope="row">4 numbers + Star Ball</th><td>$1,000</td><td>$2,000 to $5,000</td></tr>
+          <tr><th scope="row">4 numbers</th><td>$100</td><td>$200 to $500</td></tr>
+          <tr><th scope="row">3 numbers + Star Ball</th><td>$20</td><td>$40 to $100</td></tr>
+          <tr><th scope="row">3 numbers</th><td>$5</td><td>$10 to $25</td></tr>
+          <tr><th scope="row">2 numbers + Star Ball</th><td>$5</td><td>$10 to $25</td></tr>
+          <tr><th scope="row">1 number + Star Ball</th><td>$2</td><td>$4 to $10</td></tr>
+          <tr><th scope="row">Star Ball only</th><td>$2</td><td>$4 to $10</td></tr>
+        </tbody>
+      </table>
+      <p class="check-fine">A Lotto America play costs $1, and All Star Bonus adds $1 where it is sold. With All Star Bonus, every prize except the jackpot is multiplied by the number drawn that night, from 2 to 5.</p>
+    </div>
+  </section>
+
+  <section class="check-how">
+    <div class="wrap">
+      <h2>How to check a Lotto America ticket</h2>
+      <div class="qa-grid">
+        <div class="qa"><h3>How do I check my Lotto America numbers?</h3><p>Each line has 5 numbers and a Star Ball. Compare your 5 numbers with the 5 drawn, in any order, and your Star Ball with the Star Ball drawn. Matching only the Star Ball wins $2. You can also enter your numbers in the checker on this page, or scan the ticket with DrawWatch.</p></div>
+        <div class="qa"><h3>When is the Lotto America drawing?</h3><p>Monday, Wednesday and Saturday at 10:15 PM Eastern (9:15 PM Central).</p></div>
+        <div class="qa"><h3>What does All Star Bonus do?</h3><p>All Star Bonus costs $1 more a play and is sold in some states. A multiplier from 2 to 5 is drawn with the numbers, and it multiplies every prize except the jackpot. With a multiplier of 3, a $20 prize pays $60.</p></div>
+        <div class="qa"><h3>How does DrawWatch check a Lotto America ticket?</h3><p>Scan your ticket or type in the numbers. DrawWatch checks each line against every drawing the ticket covers, with All Star Bonus when you bought it, and shows what each line won. It works for tickets from any state that sells Lotto America. It's free, with no account.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="check-cta">
+    <div class="wrap">
+      <div class="box">
+        <h2>Let DrawWatch check every drawing for you</h2>
+        <p>Scan your ticket once. DrawWatch checks it against every drawing it covers, All Star Bonus included, shows what each line won, and shows where to claim a win. Free, no account.</p>
+        <div class="get-block for-android">
+          <a class="badge" href="https://play.google.com/store/apps/details?id=com.numcheck.app&amp;referrer=utm_source%3Dweb_la_check%26utm_medium%3Dbutton" rel="noopener"><img src="img/drawwatch/google-play-badge.png" alt="Get it on Google Play" width="564" height="168" loading="lazy"></a>
+        </div>
+        <div class="get-block for-desktop">
+          <div class="qr">
+            <img src="img/drawwatch/qr-get.svg" alt="QR code that opens DrawWatch in your phone's app store" width="112" height="112" loading="lazy">
+            <div><strong>Scan with your phone</strong><span>Opens DrawWatch in your phone's app store.</span></div>
+          </div>
+          <a class="badge" href="https://play.google.com/store/apps/details?id=com.numcheck.app&amp;referrer=utm_source%3Dweb_la_desktop%26utm_medium%3Dbutton" rel="noopener"><img src="img/drawwatch/google-play-badge.png" alt="Get it on Google Play" width="564" height="168" loading="lazy"></a>
+          <a class="badge apple" href="https://apps.apple.com/us/app/id6760988938?ct=web_la_desktop" rel="noopener"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="120" height="40" loading="lazy"></a>
+        </div>
+        <div class="get-block for-ios">
+          <a class="badge apple" href="https://apps.apple.com/us/app/id6760988938?ct=web_la_check" rel="noopener"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="120" height="40" loading="lazy"></a>
+        </div>
+      </div>
+      <p class="check-fine">The numbers on this page come from the same results DrawWatch uses in the app and usually show here within an hour of the drawing. Always confirm a win with your state lottery before you throw a ticket away. DrawWatch isn't affiliated with any lottery and doesn't sell tickets. Drawings are random, and past results don't predict future ones. If gambling stops being fun, call or text 1-800-GAMBLER.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Number checkers">
+      <a href="check-powerball-numbers">Powerball</a>
+      <a href="check-mega-millions-numbers">Mega Millions</a>
+      <a href="check-lotto-america-numbers" aria-current="page">Lotto America</a>
+      <a href="check-millionaire-for-life-numbers">Millionaire for Life</a>
+      <a href="check-take-5-numbers">Take 5</a>
+      <a href="check-ny-lotto-numbers">NY Lotto</a>
+      <a href="check-ny-numbers">NY Numbers</a>
+      <a href="check-win-4-numbers">Win 4</a>
+      <a href="check-texas-cash-five-numbers">Texas Cash Five</a>
+      <a href="check-lotto-texas-numbers">Lotto Texas</a>
+      <a href="check-texas-two-step-numbers">Texas Two Step</a>
+      <a href="check-texas-pick-3-numbers">Texas Pick 3</a>
+      <a href="check-texas-daily-4-numbers">Texas Daily 4</a>
+      <a href="check-texas-all-or-nothing-numbers">All or Nothing</a>
+      <a href="check-pa-cash-5-numbers">PA Cash 5</a>
+    </nav>
+    <nav aria-label="Footer">
+      <a href="drawwatch.html">DrawWatch</a>
+      <a href="privacy-policy.html">Privacy policy</a>
+      <a href="terms-of-service.html">Terms of service</a>
+    </nav>
+    <p class="fine">Game names are trademarks of their owners. Please play responsibly. &copy; 2026 E4 Developers.</p>
+  </div>
+</footer>
+<script src="check-state.js" defer></script>
+</body>
+</html>
