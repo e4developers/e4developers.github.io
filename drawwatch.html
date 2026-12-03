@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
 /* Pick the right download option before anything paints:
-   Android gets the Play button, iPhone gets a note, desktop gets a QR code. */
+   Android gets the Play button, iPhone the App Store badge, desktop a QR code. */
 (function () {
   var u = navigator.userAgent || "", d = "desktop";
   if (/Android/i.test(u)) d = "android";
@@ -41,7 +41,7 @@
   "@context": "https://schema.org",
   "@type": "MobileApplication",
   "name": "DrawWatch: Lottery Scanner",
-  "operatingSystem": "Android",
+  "operatingSystem": "Android, iOS",
   "applicationCategory": "EntertainmentApplication",
   "description": "Free lottery ticket scanner and checker for Powerball, Mega Millions, Lotto America, Millionaire for Life and 11 state games in New York, Texas and Pennsylvania. Scan a ticket or type it in, and DrawWatch checks it against every drawing on it and shows what each line won.",
   "url": "https://drawwatch.app/",
@@ -63,7 +63,7 @@
     { "@type": "Question", "name": "Which states does it work in?", "acceptedAnswer": { "@type": "Answer", "text": "Powerball, Mega Millions, Lotto America and Millionaire for Life tickets from any state that sells them, plus state games from New York, Texas and Pennsylvania. For New York, Texas and Pennsylvania tickets, DrawWatch also fills in the claim deadline. For other states, you add the date your lottery gives you. Double Play and All Star Bonus are only sold in some states." } },
     { "@type": "Question", "name": "What else does DrawWatch do?", "acceptedAnswer": { "@type": "Answer", "text": "Alerts when results are in and when a ticket wins. Jackpot alerts at an amount you pick. Claim reminders after a win. Home-screen widgets. What you spent and won each month. Number stats, What if replays against past drawings, a year recap and a take-home estimate after taxes. Backups to a file, and a light or dark look." } },
     { "@type": "Question", "name": "What happens to my ticket photos?", "acceptedAnswer": { "@type": "Answer", "text": "Your phone reads the photo first. Unless you turn it off, a cropped, partly masked copy goes to Anthropic's AI for a second read. Masking may not remove every barcode or serial number. We don't store the photo. Anthropic normally deletes it within 30 days, with exceptions for safety reviews. You can switch to reading on your phone only at any time." } },
-    { "@type": "Question", "name": "Is DrawWatch on iPhone?", "acceptedAnswer": { "@type": "Answer", "text": "Not yet, but it's coming soon. DrawWatch is on Android now, and the iPhone version is on its way. Want to know the day it's out? Email support@drawwatch.app." } },
+    { "@type": "Question", "name": "Is DrawWatch on iPhone?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. DrawWatch is free on iPhone and Android." } },
     { "@type": "Question", "name": "Where can I get help with gambling?", "acceptedAnswer": { "@type": "Answer", "text": "If gambling stops being fun, free and confidential help is available. Call or text 1-800-GAMBLER." } }
   ]
 }
@@ -94,22 +94,20 @@
 
         <div class="get-block for-android">
           <a class="badge" href="https://play.google.com/store/apps/details?id=com.numcheck.app&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dbutton" rel="noopener"><img src="img/drawwatch/google-play-badge.png" alt="Get it on Google Play" width="564" height="168"></a>
-          <span class="cta-note">Free with ads. No account.<br>Android now. iPhone coming soon.</span>
+          <span class="cta-note">Free with ads. No account.<br>Also on iPhone.</span>
         </div>
         <div class="get-block for-desktop">
           <div class="qr">
-            <img src="img/drawwatch/qr-play.svg" alt="QR code that opens DrawWatch on Google Play" width="112" height="112">
-            <div><strong>Scan with your phone</strong><span>Point your Android phone's camera here to open DrawWatch on Google Play.</span></div>
+            <img src="img/drawwatch/qr-get.svg" alt="QR code that opens DrawWatch in your phone's app store" width="112" height="112">
+            <div><strong>Scan with your phone</strong><span>Point your phone's camera here to get DrawWatch for iPhone or Android.</span></div>
           </div>
           <a class="badge" href="https://play.google.com/store/apps/details?id=com.numcheck.app&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dbutton" rel="noopener"><img src="img/drawwatch/google-play-badge.png" alt="Get it on Google Play" width="564" height="168"></a>
-          <span class="cta-note">Free with ads. No account.<br>Android now. iPhone coming soon.</span>
+          <a class="badge apple" href="https://apps.apple.com/us/app/id6760988938?ct=website_desktop" rel="noopener"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="120" height="40"></a>
+          <span class="cta-note">Free with ads. No account.<br>On iPhone and Android.</span>
         </div>
         <div class="get-block for-ios">
-          <div class="ios-note">
-            <strong>Coming soon to iPhone.</strong>
-            <span>DrawWatch is on Android now. Want to know the day it's on iPhone?</span>
-            <a href="mailto:support@drawwatch.app?subject=Tell%20me%20when%20DrawWatch%20is%20on%20iPhone">Email me when it's on iPhone</a>
-          </div>
+          <a class="badge apple" href="https://apps.apple.com/us/app/id6760988938?ct=website_hero" rel="noopener"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="120" height="40"></a>
+          <span class="cta-note">Free with ads. No account.</span>
         </div>
 
         <div class="games-line" aria-label="Games">
@@ -211,7 +209,7 @@
         <details><summary>Which states does it work in?</summary><div><p>Powerball, Mega Millions, Lotto America and Millionaire for Life tickets from any state that sells them, plus state games from New York, Texas and Pennsylvania. For New York, Texas and Pennsylvania tickets, DrawWatch also fills in the claim deadline. For other states, you add the date your lottery gives you. Double Play and All Star Bonus are only sold in some states.</p></div></details>
         <details><summary>What else does DrawWatch do?</summary><div><p>Alerts when results are in and when a ticket wins. Jackpot alerts at an amount you pick. Claim reminders after a win. Home-screen widgets. What you spent and won each month. Number stats, What if replays against past drawings, a year recap and a take-home estimate after taxes. Backups to a file, and a light or dark look.</p></div></details>
         <details><summary>What happens to my ticket photos?</summary><div><p>Your phone reads the photo first. Unless you turn it off, a cropped, partly masked copy goes to Anthropic's AI for a second read. Masking may not remove every barcode or serial number. We don't store the photo. Anthropic normally deletes it within 30 days, with exceptions for safety reviews. You can switch to reading on your phone only at any time. See the <a href="privacy-policy.html">privacy policy</a>.</p></div></details>
-        <details><summary>Is DrawWatch on iPhone?</summary><div><p>Not yet, but it's coming soon. DrawWatch is on Android now, and the iPhone version is on its way. Want to know the day it's out? Email <a href="mailto:support@drawwatch.app?subject=Tell%20me%20when%20DrawWatch%20is%20on%20iPhone">support@drawwatch.app</a>.</p></div></details>
+        <details><summary>Is DrawWatch on iPhone?</summary><div><p>Yes. DrawWatch is free on iPhone and Android.</p></div></details>
         <details><summary>Where can I get help with gambling?</summary><div><p>If gambling stops being fun, free and confidential help is available. Call or text 1-800-GAMBLER.</p></div></details>
       </div>
     </div></div>
@@ -230,17 +228,14 @@
         </div>
         <div class="get-block for-desktop">
           <div class="qr">
-            <img src="img/drawwatch/qr-play.svg" alt="QR code that opens DrawWatch on Google Play" width="112" height="112" loading="lazy">
-            <div><strong>Scan with your phone</strong><span>Opens DrawWatch on Google Play.</span></div>
+            <img src="img/drawwatch/qr-get.svg" alt="QR code that opens DrawWatch in your phone's app store" width="112" height="112" loading="lazy">
+            <div><strong>Scan with your phone</strong><span>Opens DrawWatch in your phone's app store.</span></div>
           </div>
           <a class="badge" href="https://play.google.com/store/apps/details?id=com.numcheck.app&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dbutton" rel="noopener"><img src="img/drawwatch/google-play-badge.png" alt="Get it on Google Play" width="564" height="168" loading="lazy"></a>
+          <a class="badge apple" href="https://apps.apple.com/us/app/id6760988938?ct=website_footer_desktop" rel="noopener"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="120" height="40" loading="lazy"></a>
         </div>
         <div class="get-block for-ios">
-          <div class="ios-note">
-            <strong>Coming soon to iPhone.</strong>
-            <span>DrawWatch is on Android now.</span>
-            <a href="mailto:support@drawwatch.app?subject=Tell%20me%20when%20DrawWatch%20is%20on%20iPhone">Email me when it's on iPhone</a>
-          </div>
+          <a class="badge apple" href="https://apps.apple.com/us/app/id6760988938?ct=website_footer" rel="noopener"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="120" height="40" loading="lazy"></a>
         </div>
       </div>
     </div>
