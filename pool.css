@@ -1,0 +1,82 @@
+/* The shared-pool page (pool.html) and the printable pool sheet
+   (pool-sheet.html). Colours and type come from drawwatch.css. */
+
+/* State games' ball colours, as on their checker pages (check.css). */
+.ball.t5 { --b0: #D9E7FF; --b1: #4C8DFF; --b2: #1F5FD1; --b3: #0C3685; --bt: #fff; }
+.ball.nylb { --b0: #FFF0C2; --b1: #FFC23D; --b2: #D48A00; --b3: #8A5600; --bt: #1D1400; }
+.ball.tx5 { --b0: #FFE1CC; --b1: #FF8A3D; --b2: #D45F12; --b3: #7F3305; --bt: #2A1200; }
+.ball.ltx { --b0: #D2F3FC; --b1: #26C6F0; --b2: #0E93BA; --b3: #05506A; --bt: #00232E; }
+.ball.tts { --b0: #DDF1C9; --b1: #7BC639; --b2: #559A22; --b3: #2B5410; --bt: #112400; }
+.ball.p3 { --b0: #FFE2D9; --b1: #DE8778; --b2: #AD6050; --b3: #693B34; --bt: #381A17; }
+.ball.d4 { --b0: #D6F5DA; --b1: #73C782; --b2: #489F5A; --b3: #2B5B37; --bt: #142918; }
+.ball.aon { --b0: #E6E6FF; --b1: #9999E1; --b2: #6C70BA; --b3: #484C83; --bt: #1E203B; }
+.ball.pa5 { --b0: #F5D6FC; --b1: #DB5CF5; --b2: #A62DC4; --b3: #58106B; --bt: #2A0033; }
+.ball.miss { opacity: 0.35; box-shadow: none; }
+
+/* The shared pool */
+.pool { min-height: 100vh; display: flex; flex-direction: column; }
+.pool main { flex: 1; padding: 28px var(--gutter) 40px; }
+.pool .inner { width: 100%; max-width: 560px; margin: 0 auto; }
+.pool h1 { font-family: var(--display); font-size: clamp(24px, 6vw, 32px); line-height: 1.15; margin: 0 0 8px; color: var(--text); overflow-wrap: anywhere; }
+.pool .sub { font-size: 16px; color: var(--muted); margin: 0 0 20px; }
+.pool p { font-size: 17px; line-height: 1.5; color: var(--text-soft); margin: 0 0 18px; }
+.pool .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 16px 18px; margin: 0 0 14px; }
+.pool .card h2 { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; font-weight: 700; }
+.pool .card .day { font-weight: 700; color: var(--text); font-size: 17px; margin: 0 0 10px; }
+.pool .card .said { margin: 10px 0 0; font-size: 16px; color: var(--text-soft); }
+.pool .card .said:first-of-type { color: var(--text); font-weight: 700; }
+.pool .balls { display: flex; flex-wrap: wrap; gap: 6px; }
+.pool .balls .ball { width: 34px; height: 34px; font-size: 14px; }
+.pool .lines { list-style: none; padding: 0; margin: 0; }
+.pool .lines li { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
+.pool .lines li:first-child { border-top: 0; padding-top: 0; }
+.pool .lines .n { color: var(--muted); font-size: 14px; min-width: 18px; }
+.pool .who { font-size: 16px; color: var(--text-soft); margin: 0; overflow-wrap: anywhere; }
+.pool .fine { font-size: 14px; color: var(--muted); margin: 6px 0 18px; }
+.pool .steps { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 16px 18px; margin: 22px 0 0; }
+.pool .steps strong { display: block; color: var(--text); font-size: 16px; margin-bottom: 4px; }
+.pool .steps span { display: block; color: var(--muted); font-size: 15px; line-height: 1.45; }
+.pool .copy { margin-top: 14px; font: 600 16px var(--body); color: var(--text); background: var(--card); border: 1px solid var(--line-strong); border-radius: 999px; padding: 12px 20px; min-height: 48px; cursor: pointer; }
+.pool .copied { margin-left: 10px; color: var(--money); font-size: 15px; }
+.pool .get-block { margin: 4px 0 8px; }
+.pool .sheet-link { display: inline-block; margin-top: 16px; color: var(--text); font-weight: 600; }
+.pool footer { padding: 0 var(--gutter) 28px; text-align: center; color: var(--muted); font-size: 14px; }
+.pool footer a { color: var(--muted); }
+
+/* The printable pool sheet */
+.sheet main { max-width: 880px; margin: 0 auto; padding: 28px var(--gutter) 40px; }
+.sheet h1 { font-family: var(--display); font-size: clamp(24px, 5vw, 32px); margin: 0 0 6px; color: var(--text); }
+.sheet .intro { color: var(--text-soft); font-size: 17px; line-height: 1.5; margin: 0 0 16px; max-width: 640px; }
+.sheet .print { font: 600 16px var(--body); color: var(--on-green); background: var(--green); border: 0; border-radius: 999px; padding: 12px 22px; min-height: 48px; cursor: pointer; }
+.sheet .paper { background: #fff; color: #111; border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; margin-top: 20px; }
+.sheet .paper h2 { font-family: var(--display); font-size: 22px; margin: 0 0 14px; }
+.sheet .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; margin: 0 0 18px; }
+.sheet .field { display: flex; gap: 8px; align-items: flex-end; font-size: 14px; }
+.sheet .field b { white-space: nowrap; font-weight: 600; }
+.sheet .field span { flex: 1; border-bottom: 1px solid #555; min-height: 20px; padding: 0 4px; overflow-wrap: anywhere; }
+.sheet .cols { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; }
+.sheet table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.sheet caption { text-align: left; font-weight: 700; font-size: 14px; padding: 0 0 6px; }
+.sheet th { text-align: left; font-weight: 600; border-bottom: 1.5px solid #111; padding: 4px 6px; }
+.sheet td { border-bottom: 1px solid #999; height: 24px; padding: 2px 6px; vertical-align: bottom; overflow-wrap: anywhere; }
+.sheet td.num { width: 2.2em; color: #666; white-space: nowrap; overflow-wrap: normal; }
+.sheet .rules { margin-top: 16px; font-size: 13px; }
+.sheet .rules span { display: block; border-bottom: 1px solid #999; height: 22px; }
+.sheet .made { display: flex; align-items: center; gap: 12px; margin-top: 16px; font-size: 12px; color: #444; }
+.sheet .made img { width: 64px; height: 64px; }
+.sheet footer { text-align: center; color: var(--muted); font-size: 14px; padding: 0 var(--gutter) 28px; }
+.sheet footer a { color: var(--muted); }
+
+@media (max-width: 640px) {
+  .sheet .fields, .sheet .cols { grid-template-columns: 1fr; }
+}
+
+@media print {
+  @page { size: auto; margin: 12mm; }
+  body.sheet { background: #fff; }
+  .sheet .no-print, .sheet footer { display: none !important; }
+  .sheet main { padding: 0; max-width: none; }
+  .sheet .paper { border: 0; padding: 0; margin: 0; }
+  .sheet .fields { grid-template-columns: 1fr 1fr; }
+  .sheet .cols { grid-template-columns: 1.2fr 1fr; }
+}

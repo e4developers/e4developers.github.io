@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Office lottery pool sheet, free to print | DrawWatch</title>
+<meta name="description" content="A free, one-page office lottery pool sheet: who's in, who paid, the numbers you play and the rules you agree on. Print it blank, or fill it in from the DrawWatch app.">
+<link rel="canonical" href="https://drawwatch.app/pool-sheet">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#F5F5F2">
+<link rel="icon" type="image/png" href="img/drawwatch/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Unbounded:wght@700&display=swap">
+<link rel="stylesheet" href="drawwatch.css">
+<link rel="stylesheet" href="pool.css">
+</head>
+<body class="sheet">
+<main>
+  <div class="no-print">
+    <h1>Office lottery pool sheet</h1>
+    <p class="intro">One page for the group: who's in, who paid, the numbers you play and the rules you agree on. Print it blank, or open it from a pool in the DrawWatch app and it comes filled in.</p>
+    <button class="print" type="button" id="print">Print this sheet</button>
+  </div>
+  <!-- The sheet itself. A pool in this link after the "#" fills it in, in
+       this browser only (pool-view.js). -->
+  <div class="paper">
+    <h2>Lottery pool</h2>
+    <div class="fields">
+      <div class="field"><b>Pool name</b><span id="f-name"></span></div>
+      <div class="field"><b>Game</b><span id="f-game"></span></div>
+      <div class="field"><b>Drawing date(s)</b><span></span></div>
+      <div class="field"><b>Cost per person</b><span></span></div>
+      <div class="field"><b>Organizer</b><span></span></div>
+      <div class="field"><b>Tickets kept by</b><span></span></div>
+    </div>
+    <div class="cols">
+      <table>
+        <caption>Who's in</caption>
+        <thead><tr><th scope="col">#</th><th scope="col">Name</th><th scope="col">Paid</th><th scope="col">Initials</th></tr></thead>
+        <tbody id="people"></tbody>
+      </table>
+      <table>
+        <caption>Our numbers</caption>
+        <thead><tr><th scope="col">#</th><th scope="col">Numbers</th></tr></thead>
+        <tbody id="numbers"></tbody>
+      </table>
+    </div>
+    <div class="rules">
+      <b>Rules we agreed on</b> (for example, how prizes are split, and what happens if someone doesn't pay)
+      <span></span><span></span>
+    </div>
+    <div class="made">
+      <img src="img/drawwatch/qr-get.svg" alt="QR code for the DrawWatch app" width="64" height="64">
+      <div>Check this pool free with DrawWatch: it checks every drawing and works out each person's share. drawwatch.app<br>
+      Keep a copy or photo of the tickets where everyone can see them.</div>
+    </div>
+  </div>
+</main>
+<footer class="no-print"><a href="drawwatch.html">About DrawWatch</a> · <a href="privacy-policy.html">Privacy</a></footer>
+<script src="pool-view.js"></script>
+<script>
+(function () {
+  var people = document.getElementById("people"), numbers = document.getElementById("numbers");
+  var P = window.DrawWatchPool;
+  function rows(body, count, fill) {
+    while (body.firstChild) body.removeChild(body.firstChild);
+    for (var i = 0; i < count; i++) {
+      var tr = document.createElement("tr");
+      var cells = fill(i);
+      cells.forEach(function (c, k) {
+        var td = document.createElement("td");
+        if (k === 0) td.className = "num";
+        td.textContent = c;
+        tr.appendChild(td);
+      });
+      body.appendChild(tr);
+    }
+  }
+  function blank(members, lines, pool) {
+    rows(people, Math.max(16, Math.min(members.length + 4, 24)), function (i) {
+      return [String(i + 1), members[i] || "", "", ""];
+    });
+    rows(numbers, Math.max(10, Math.min(lines.length + 2, 24)), function (i) {
+      return [String(i + 1), lines[i] && pool ? P.lineWords(pool, lines[i]) : ""];
+    });
+  }
+  blank([], [], null);
+  document.getElementById("print").addEventListener("click", function () { window.print(); });
+  if (!P || !location.hash) return;
+  P.readPool(location.hash).then(function (pool) {
+    if (!pool) return;
+    document.getElementById("f-name").textContent = pool.name;
+    document.getElementById("f-game").textContent = pool.game;
+    blank(pool.members, pool.lines, pool);
+  });
+})();
+</script>
+</body>
+</html>

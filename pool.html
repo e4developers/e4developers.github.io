@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
 /* Same device switch as drawwatch.html: Android gets the Play button,
-   iPhone gets the App Store badge, desktop is told to open the link on the phone. */
+   iPhone gets the App Store badge, desktop a QR code. */
 (function () {
   var u = navigator.userAgent || "", d = "desktop";
   if (/Android/i.test(u)) d = "android";
@@ -14,7 +14,7 @@
 })();
 </script>
 <title>A DrawWatch pool was shared with you</title>
-<meta name="description" content="Open this link in DrawWatch to see a lottery pool's lines and how each draw went.">
+<meta name="description" content="See a lottery pool's lines and its latest result, and follow it in DrawWatch.">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#F5F5F2">
@@ -23,31 +23,37 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Unbounded:wght@700&display=swap">
 <link rel="stylesheet" href="drawwatch.css">
-<style>
-  /* One screen, nothing else on it. The pool itself is in this link after
-     the "#": browsers never send that part to any server, and this page
-     reads it only to copy the link. */
-  .pool { min-height: 100vh; display: flex; flex-direction: column; }
-  .pool main { flex: 1; display: flex; align-items: center; padding: 24px var(--gutter) 40px; }
-  .pool .inner { width: 100%; max-width: 520px; margin: 0 auto; }
-  .pool h1 { font-family: var(--display); font-size: clamp(26px, 6vw, 34px); line-height: 1.15; margin: 0 0 14px; color: var(--text); }
-  .pool p { font-size: 17px; line-height: 1.5; color: var(--text-soft); margin: 0 0 18px; }
-  .pool .steps { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 16px 18px; margin: 22px 0 0; }
-  .pool .steps strong { display: block; color: var(--text); font-size: 16px; margin-bottom: 4px; }
-  .pool .steps span { display: block; color: var(--muted); font-size: 15px; line-height: 1.45; }
-  .pool .copy { margin-top: 14px; font: 600 16px var(--body); color: var(--text); background: var(--card); border: 1px solid var(--line-strong); border-radius: 999px; padding: 12px 20px; min-height: 48px; cursor: pointer; }
-  .pool .copied { margin-left: 10px; color: var(--money); font-size: 15px; }
-  .pool .get-block { margin-top: 8px; }
-  .pool footer { padding: 0 var(--gutter) 28px; text-align: center; color: var(--muted); font-size: 14px; }
-  .pool footer a { color: var(--muted); }
-</style>
+<link rel="stylesheet" href="pool.css">
 </head>
 <body class="pool">
 <main>
   <div class="inner">
-    <h1>Someone shared a lottery pool with you</h1>
-    <p>This link opens their pool in the DrawWatch app: its lines, and how each draw went. Only the person who shared it can change it.</p>
-
+    <!-- The pool, read from this link after the "#" (pool-view.js). Browsers
+         never send that part to any server. -->
+    <div id="view" hidden>
+      <h1 id="title"></h1>
+      <p class="sub" id="sub"></p>
+      <section class="card" id="latest" hidden>
+        <h2>Latest drawing</h2>
+        <div class="day" id="day"></div>
+        <div id="drawn"></div>
+        <div id="said"></div>
+      </section>
+      <section class="card">
+        <h2 id="lines-title">Our lines</h2>
+        <ol class="lines" id="lines"></ol>
+      </section>
+      <section class="card" id="who-card" hidden>
+        <h2>Who's in</h2>
+        <p class="who" id="who"></p>
+      </section>
+      <p class="fine">A copy from the organizer's DrawWatch app, as of when they sent this link. Only they can change the pool. This page reads it from the link itself; nothing is sent to DrawWatch.</p>
+      <p>DrawWatch checks every drawing for the pool and tells you what it won. It's free.</p>
+    </div>
+    <div id="plain">
+      <h1>Someone shared a lottery pool with you</h1>
+      <p>This link opens their pool in the DrawWatch app: its lines, and how each draw went. Only the person who shared it can change it.</p>
+    </div>
     <div class="get-block for-android">
       <a class="badge" href="https://play.google.com/store/apps/details?id=com.numcheck.app&amp;referrer=utm_source%3Dpool_invite%26utm_medium%3Dpool_page" rel="noopener"><img src="img/drawwatch/google-play-badge.png" alt="Get it on Google Play" width="564" height="168"></a>
     </div>
@@ -55,20 +61,24 @@
       <a class="badge apple" href="https://apps.apple.com/us/app/id6760988938?ct=pool_invite" rel="noopener"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="120" height="40"></a>
     </div>
     <div class="get-block for-desktop">
-      <div class="ios-note">
-        <strong>Open this link on your phone.</strong>
-        <span>The pool opens in DrawWatch for Android or iPhone.</span>
+      <div class="qr">
+        <img src="img/drawwatch/qr-get.svg" alt="QR code that opens DrawWatch in your phone's app store" width="112" height="112">
+        <div>
+          <strong>Get DrawWatch on your phone</strong>
+          <span>Scan with your phone's camera, then open this link on your phone to add the pool.</span>
+        </div>
       </div>
     </div>
-
     <div class="steps">
       <strong>Already have DrawWatch?</strong>
       <span>Copy this link, then in the app open Pools, tap the menu, choose "Add a shared pool" and tap Paste.</span>
       <button class="copy" type="button" id="copy">Copy this link</button><span class="copied" id="copied" role="status"></span>
     </div>
+    <a class="sheet-link" id="sheet" href="pool-sheet">Print a sign-up sheet for this pool</a>
   </div>
 </main>
-<footer><a href="drawwatch.html">About DrawWatch</a> · <a href="privacy-policy.html">Privacy</a></footer>
+<footer><a href="drawwatch.html">About DrawWatch</a> · <a href="pool-sheet">Office pool sheet</a> · <a href="privacy-policy.html">Privacy</a></footer>
+<script src="pool-view.js"></script>
 <script>
 /* Copies the whole link, pool included, on this phone only. */
 (function () {
@@ -80,6 +90,45 @@
     }, function () {
       note.textContent = "Couldn't copy. Press and hold the address bar to copy it.";
     });
+  });
+})();
+/* Shows the pool in the link. Without one, or in an older browser, the
+   plain words above stay. */
+(function () {
+  var P = window.DrawWatchPool;
+  if (!P || !location.hash) return;
+  P.readPool(location.hash).then(function (pool) {
+    if (!pool) return;
+    var $ = function (id) { return document.getElementById(id); };
+    $("title").textContent = pool.name || pool.game + " pool";
+    document.title = (pool.name || pool.game + " pool") + " · DrawWatch";
+    var sub = [pool.game, pool.lines.length === 1 ? "1 line" : pool.lines.length + " lines"];
+    if (pool.members.length) sub.push(pool.members.length === 1 ? "1 person" : pool.members.length + " people");
+    if (pool.draws === 0) sub.push("every drawing");
+    else if (pool.draws) sub.push(pool.draws === 1 ? "1 drawing" : pool.draws + " drawings");
+    $("sub").textContent = sub.join(" · ");
+    var r = pool.result;
+    if (r) {
+      $("day").textContent = P.dayWords(r.date, r.session);
+      $("drawn").appendChild(P.resultBalls(pool));
+      r.words.forEach(function (w) { $("said").appendChild(P.el("p", "said", w)); });
+      $("latest").hidden = false;
+    }
+    $("lines-title").textContent = pool.lines.length === 1 ? "Our line" : "Our " + pool.lines.length + " lines";
+    pool.lines.forEach(function (line, i) {
+      var li = P.el("li");
+      li.appendChild(P.el("span", "n", i + 1));
+      li.appendChild(P.lineBalls(pool, line));
+      li.setAttribute("aria-label", "Line " + (i + 1) + ": " + P.lineWords(pool, line));
+      $("lines").appendChild(li);
+    });
+    if (pool.members.length) {
+      $("who").textContent = pool.members.join(", ");
+      $("who-card").hidden = false;
+    }
+    $("sheet").href = "pool-sheet" + location.hash;
+    $("plain").hidden = true;
+    $("view").hidden = false;
   });
 })();
 </script>
