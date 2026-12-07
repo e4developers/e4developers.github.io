@@ -60,6 +60,12 @@ html[data-device="android"] .for-android { display: flex; }
 html[data-device="ios"] .for-ios { display: flex; }
 html[data-device="desktop"] .for-desktop { display: flex; }
 
+/* Jackpot note: one line above the top bar while Mega Millions or Powerball is $500 million or more (written in by the drawwatch.app worker) */
+.jackpot-note { background: var(--ink); color: var(--ink-text); font-size: 15px; line-height: 1.4; }
+.jackpot-note .wrap { display: flex; flex-direction: column; gap: 4px; padding-top: 10px; padding-bottom: 10px; }
+.jackpot-note a { color: var(--ink-text); text-decoration-color: var(--ink-muted); }
+.jackpot-note a:hover { text-decoration-color: var(--ink-text); }
+
 /* Top bar */
 .top { position: sticky; top: 0; z-index: 5; background: rgba(245, 245, 242, 0.96); border-bottom: 1px solid var(--line); }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
