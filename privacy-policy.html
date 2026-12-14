@@ -30,14 +30,14 @@
 <main class="legal">
   <div class="wrap narrow">
     <h1>Privacy policy</h1>
-    <p class="updated">Effective and last updated December 11, 2026. Applies to DrawWatch on Android and iPhone, all versions, and to this website.</p>
+    <p class="updated">Effective and last updated December 14, 2026. Applies to DrawWatch on Android and iPhone, all versions, and to this website.</p>
 
     <p style="margin-top:24px">DrawWatch is a lottery ticket checker made by E4 Developers ("we", "us"). This policy explains what the app keeps on your phone, what it sends, who receives it, and the choices you have.</p>
 
     <div class="box summary">
       <p><strong style="color:var(--text)">The short version</strong></p>
       <ul>
-        <li>There's no account. Your tickets, pools, prize records and notes stay on your phone, unless you share them or back them up.</li>
+        <li>There's no account. Your tickets, pools, prize records and notes stay on your phone, unless you share them or back them up. Automatic backups, if you turn them on, are encrypted with a recovery code that only you have.</li>
         <li>When you scan a ticket, a cropped copy of the photo, with the barcode and serial number blacked out where the app finds them, is sent to an AI service (Anthropic's Claude) to double-check the numbers, only if you allow it. The app asks before the first scan that would send a photo. We don't keep it. You can turn this off at any time.</li>
         <li>The app shows ads through Google AdMob, including Meta Audience Network on Android, and uses Google Firebase for alerts, crash reports, usage statistics and checking that requests come from the real app. Those services collect device identifiers and similar data.</li>
         <li>We don't sell your personal information for money. On Android, ad companies may use device identifiers to personalize ads, which some state laws call "selling", "sharing" or "targeted advertising". You can opt out (see Ads).</li>
@@ -51,7 +51,7 @@
       <li>Prize records: wins, claim dates and reminders, what you were paid and any tax you enter.</li>
       <li>Private notes you add, such as where you keep a paper ticket.</li>
       <li>Saved number sets, and the dates you type into Number ideas.</li>
-      <li>Your settings, a copy of recent draw results so the app works offline, and what your home-screen widgets show.</li>
+      <li>Your settings, a copy of recent draw results so the app works offline, and what your home-screen widgets show. On iPhone, the Lock Screen widget shows only the game you pick and its next draw time, never your tickets or winnings.</li>
     </ul>
     <p>The take-home estimate uses the income, filing status and tax rate you type only to do the math on your phone. It doesn't save them.</p>
     <p>We never receive this information. It's deleted when you delete it in the app or uninstall the app, except for copies in backups (see Backups) and anything you share (see Sharing from the app).</p>
@@ -64,11 +64,11 @@
 
     <h3>Ticket scanning</h3>
     <ul>
-      <li>The first time you scan, the app asks whether it may double-check scans online. Nothing is sent until you say yes. Android versions before 2.0.16 double-checked without asking, with a line on the camera screen saying so, until turned off in settings.</li>
+      <li>The first time you scan, the app asks whether it may double-check scans online. Nothing is sent until you say yes. The app calls this service "our AI" or "an AI provider": it's Anthropic, as described below. Android versions before 2.0.16 double-checked without asking, with a line on the camera screen saying so, until turned off in settings.</li>
       <li>When double-checks are on and your phone is online, the app first makes a copy of the photo. It turns it upright, keeps only the ticket's printed lines, blacks out everything else and any barcode or serial number it recognizes, and removes the photo's hidden details, such as when and where it was taken. Masking may not catch every barcode, serial number or mark. Your phone reads the photo at the same time.</li>
       <li>The app sends that copy, and sometimes a close-up of the number rows, to our server. Our server sends it to Anthropic's Claude, which reads the numbers, and returns them to your phone. If your phone's reading and the AI's reading disagree, our server may ask a stronger Claude model to read the same copy once more.</li>
       <li>Our server doesn't store the photo. Anthropic processes it for us under its commercial terms: it doesn't use it to train its models, and it deletes it within 30 days. If its safety systems flag a request, it may keep it longer, up to 2 years, as described in Anthropic's privacy policy.</li>
-      <li>If you choose "Read on this phone only", or turn off "Double-check scans online" in Alerts &amp; settings, or you're offline, the photo never leaves your phone. Reading on the phone uses Google ML Kit, which runs on your device.</li>
+      <li>If you choose "Read on this phone only", or turn off "Double-check scans online" in You &gt; Games &amp; scanning, or you're offline, the photo never leaves your phone. Reading on the phone uses Google ML Kit, which runs on your device.</li>
       <li>To check that scan and ad-reward requests come from the real DrawWatch app, the app gets a short-lived token from Google Firebase App Check, which uses Google Play Integrity on Android and Apple's App Attest on iPhone. These services check the app and the device. They don't receive your photo or your tickets.</li>
       <li>To limit use, our server counts how many photos each install sends per day, using a random ID the app makes and a scrambled (hashed) form of your IP address. Past the daily limit, your phone reads tickets on its own. The counts are deleted after 2 days.</li>
       <li>Past the daily limit, you can choose to watch a short ad for a few more double-checks. Only then does the app give that ad the same random ID and a one-time code. Google AdMob sends our server a signed confirmation that the ad was watched, and our server records it with the daily counts to add the double-checks. These records are also deleted after 2 days.</li>
@@ -77,6 +77,8 @@
 
     <h3>Notifications</h3>
     <p>Result alerts and draw-night alerts are sent by our server through Firebase Cloud Messaging (Google) to the games you choose. To do that, Firebase gives your phone a device token and records which alert topics you follow. Our server doesn't keep device tokens. Win alerts, jackpot alerts and claim reminders are worked out and scheduled on your phone, by comparing your tickets with the results. You can turn any of them off in the app or in your phone's settings.</p>
+    <p>Ticket result alerts are optional and off until you turn them on in You &gt; Notifications &gt; Ticket results. They can tell you when a drawing your tickets were in had no win (one summary alert when more than three are ready at once), and remind you each Monday at 9 AM, on your phone's clock, to look over your week. Your phone works them out and shows them itself. Nothing about your tickets or results is sent to our server or to Firebase for them.</p>
+    <p>The "Show outcomes" and "Include prize amounts" switches on that screen also apply to win alerts and claim reminders. With them on, as win alerts have always worked, alerts can show results and prize amounts on your lock screen. Turn them off to keep those details off the lock screen.</p>
 
     <h3>Crash reports</h3>
     <p>If the app crashes, Firebase Crashlytics (Google) receives a report: what went wrong, the device model, the operating system and app versions, and a random installation ID. It doesn't include your tickets.</p>
@@ -89,7 +91,7 @@
     <p>On Android, AdMob mediation also lets Meta Audience Network provide ads. Meta may receive advertising and device identifiers, your IP address, device and app information, and ad interactions to select, deliver and measure ads and prevent fraud. DrawWatch does not use Meta Audience Network on iPhone. Meta's handling of this information is described in its <a href="https://www.facebook.com/privacy/policy/" rel="noopener">Privacy Policy</a>.</p>
     <ul>
       <li>In the European Economic Area, the UK and Switzerland, you're asked for consent before personalized ads, using Google's consent tool.</li>
-      <li>In some US states, the law lets you opt out of targeted advertising, or of the "sale" or "sharing" of personal information for ads. Where Google's consent tool offers it, you can opt out in the app under Alerts &amp; settings, About, Ad privacy choices.</li>
+      <li>In some US states, the law lets you opt out of targeted advertising, or of the "sale" or "sharing" of personal information for ads. Where Google's consent tool offers it, you can opt out in the app under You &gt; Data &amp; support &gt; About &gt; Ad privacy choices.</li>
       <li>On iPhone, the app shows non-personalized ads and doesn't track you across other companies' apps or websites.</li>
       <li>On Android you can reset or delete your advertising ID in your phone's settings at any time. Deleting it stops apps from using it for ads.</li>
     </ul>
@@ -103,7 +105,8 @@
       <li>When you share a pool, a result, a win card or a backup file, it goes through the app you pick, such as Messages or email, to the people you choose. We don't receive it.</li>
       <li>A pool link contains the pool's name, the names you typed for its members, its numbers, its drawings and its latest result. Anyone who has the link can see them, so share it only with your group.</li>
       <li>Our website's pool page and pool sheet read a pool link in your browser only. The part of the link after "#" isn't sent to our website's servers.</li>
-      <li>Private notes, such as where you keep a paper ticket, are never included in pool links or shares. They are included in your backup file (see Backups).</li>
+      <li>Private notes, such as where you keep a paper ticket, are never included in pool links or shares. They are included in backup files (see Backups).</li>
+      <li>"Send feedback" and "Request a game" open a new email to support@drawwatch.app in your own email app. Request a game fills in only the state and game in the subject. Nothing is sent unless you send it.</li>
     </ul>
 
     <h2>Our website</h2>
@@ -111,8 +114,23 @@
 
     <h2>Backups</h2>
     <ul>
-      <li>On Android, your tickets, pools, prize records, notes, saved numbers and settings are included in your phone's backup to your Google account if you have backup turned on. Google stores and encrypts it, not us. On iPhone, your device or iCloud backup may include them in the same way.</li>
-      <li>"Save backup file" makes a file on your phone with your tickets, pools, saved numbers, prize records and private notes. The file isn't encrypted: anyone who has it can read it. Where it goes (Drive, email, Files) is up to you. We never see it.</li>
+      <li>On Android, your tickets, pools, prize records, notes, saved numbers and settings are included in your phone's backup to your Google account if you have backup turned on. Google stores and encrypts it, not us. On iPhone, your device or iCloud backup may include them in the same way. The recovery code for automatic backups (below) is never saved on your phone, so it's never in these backups.</li>
+    </ul>
+
+    <h3>Automatic backups (optional)</h3>
+    <ul>
+      <li>Automatic backups are off until you set them up in You &gt; Data &amp; support &gt; Backup. The app first shows you a recovery code, once, as 13 groups of 4 characters, and asks you to type its last two groups back. Then you pick a folder with your phone's own folder picker.</li>
+      <li>The app saves an encrypted file named "drawwatch-locked-" with the date and time into that folder: once when you set up, when you tap "Back up now", and otherwise at most once a day while you use the app, if something changed. Each file holds your tickets with their notes, saved number sets, pools and prize records.</li>
+      <li>Your recovery code is the only key that opens these files. The files use standard public-key encryption (a libsodium "sealed box"). Your phone keeps only the matching public key, which can lock new files but can't open any. We never see your code or your files, and no one, including us, can recover a lost code. Without it, the files can't be opened.</li>
+      <li>Each file also carries, unencrypted, a short code ID: 8 characters worked out from the public key, so the app can tell you which recovery code a file needs. The ID can't open anything.</li>
+      <li>No DrawWatch server is involved. Whoever runs the folder you pick, such as Google Drive or iCloud Drive, stores and syncs the files under its own terms. It can see the files' names, sizes and dates and the code ID, but not what's inside.</li>
+      <li>On Android, the folder picker usually offers only the phone's own storage: cloud apps such as Google Drive, OneDrive and Dropbox generally don't offer folders there. The app then tells you the backups are saved on this phone and won't survive a lost or broken phone unless you copy or sync the folder somewhere else. On iPhone, you can pick a folder in iCloud Drive or another storage app in Files, or one on the iPhone itself.</li>
+      <li>Turning automatic backups off stops new files. Files already in the folder stay until you delete them there. If you turn backups on again, you can keep using the same recovery code.</li>
+    </ul>
+
+    <h3>Backup files you save yourself</h3>
+    <ul>
+      <li>"Save backup file" and "Share a copy" make a file with your tickets, pools, saved numbers, prize records and private notes. This file isn't encrypted: anyone who has it can read it. Where you save or send it (Drive, email, Files) is up to you. We never see it.</li>
     </ul>
 
     <h2>Who receives data</h2>
@@ -136,6 +154,7 @@
     <h2>How long data is kept</h2>
     <ul>
       <li>On your phone: until you delete it or uninstall the app.</li>
+      <li>Automatic backup files: in the folder you chose, until you delete them there.</li>
       <li>Our server: no personal data is stored, apart from the daily scan counts and ad-reward confirmations, which are deleted after 2 days, and Cloudflare's request logs, which are deleted within 7 days.</li>
       <li>Anthropic: scan photos are deleted within 30 days, unless flagged as described above.</li>
       <li>Google: according to Google's own retention settings and policies.</li>
@@ -147,6 +166,8 @@
     <ul>
       <li>Delete any ticket, pool, note or saved number set in the app, or uninstall the app to remove everything from your phone.</li>
       <li>Turn off online scan double-checks, alerts, or ad personalization in the app's settings.</li>
+      <li>Choose what ticket alerts show on your lock screen in You &gt; Notifications &gt; Ticket results.</li>
+      <li>Turn off automatic backups in You &gt; Data &amp; support &gt; Backup. Files already saved stay in your folder until you delete them there.</li>
       <li>Reset or delete your advertising ID in your phone's settings.</li>
       <li>Manage or delete your phone's backups in your Google or Apple account settings.</li>
     </ul>
@@ -158,7 +179,7 @@
     <p>DrawWatch is meant for adults 18 and over and isn't directed to children. We don't knowingly collect information from anyone under 18. If you believe a child has used the app and data was collected, contact us and we'll help remove it. If we learn that we collected personal information from a child under 13, we'll delete it.</p>
 
     <h2>Security</h2>
-    <p>Everything the app sends uses encrypted connections (HTTPS). Our data provider's key is kept on our server, never in the app. The backup file you save isn't encrypted (see Backups). No method of storage or transfer is perfectly secure, but we keep what we collect to a minimum.</p>
+    <p>Everything the app sends uses encrypted connections (HTTPS). Our data provider's key is kept on our server, never in the app. Automatic backup files are encrypted, and only your recovery code opens them. A backup file you save or share yourself isn't encrypted, so keep it somewhere private (see Backups). No method of storage or transfer is perfectly secure, but we keep what we collect to a minimum.</p>
 
     <h2>Where data is processed</h2>
     <p>Our server and the services above run mainly in the United States. If you use the app from elsewhere, your data may be processed there.</p>
