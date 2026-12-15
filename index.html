@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>E4 Developers: DrawWatch, DrawSight and Red Chevron Studios</title>
-<meta name="description" content="E4 Developers makes DrawWatch, a lottery ticket checker for Android and iPhone, and DrawSight, which turns a home inspector's photos into a draft report. Its Roblox games, starting with WHAT WE KEEP OUT, go out as Red Chevron Studios.">
+<title>E4 Developers: games and small apps</title>
+<meta name="description" content="E4 Developers is a solo developer making games and small apps: DrawWatch, DrawSight, and WHAT WE KEEP OUT on Roblox as Red Chevron Studios.">
 <meta name="author" content="E4 Developers">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#F5F5F2">
 <meta name="google-site-verification" content="H5CPbit4HnOmKxbe45nMqXhFQb_tYFMQeLm1g6-_eMU" />
 <meta property="og:title" content="E4 Developers">
-<meta property="og:description" content="DrawWatch (lottery ticket checker, Android and iPhone), DrawSight (inspection reporting) and WHAT WE KEEP OUT, a Roblox game from Red Chevron Studios.">
+<meta property="og:description" content="A solo developer making games and small apps: DrawWatch, DrawSight, and WHAT WE KEEP OUT on Roblox.">
 <meta property="og:url" content="https://e4developers.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="E4 Developers">
@@ -23,22 +23,41 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Unbounded:wght@700&display=swap">
 <link rel="stylesheet" href="drawwatch.css">
 <style>
-  /* This page only: three projects side by side on wide screens, the Built with Claude card across the row. */
-  .product.wide > p { max-width: 70ch; }
-  .product[id], .studio-about [id] { scroll-margin-top: 84px; }
-  .product .links { gap: 10px 18px; }
-  .studio-about { padding: 56px 0 64px; }
-  .studio-about .cols { display: grid; gap: 36px; }
-  .studio-about h2 { font-size: clamp(26px, 3vw, 34px); }
-  .studio-about .cols p { margin-top: 12px; }
-  .studio-about .cols a { color: var(--text); font-weight: 700; }
-  @media (min-width: 760px) {
-    .studio-about { max-width: none; }
-    .studio-about .cols { grid-template-columns: 1fr 1fr; gap: 56px; }
+  /* This page only. Shared type and colours come from drawwatch.css. */
+  .home { padding: 56px 0 48px; }
+  .home h1 { font-size: clamp(40px, 5.4vw, 68px); }
+  .home .lead { margin-top: 14px; font-size: clamp(19px, 1.9vw, 24px); color: var(--text-soft); }
+  .groups, .more { display: grid; gap: 18px; }
+  .groups { margin-top: 40px; }
+  .more { margin-top: 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 24px 26px; }
+  .card > h2 { font-size: 22px; letter-spacing: -0.01em; }
+  .card .sub { color: var(--muted); font-size: 15px; margin-top: 2px; }
+  .entry { display: grid; grid-template-columns: 56px 1fr; gap: 16px; align-items: start; margin-top: 20px; }
+  .entry + .entry { border-top: 1px solid var(--line); padding-top: 20px; }
+  .entry img { width: 56px; height: 56px; border-radius: 14px; }
+  .entry p { margin-top: 4px; }
+  .entry.game { grid-template-columns: 1fr; }
+  .entry.game img { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 14px; background: #000; }
+  .links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 8px; font-size: 15px; }
+  .card .primary { font-weight: 700; }
+  .card .meta { color: var(--muted); font-size: 15px; }
+  .card h3 + .meta { margin-top: 2px; }
+  .card h3 ~ p { margin-top: 6px; }
+  .home-foot { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
+  .home-foot .wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
+  .home-foot a { color: var(--text-soft); }
+  .home-foot .fine { margin-left: auto; }
+  @media (min-width: 560px) {
+    .entry.game { grid-template-columns: 200px 1fr; gap: 20px; }
+  }
+  @media (min-width: 900px) {
+    .groups { grid-template-columns: 1fr 1fr; }
+    .more { grid-template-columns: 1.6fr 1fr; }
+    .entry.game { grid-template-columns: 1fr; }
   }
   @media (min-width: 1120px) {
-    .products { grid-template-columns: repeat(3, 1fr); }
-    .product.wide { grid-column: 1 / -1; }
+    .entry.game { grid-template-columns: 248px 1fr; }
   }
 </style>
 <script type="application/ld+json">
@@ -48,7 +67,8 @@
   "name": "E4 Developers",
   "url": "https://e4developers.github.io/",
   "logo": "https://e4developers.github.io/img/drawwatch/icon-512.png",
-  "description": "The name behind DrawWatch (lottery ticket checker for Android and iPhone), DrawSight (photo-first inspection reporting for licensed home inspectors) and, as Red Chevron Studios, the Roblox game WHAT WE KEEP OUT.",
+  "description": "A solo developer making games and small apps: DrawWatch, DrawSight, and WHAT WE KEEP OUT on Roblox as Red Chevron Studios.",
+  "email": "support@drawwatch.app",
   "makesOffer": [
     { "@type": "Offer", "itemOffered": { "@type": "SoftwareApplication", "name": "DrawWatch", "operatingSystem": "Android, iOS", "applicationCategory": "EntertainmentApplication", "url": "https://drawwatch.app/", "downloadUrl": "https://play.google.com/store/apps/details?id=com.numcheck.app", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } } },
     { "@type": "Offer", "itemOffered": { "@type": "SoftwareApplication", "name": "DrawSight", "operatingSystem": "iOS, Android", "applicationCategory": "BusinessApplication", "url": "https://drawsight.app/" } },
@@ -58,132 +78,84 @@
 </script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
 
-<header class="top">
+<main id="main" class="home">
   <div class="wrap">
-    <a class="top-brand" href="./"><span class="brand-mark" aria-hidden="true">E4</span>E4 Developers</a>
-    <nav aria-label="Site">
-      <a href="https://drawwatch.app/">DrawWatch</a>
-      <a href="https://drawsight.app/" rel="noopener">DrawSight</a>
-      <a class="hide-sm" href="#what-we-keep-out">Roblox</a>
-    </nav>
-  </div>
-</header>
+    <h1>E4 Developers</h1>
+    <p class="lead">A solo developer making games and small apps.</p>
 
-<main id="main">
-  <div class="wrap">
-    <div class="studio-hero">
-      <h1>Two apps and a Roblox game.</h1>
-      <p class="lead">DrawWatch checks lottery tickets. DrawSight is for home inspectors. Both keep your data on your device, not on our servers. WHAT WE KEEP OUT is a monster hunt on Roblox from Red Chevron Studios.</p>
+    <div class="groups">
+      <section class="card" aria-labelledby="apps">
+        <h2 id="apps">Apps</h2>
+        <div class="entry">
+          <img src="img/drawwatch/icon-192.png" alt="" width="56" height="56">
+          <div>
+            <h3>DrawWatch</h3>
+            <p>Scans lottery tickets and checks every line against the draws. Free on Android and iPhone.</p>
+            <div class="links">
+              <a class="primary" href="https://drawwatch.app/">drawwatch.app</a>
+              <a href="https://play.google.com/store/apps/details?id=com.numcheck.app" rel="noopener">Google Play</a>
+              <a href="https://apps.apple.com/us/app/drawwatch-lottery-scanner/id6760988938" rel="noopener">App Store</a>
+            </div>
+          </div>
+        </div>
+        <div class="entry">
+          <img src="https://drawsight.app/assets/logo.png" alt="" width="56" height="56">
+          <div>
+            <h3>DrawSight</h3>
+            <p>Turns a home inspector's photos into a draft report. Pilot access on iPhone and Android.</p>
+            <div class="links">
+              <a class="primary" href="https://drawsight.app/" rel="noopener">drawsight.app</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="games" id="red-chevron-studios">
+        <h2 id="games">Games</h2>
+        <p class="sub">On Roblox as <a href="https://www.roblox.com/communities/279265964/Red-Chevron-Studios" rel="noopener">Red Chevron Studios</a></p>
+        <div class="entry game">
+          <a href="https://www.roblox.com/games/109570534956724/WHAT-WE-KEEP-OUT" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/games/what-we-keep-out.png" alt="" width="768" height="432"></a>
+          <div>
+            <h3>WHAT WE KEEP OUT</h3>
+            <p>A 4v1 monster hunt: four hunters track one monster that eats to grow. Free to play on computer, phone, tablet and console.</p>
+            <div class="links">
+              <a class="primary" href="https://www.roblox.com/games/109570534956724/WHAT-WE-KEEP-OUT" rel="noopener">Play on Roblox</a>
+              <a href="https://corporalv1.github.io/built-with-claude/what-we-keep-out.html" rel="noopener">Read the pitch</a>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
 
-    <div class="products">
-      <article class="product">
-        <div class="product-head">
-          <img src="img/drawwatch/icon-192.png" alt="" width="60" height="60">
-          <div><h2>DrawWatch</h2><div class="meta">Lottery ticket checker · Android and iPhone · Free</div></div>
-        </div>
-        <p>Scan a ticket from any of 15 draw games, Powerball and Mega Millions included. DrawWatch checks it against every draw it's in and shows what each line won.</p>
-        <ul>
-          <li>Scan a ticket, or tap the numbers in</li>
-          <li>The prize for every line, add-ons included</li>
-          <li>Alerts when results are in and when a ticket wins</li>
-          <li>Free with ads, no account</li>
-        </ul>
-        <div class="links">
-          <a class="primary" href="https://drawwatch.app/">See DrawWatch</a>
-          <a href="https://play.google.com/store/apps/details?id=com.numcheck.app" rel="noopener">Google Play</a>
-          <a href="https://apps.apple.com/us/app/drawwatch-lottery-scanner/id6760988938" rel="noopener">App Store</a>
-        </div>
-      </article>
-
-      <article class="product">
-        <div class="product-head">
-          <img src="https://drawsight.app/assets/logo.png" alt="" width="60" height="60">
-          <div><h2>DrawSight</h2><div class="meta">Inspection reporting · iPhone and Android · Pilot access</div></div>
-        </div>
-        <p>Photo-first reporting for licensed home inspectors. AI sorts each photo into the right report section, drafts the finding text and suggests severity. The inspector reviews and ships.</p>
-        <ul>
-          <li>Photo routing and finding drafts</li>
-          <li>Inspection data stays on the phone</li>
-          <li>State-aware PDF export with the inspector's seal</li>
-          <li>No AI training on inspection photos</li>
-        </ul>
-        <div class="links">
-          <a class="primary" href="https://drawsight.app/" rel="noopener">See DrawSight</a>
-        </div>
-      </article>
-
-      <article class="product" id="what-we-keep-out">
-        <div class="product-head">
-          <div><h2>WHAT WE KEEP OUT</h2><div class="meta">Roblox game · Red Chevron Studios · Free to play</div></div>
-        </div>
-        <p>A 4v1 monster hunt. Four armed hunters track one player-controlled monster through the forest while it eats to grow.</p>
-        <ul>
-          <li>Play a hunter or the monster</li>
-          <li>Five players a match, a 12-minute hunt</li>
-          <li>Computer, phone, tablet and console</li>
-          <li>Bots fill empty seats</li>
-        </ul>
-        <div class="links">
-          <a class="primary" href="https://www.roblox.com/games/109570534956724/WHAT-WE-KEEP-OUT" rel="noopener">Play on Roblox</a>
-          <a href="https://corporalv1.github.io/built-with-claude/what-we-keep-out.html" rel="noopener">Read the pitch</a>
-        </div>
-      </article>
-
-      <article class="product wide" id="built-with-claude">
-        <div class="product-head">
-          <div><h2>Built with Claude</h2><div class="meta">One builder · One AI · Real apps</div></div>
-        </div>
-        <p>How these apps and games get made, on a site of its own: “I'm not a developer. I just had ideas stuck in my head and no way to get them out.” It covers each project and the playbook, How I Build.</p>
+    <div class="more">
+      <section class="card" aria-labelledby="built">
+        <h3 id="built">Built with Claude</h3>
+        <div class="meta">One builder · One AI · Real apps</div>
+        <p>How these apps and games get made, and the playbook, How I Build.</p>
         <div class="links">
           <a class="primary" href="https://corporalv1.github.io/built-with-claude/" rel="noopener">See Built with Claude</a>
           <a href="https://github.com/Corporalv1/built-with-claude/blob/main/HOW-I-BUILD.md" rel="noopener">How I Build</a>
         </div>
-      </article>
+      </section>
+
+      <section class="card" aria-labelledby="contact" id="contact-us">
+        <h3 id="contact">Contact</h3>
+        <p><a class="primary" href="mailto:support@drawwatch.app">support@drawwatch.app</a></p>
+        <p class="meta">DrawSight help: <a href="mailto:support@drawsight.app">support@drawsight.app</a></p>
+      </section>
     </div>
   </div>
-
-  <section>
-    <div class="wrap">
-      <div class="studio-about">
-        <div class="cols">
-          <div>
-            <h2>About E4 Developers</h2>
-            <p class="lead">E4 Developers is the name these apps and games go out under. We build things we'd use ourselves: fast, plain to read, and careful with your data.</p>
-          </div>
-          <div id="red-chevron-studios">
-            <h2>Red Chevron Studios</h2>
-            <p class="lead">Red Chevron Studios is E4 Developers' name on Roblox, where its games are published. The first, WHAT WE KEEP OUT, is free to play now. <a href="https://www.roblox.com/communities/279265964/Red-Chevron-Studios" rel="noopener">Red Chevron Studios on Roblox</a></p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 </main>
 
-<footer>
+<footer class="home-foot">
   <div class="wrap">
-    <nav aria-label="DrawWatch">
-      <a href="https://drawwatch.app/">DrawWatch</a>
-      <a href="press">DrawWatch press</a>
-      <a href="privacy-policy.html">DrawWatch privacy</a>
-      <a href="terms-of-service.html">DrawWatch terms</a>
-      <a href="mailto:support@drawwatch.app">support@drawwatch.app</a>
-    </nav>
-    <nav aria-label="DrawSight">
-      <a href="https://drawsight.app/" rel="noopener">DrawSight</a>
-      <a href="https://drawsight.app/privacy-policy.html" rel="noopener">DrawSight privacy</a>
-      <a href="https://drawsight.app/terms-of-service.html" rel="noopener">DrawSight terms</a>
-      <a href="mailto:support@drawsight.app">support@drawsight.app</a>
-    </nav>
-    <nav aria-label="Red Chevron Studios">
-      <a href="https://www.roblox.com/games/109570534956724/WHAT-WE-KEEP-OUT" rel="noopener">WHAT WE KEEP OUT on Roblox</a>
-      <a href="https://www.roblox.com/communities/279265964/Red-Chevron-Studios" rel="noopener">Red Chevron Studios on Roblox</a>
-      <a href="https://corporalv1.github.io/built-with-claude/" rel="noopener">Built with Claude</a>
-    </nav>
-    <p class="fine">© 2026 E4 Developers.</p>
+    <a href="privacy-policy.html">DrawWatch privacy</a>
+    <a href="terms-of-service.html">DrawWatch terms</a>
+    <a href="press">DrawWatch press</a>
+    <a href="https://drawsight.app/privacy-policy.html" rel="noopener">DrawSight privacy</a>
+    <a href="https://drawsight.app/terms-of-service.html" rel="noopener">DrawSight terms</a>
+    <span class="fine">© 2026 E4 Developers.</span>
   </div>
 </footer>
 
