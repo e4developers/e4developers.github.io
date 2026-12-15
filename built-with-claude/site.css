@@ -1,0 +1,50 @@
+/* Built with Claude pages on the E4D site. Shared type and colours come from ../drawwatch.css. */
+.e4d-top { border-bottom: 1px solid var(--line); background: var(--bg); }
+.e4d-top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+.e4d-brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-family: var(--display); font-weight: 700; font-size: 18px; }
+.e4d-brand img { height: 20px; width: auto; }
+.e4d-top nav { display: flex; gap: 22px; font-size: 15px; }
+.e4d-top nav a { color: var(--muted); text-decoration: none; }
+.e4d-top nav a:hover, .e4d-top nav a[aria-current="page"] { color: var(--text); }
+
+.bwc { padding: 48px 0 56px; }
+.bwc h1 { font-size: clamp(38px, 5.2vw, 64px); }
+.bwc .lead { margin-top: 16px; max-width: 680px; }
+.bwc h2 { font-size: clamp(24px, 2.6vw, 30px); margin: 48px 0 16px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 24px 26px; }
+.card h3 + .meta { margin-top: 2px; }
+.card .meta { color: var(--muted); font-size: 15px; }
+.card p { margin-top: 8px; }
+.links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; font-size: 15px; }
+.links .primary { font-weight: 700; }
+
+.spot { display: grid; gap: 22px; align-items: center; }
+.spot img { width: 100%; border-radius: 14px; background: #000; aspect-ratio: 16 / 9; object-fit: cover; }
+.grid { display: grid; gap: 18px; }
+.prose { max-width: 720px; }
+.prose p + p { margin-top: 14px; }
+
+.bwc-foot { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
+.bwc-foot .wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; }
+.bwc-foot a { color: var(--text-soft); }
+.bwc-foot .fine { margin-left: auto; }
+
+/* How I Build: one long read */
+.read { max-width: 720px; }
+.read h1 { font-size: clamp(30px, 4vw, 44px); line-height: 1.12; }
+.read h2 { font-size: 22px; margin: 40px 0 10px; }
+.read p, .read li { color: var(--text-soft); }
+.read p { margin-top: 14px; }
+.read ul, .read ol { padding-left: 1.3em; margin-top: 12px; }
+.read li + li { margin-top: 8px; }
+.read strong { color: var(--text); }
+.read code { background: #ECECE7; border-radius: 5px; padding: 1px 5px; font-size: 0.9em; color: var(--text); }
+.read .sign { margin-top: 32px; color: var(--muted); }
+
+@media (min-width: 900px) {
+  .spot { grid-template-columns: 1.1fr 1fr; }
+  .grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 520px) {
+  .e4d-top nav .hide-sm { display: none; }
+}

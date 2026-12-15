@@ -12,24 +12,26 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/e4d/chevrons-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../img/e4d/chevrons-192.png">
 <style>
   :root {
-    --bg: #0b0c0f;
-    --panel: #14161b;
-    --panel-2: #1b1e25;
-    --line: #2a2e38;
-    --text: #ece8e0;
-    --muted: #a3a6ae;
-    --faint: #6f737d;
+    --bg: #0C0D0F;
+    --panel: #16181B;
+    --panel-2: #1D2024;
+    --line: #2B2F34;
+    --text: #F3F4F6;
+    --muted: #A0A7B0;
+    --faint: #737A84;
     --red: #e3282f;
     --red-soft: rgba(227, 40, 47, 0.12);
     --red-line: rgba(227, 40, 47, 0.38);
-    --bone: #efe9dc;
-    --green: #5fd38d;
+    --bone: #F3F4F6;
+    --green: #5CF2A8;
     --violet: #a98bff;
-    --display: "Oswald", "Arial Narrow", Impact, sans-serif;
-    --body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --display: "Unbounded", system-ui, sans-serif;
+    --body: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
@@ -46,6 +48,17 @@
   a:hover { text-decoration-color: var(--red); }
   .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
   .narrow { max-width: 760px; }
+
+  /* ---------- E4D top bar ---------- */
+  .e4d-top { border-bottom: 1px solid var(--line); }
+  .e4d-top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+  .e4d-brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-family: var(--display); font-weight: 700; font-size: 18px; }
+  .e4d-brand img { height: 20px; width: auto; }
+  .e4d-top nav { display: flex; gap: 22px; font-size: 15px; }
+  .e4d-top nav a { color: var(--muted); text-decoration: none; }
+  .e4d-top nav a:hover { color: var(--text); }
+  @media (max-width: 520px) { .e4d-top nav .hide-sm { display: none; } }
+  @media print { .e4d-top { display: none; } }
 
   /* ---------- hero ---------- */
   .hero {
@@ -73,14 +86,13 @@
   .lede {
     font-family: var(--display);
     font-weight: 600;
-    font-size: clamp(1.45rem, 3.6vw, 2.2rem);
-    line-height: 1.2;
-    letter-spacing: 0.01em;
+    font-size: clamp(1.3rem, 3vw, 1.85rem);
+    line-height: 1.22;
+    letter-spacing: -0.01em;
     max-width: 760px;
-    text-shadow: 0 2px 18px rgba(0,0,0,0.85);
   }
   .lede em { font-style: normal; color: var(--red); }
-  .sub { margin-top: 14px; color: #d6d2ca; max-width: 680px; font-size: 1.05rem; text-shadow: 0 1px 12px rgba(0,0,0,0.9); }
+  .sub { margin-top: 14px; color: #d6d2ca; max-width: 680px; font-size: 1.05rem; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
   .chip {
     font-size: 0.78rem; font-weight: 600;
@@ -116,10 +128,10 @@
   }
   h2 {
     font-family: var(--display); font-weight: 600;
-    font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.12; letter-spacing: 0.005em;
+    font-size: clamp(1.45rem, 3.2vw, 2rem); line-height: 1.15; letter-spacing: -0.015em;
     margin-bottom: 16px;
   }
-  h3 { font-family: var(--display); font-weight: 600; font-size: 1.3rem; letter-spacing: 0.01em; margin-bottom: 8px; }
+  h3 { font-family: var(--display); font-weight: 600; font-size: 1.1rem; letter-spacing: -0.01em; margin-bottom: 8px; }
   p + p { margin-top: 12px; }
   .muted { color: var(--muted); }
   .big { font-size: 1.1rem; }
@@ -132,7 +144,7 @@
   .card ul { padding-left: 18px; margin-top: 8px; }
   .card li + li { margin-top: 5px; }
   .card .tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); margin-bottom: 6px; }
-  .card.accent { border-color: var(--red-line); background: linear-gradient(180deg, var(--red-soft), var(--panel) 60%); }
+  .card.accent { border-color: var(--red-line); }
 
   /* loop */
   .loop { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
@@ -228,7 +240,7 @@
     background: var(--bg); border: 2px solid var(--faint);
   }
   .timeline li.done::before { background: var(--bone); border-color: var(--bone); }
-  .timeline li.now::before { background: var(--red); border-color: var(--red); box-shadow: 0 0 0 4px var(--red-soft); }
+  .timeline li.now::before { background: var(--red); border-color: var(--red); }
   .timeline .when { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); }
   .timeline li.now .when { color: var(--red); }
   .timeline h4 { font-family: var(--display); font-weight: 600; font-size: 1.15rem; margin: 2px 0 4px; }
@@ -348,6 +360,16 @@
 </head>
 <body>
 
+<div class="e4d-top">
+  <div class="wrap">
+    <a class="e4d-brand" href="../"><img src="../img/e4d/chevrons.png" alt="" width="201" height="128">E4D</a>
+    <nav aria-label="Built with Claude">
+      <a href="./">Built with Claude</a>
+      <a class="hide-sm" href="how-i-build.html">How I Build</a>
+    </nav>
+  </div>
+</div>
+
 <header class="hero">
   <div class="hero-inner">
     <span class="studio"><img src="img/banished/chevron.png" alt="">Red Chevron Studios · on Roblox</span>
@@ -356,7 +378,7 @@
     <p class="lede">Four hunters. One monster that <em>eats to grow.</em> By the end of the match, the hunted becomes the hunter.</p>
     <p class="sub">WHAT WE KEEP OUT is a 4v1 asymmetric monster hunt. Four first-person hunters with real guns and a plan track a player-controlled monster through a living forest, while it feeds on wildlife and fallen hunters to evolve through three stages.</p>
     <div class="chips">
-      <span class="chip status">● Public on Roblox 25 November</span>
+      <span class="chip status">Public on Roblox since 25 November</span>
       <span class="chip">5 players per match</span>
       <span class="chip">12-minute hunt</span>
       <span class="chip">Computer · Phone · Tablet · Console</span>
@@ -773,7 +795,7 @@
   <div class="grid2">
     <div class="card accent">
       <div class="tag">Founder & creative director</div>
-      <h3>Anthony Claudio</h3>
+      <h3>Anthony</h3>
       <p>Owns the design, the feel and every final call. Nothing counts as done until he has played it: every weapon, camera and animation in the game was accepted or rejected by him in Roblox Studio. He runs the playtests, the roadmap and the studio, Red Chevron Studios.</p>
     </div>
     <div class="card">
@@ -824,11 +846,11 @@
 <footer>
   <div class="wrap">
     <h2>Talk to us</h2>
-    <p class="muted narrow">WHAT WE KEEP OUT goes public on Roblox on 25 November. A live walkthrough in Roblox Studio or a deeper look at any system is available on request.</p>
+    <p class="muted narrow">WHAT WE KEEP OUT has been public on Roblox since 25 November. A live walkthrough in Roblox Studio or a deeper look at any system is available on request.</p>
     <div class="contact">
-      <div><b>Founder & creative director</b>Anthony Claudio</div>
+      <div><b>Founder & creative director</b>Anthony · E4D</div>
       <div><b>Studio</b><a href="https://www.roblox.com/communities/279265964">Red Chevron Studios</a> on Roblox</div>
-      <div><b>GitHub</b><a href="https://github.com/Corporalv1">@Corporalv1</a></div>
+      <div><b>E4D</b><a href="../">e4developers.github.io</a></div>
       <div><b>X</b><a href="https://x.com/C0RPORAL">@C0RPORAL</a></div>
     </div>
     <p class="fine">WHAT WE KEEP OUT is the final name (until 28 September 2026 the game's working title was BANISHED). Screenshots are in-engine captures from development builds. The game, its characters, lore and art are original works of Red Chevron Studios. Figures on this page were read from the project on 23 November 2026. <a href="https://e4developers.github.io/built-with-claude/">More from this builder</a>.</p>

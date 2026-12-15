@@ -3,36 +3,39 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>How I Build Real Apps With Claude — Built with Claude</title>
+<title>How I Build Real Apps With Claude — E4D</title>
 <meta name="description" content="How I Build: real apps with Claude, from a guy who can't code. The process behind the Built with Claude projects.">
+<meta name="author" content="E4 Developers">
+<meta property="og:title" content="How I Build Real Apps With Claude">
+<meta property="og:description" content="Real apps with Claude, from a guy who can't code: the process behind DrawWatch, DrawSight and WHAT WE KEEP OUT.">
+<meta property="og:url" content="https://e4developers.github.io/built-with-claude/how-i-build.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="E4 Developers">
 <link rel="canonical" href="https://e4developers.github.io/built-with-claude/how-i-build.html">
-<style>
-  :root { --bg: #0f1117; --panel: #171a23; --text: #e8eaf0; --muted: #b4bac8; --accent: #d97757; --border: #2a2f3d; }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text);
-    font: 17px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    -webkit-font-smoothing: antialiased; }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 32px 22px 72px; }
-  .back { display: inline-block; margin-bottom: 28px; color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
-  .back:hover { text-decoration: underline; }
-  h1 { font-size: clamp(1.7rem, 5vw, 2.3rem); line-height: 1.2; margin: 0 0 20px; letter-spacing: -0.01em; }
-  h2 { font-size: 1.3rem; margin: 40px 0 12px; }
-  p, li { color: var(--muted); }
-  strong { color: var(--text); }
-  ul, ol { padding-left: 1.3em; }
-  li + li { margin-top: 6px; }
-  a { color: var(--accent); }
-  code { background: var(--panel); border: 1px solid var(--border); border-radius: 5px; padding: 1px 5px; font-size: 0.9em; color: var(--text); }
-  pre { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px; overflow-x: auto; }
-  pre code { border: 0; padding: 0; }
-  blockquote { margin: 16px 0; padding: 4px 16px; border-left: 3px solid var(--border); }
-</style>
+<link rel="icon" type="image/png" sizes="32x32" href="../img/e4d/chevrons-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../img/e4d/chevrons-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Unbounded:wght@700&display=swap">
+<link rel="stylesheet" href="../drawwatch.css">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-<main class="wrap">
-<a class="back" href="./">Built with Claude</a>
+
+<header class="e4d-top">
+  <div class="wrap">
+    <a class="e4d-brand" href="../"><img src="../img/e4d/chevrons.png" alt="" width="201" height="128">E4D</a>
+    <nav aria-label="Built with Claude">
+      <a href="./">Built with Claude</a>
+      <a href="how-i-build.html" aria-current="page">How I Build</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="bwc">
+  <article class="wrap"><div class="read">
 <h1>How I Build Real Apps With Claude (From a Guy Who Can't Code)</h1>
-<p>I can't write code from scratch. Not Dart, not Luau, none of it. Two years ago "ship an app" was not a sentence in my vocabulary. Today I have an app live on Google Play and four more projects in the works, all built by a two-member team: me and Claude.</p>
+<p>I can't write code from scratch. Not Dart, not Luau, none of it. Two years ago "ship an app" was not a sentence in my vocabulary. Today I have an app live on Google Play and more projects in the works, all built by a two-member team: me and Claude.</p>
 <p>The trick wasn't learning to be a developer. It was learning to run Claude like a tiny dev team that forgets everything overnight.</p>
 <p>This is the actual process. Before writing this we went back through every repo I have and pulled out the stuff that shows up in all of them. Nothing here is theory. Every point came from doing it wrong first.</p>
 <h2>1. Every project gets a constitution</h2>
@@ -53,7 +56,7 @@
 <li><strong>Runbooks</strong> for stuff that fires later. The launch day checklist, the rare admin procedure. You write them when the knowledge is fresh and file them until needed.</li>
 <li><strong>An archive.</strong> Finished work moves out of the active docs but never gets deleted. Solved problems come back, so the notes stay findable.</li>
 </ul>
-<p>You, the human, are the memory and the referee. These files are how one person keeps five projects straight.</p>
+<p>You, the human, are the memory and the referee. These files are how one person keeps several projects straight.</p>
 <h2>3. Write down the lesson, not just the fix</h2>
 <p>When something breaks, the fix goes in the code and the lesson goes in the constitution, with a date. Real example from one of my projects: two Claude sessions were sharing one folder, and a lazy <code>git commit -a</code> swept the other session's work into an unrelated commit. The fix took a minute. The lesson (only stage the files you actually edited, read <code>git status</code> before every commit) is now law, dated the day we learned it. Hasn't happened since.</p>
 <p>Same deal when a locked decision has to change, like a package that won't install or a store rejection. We write down what changed, why, and what forced it. Next session doesn't re-fight a settled battle.</p>
@@ -82,14 +85,24 @@
 <p>Being honest. Claude does not remove the need to:</p>
 <ul>
 <li><strong>Make decisions.</strong> It will hand you options forever if you let it. Your project moves at the speed of your decisions.</li>
-<li><strong>Show up.</strong> Five projects means five sets of docs to keep true. That's the price of being the memory.</li>
+<li><strong>Show up.</strong> Every project means another set of docs to keep true. That's the price of being the memory.</li>
 <li><strong>Care.</strong> The gap between "works" and "worth using" gets closed by you insisting on it, feature by feature.</li>
 </ul>
 <h2>The point</h2>
 <p>I was never going to hand copy thousands of lines of code from tutorials into folders. That path was closed to me, and I'd made peace with my ideas staying imaginary.</p>
 <p>Claude didn't make me a developer. It made me the director of a tiny dev team that happens to not be human. That's a different job, and it turns out it's enough to ship.</p>
 <p>If you're like me, ideas and no degree, willing to be the referee, the memory, and the QA department, then the wall you think is standing between you and shipping isn't there anymore.</p>
-<p>Anthony (<a href="https://github.com/Corporalv1">@Corporalv1</a>)</p>
+<p class="sign">Anthony · E4D</p>
+  </div></article>
 </main>
+
+<footer class="bwc-foot">
+  <div class="wrap">
+    <a href="./">Built with Claude</a>
+    <a href="../">E4D home</a>
+    <span class="fine">© 2026 E4 Developers.</span>
+  </div>
+</footer>
+
 </body>
 </html>

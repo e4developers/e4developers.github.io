@@ -3,251 +3,98 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Built with Claude — Anthony Claudio</title>
-<meta name="description" content="Solo builder turning ideas into shipped apps with Claude. Flutter, Roblox, and more.">
-<style>
-  :root {
-    --bg: #0f1117;
-    --panel: #171a23;
-    --panel-2: #1d212d;
-    --text: #e8eaf0;
-    --muted: #9aa1b2;
-    --accent: #d97757;
-    --accent-soft: rgba(217, 119, 87, 0.12);
-    --green: #4ade80;
-    --border: #2a2f3d;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
-
-  header { padding: 96px 0 64px; text-align: center; }
-  .eyebrow {
-    display: inline-block;
-    background: var(--accent-soft);
-    color: var(--accent);
-    border: 1px solid rgba(217, 119, 87, 0.3);
-    border-radius: 999px;
-    padding: 6px 16px;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    margin-bottom: 24px;
-  }
-  h1 {
-    font-size: clamp(2.2rem, 6vw, 3.4rem);
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    line-height: 1.15;
-  }
-  h1 .accent { color: var(--accent); }
-  .tagline {
-    margin-top: 16px;
-    font-size: clamp(1.05rem, 2.5vw, 1.25rem);
-    color: var(--muted);
-    font-style: italic;
-  }
-  .intro {
-    margin: 28px auto 0;
-    max-width: 640px;
-    color: var(--muted);
-    font-size: 1.02rem;
-  }
-
-  .stats {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-top: 40px;
-  }
-  .stat {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 14px 22px;
-    min-width: 130px;
-  }
-  .stat .num { font-size: 1.6rem; font-weight: 800; color: var(--accent); }
-  .stat .label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
-
-  section.wrap { padding-top: 40px; padding-bottom: 40px; }
-  h2 {
-    font-size: 1.5rem;
-    font-weight: 700;
-    margin-bottom: 24px;
-    letter-spacing: -0.01em;
-  }
-  h2 span { color: var(--accent); margin-right: 8px; }
-
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 16px;
-  }
-  .card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 22px;
-    transition: transform 0.15s ease, border-color 0.15s ease;
-  }
-  .card:hover { transform: translateY(-3px); border-color: var(--accent); }
-  .card-link { display: block; color: inherit; text-decoration: none; }
-  .card .emoji { font-size: 1.8rem; }
-  .card h3 { font-size: 1.05rem; font-weight: 700; margin: 10px 0 6px; }
-  .card p { font-size: 0.9rem; color: var(--muted); }
-  .card .meta {
-    display: flex;
-    gap: 8px;
-    margin-top: 14px;
-    flex-wrap: wrap;
-  }
-  .chip {
-    font-size: 0.72rem;
-    font-weight: 600;
-    padding: 3px 10px;
-    border-radius: 999px;
-    background: var(--panel-2);
-    border: 1px solid var(--border);
-    color: var(--muted);
-  }
-  .chip.live { color: var(--green); border-color: rgba(74, 222, 128, 0.35); background: rgba(74, 222, 128, 0.08); }
-  .chip.wip { color: var(--accent); border-color: rgba(217, 119, 87, 0.35); background: var(--accent-soft); }
-
-  .feature {
-    display: block;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    overflow: hidden;
-    color: inherit;
-    text-decoration: none;
-    transition: border-color 0.15s ease;
-  }
-  .feature:hover { border-color: var(--accent); }
-  .feature img { display: block; width: 100%; aspect-ratio: 16 / 7; object-fit: cover; object-position: center 35%; }
-  .feature-body { padding: 22px; }
-  .feature-body h3 { font-size: 1.3rem; font-weight: 800; letter-spacing: 0.04em; margin-bottom: 6px; }
-  .feature-body p { color: var(--muted); font-size: 0.95rem; margin-bottom: 14px; }
-
-  .how {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 32px;
-  }
-  .how p { color: var(--muted); }
-  .how p + p { margin-top: 12px; }
-  .how strong { color: var(--text); }
-
-  footer {
-    padding: 56px 0 72px;
-    text-align: center;
-    color: var(--muted);
-    font-size: 0.9rem;
-  }
-  footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
-  footer a:hover { text-decoration: underline; }
-  .btn {
-    display: inline-block;
-    background: var(--accent);
-    color: #fff !important;
-    padding: 12px 28px;
-    border-radius: 10px;
-    font-weight: 700;
-    text-decoration: none !important;
-    margin-bottom: 20px;
-    transition: opacity 0.15s ease;
-  }
-  .btn:hover { opacity: 0.9; }
-</style>
+<title>Built with Claude — E4D</title>
+<meta name="description" content="How one person builds and ships apps and games with Claude: DrawWatch, DrawSight and WHAT WE KEEP OUT, and the playbook, How I Build.">
+<meta name="author" content="E4 Developers">
+<meta property="og:title" content="Built with Claude — E4D">
+<meta property="og:description" content="How one person builds and ships apps and games with Claude, and the playbook, How I Build.">
+<meta property="og:url" content="https://e4developers.github.io/built-with-claude/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="E4 Developers">
+<link rel="canonical" href="https://e4developers.github.io/built-with-claude/">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/e4d/chevrons-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../img/e4d/chevrons-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Unbounded:wght@700&display=swap">
+<link rel="stylesheet" href="../drawwatch.css">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 
-<header class="wrap">
-  <div class="eyebrow">One builder · One AI · Real apps</div>
-  <h1>Ideas out of my head,<br>into <span class="accent">people's hands</span></h1>
-  <p class="tagline">"Just a guy trying to make a dream."</p>
-  <p class="intro">
-    I'm not a developer. I just had ideas stuck in my head and no way to get them out.
-    Then I found Claude, and now me and it design, build, test, and ship real apps.
-  </p>
-  <div class="stats">
-    <div class="stat"><div class="num">5</div><div class="label">Projects</div></div>
-    <div class="stat"><div class="num">1</div><div class="label">Live on Google Play</div></div>
-    <div class="stat"><div class="num">1</div><div class="label">Person</div></div>
+<header class="e4d-top">
+  <div class="wrap">
+    <a class="e4d-brand" href="../"><img src="../img/e4d/chevrons.png" alt="" width="201" height="128">E4D</a>
+    <nav aria-label="Built with Claude">
+      <a href="./" aria-current="page">Built with Claude</a>
+      <a href="how-i-build.html">How I Build</a>
+    </nav>
   </div>
 </header>
 
-<section class="wrap">
-  <h2><span>▸</span>Spotlight</h2>
-  <a class="feature" href="what-we-keep-out.html">
-    <img src="img/banished/share-lineart.jpg" alt="WHAT WE KEEP OUT: 4 HUNTERS. 1 MONSTER., the line-art wordmark between the two Monsters above four hunters">
-    <div class="feature-body">
-      <h3>WHAT WE KEEP OUT</h3>
-      <p>Four hunters. One monster that eats to grow. My biggest project: 143 days, 20,131 commits, and every system running end to end. Public on Roblox from 25 November. Read the pitch, what's built and where it stands.</p>
-      <span class="chip wip">Read the pitch →</span>
-    </div>
-  </a>
-</section>
+<main id="main" class="bwc">
+  <div class="wrap">
+    <h1>Built with Claude</h1>
+    <p class="lead">I'm not a developer. I just had ideas stuck in my head and no way to get them out. Then I found Claude, and now me and it design, build, test, and ship real apps.</p>
 
-<section class="wrap">
-  <h2><span>▸</span>What's in the workshop</h2>
-  <div class="grid">
-    <a class="card card-link" href="https://drawwatch.app/" target="_blank" rel="noopener">
-      <div class="emoji">🎟️</div>
-      <h3>DrawWatch</h3>
-      <p>Automatic lottery draw checker with ticket scanning, group pools, and win notifications. My first proof that an idea in my head could become something strangers can download and use.</p>
-      <div class="meta"><span class="chip">Flutter / Dart</span><span class="chip live">● Live on Google Play and the App Store ↗</span></div>
-    </a>
-    <div class="card">
-      <div class="emoji">🏠</div>
-      <h3>Home Inspection App</h3>
-      <p>Built to make home inspections faster and better documented, from walkthrough to report.</p>
-      <div class="meta"><span class="chip">Flutter / Dart</span><span class="chip wip">In development</span></div>
+    <h2>Spotlight</h2>
+    <section class="card spot" aria-label="WHAT WE KEEP OUT">
+      <a href="what-we-keep-out.html" tabindex="-1" aria-hidden="true"><img src="img/banished/share-lineart.jpg" alt="" width="1920" height="1080"></a>
+      <div>
+        <h3>WHAT WE KEEP OUT</h3>
+        <div class="meta">Roblox and Luau · Public on Roblox since 25 November</div>
+        <p>A 4v1 monster hunt on Roblox (formerly BANISHED). Four armed hunters track one monster that eats to grow. Three monsters, four classes, two maps, bots that fill empty seats, and a first live five-player session where everyone wanted to go again.</p>
+        <p>My biggest project: 143 days, 20,131 commits, and every system running end to end.</p>
+        <div class="links">
+          <a class="primary" href="what-we-keep-out.html">Read the pitch</a>
+          <a href="https://www.roblox.com/games/109570534956724/WHAT-WE-KEEP-OUT" rel="noopener">Play on Roblox</a>
+        </div>
+      </div>
+    </section>
+
+    <h2>Apps and experiments</h2>
+    <div class="grid">
+      <section class="card" aria-label="DrawWatch">
+        <h3>DrawWatch</h3>
+        <div class="meta">Flutter and Dart · Live on Google Play and the App Store</div>
+        <p>Automatic lottery draw checker with ticket scanning, group pools, and win notifications. My first proof that an idea in my head could become something strangers can download and use.</p>
+        <div class="links">
+          <a class="primary" href="https://drawwatch.app/">drawwatch.app</a>
+          <a href="https://play.google.com/store/apps/details?id=com.numcheck.app" rel="noopener">Google Play</a>
+          <a href="https://apps.apple.com/us/app/drawwatch-lottery-scanner/id6760988938" rel="noopener">App Store</a>
+        </div>
+      </section>
+      <section class="card" aria-label="DrawSight">
+        <h3>DrawSight</h3>
+        <div class="meta">Flutter and Dart · Pilot</div>
+        <p>Turns a home inspector's photos into a draft report. Pilot access on iPhone and Android.</p>
+        <div class="links">
+          <a class="primary" href="https://drawsight.app/" rel="noopener">drawsight.app</a>
+        </div>
+      </section>
+      <section class="card" aria-label="Experiments">
+        <h3>Experiments</h3>
+        <div class="meta">Dart and TypeScript · Ongoing</div>
+        <p>Smaller builds in Dart and TypeScript while I figure out what people actually want to use.</p>
+      </section>
     </div>
-    <a class="card card-link" href="what-we-keep-out.html">
-      <div class="emoji">👹</div>
-      <h3>WHAT WE KEEP OUT</h3>
-      <p>A 4v1 monster hunt on Roblox (formerly BANISHED). Four armed hunters track one monster that eats to grow. Three monsters, four classes, two maps, bots that fill empty seats, and a first live five-player session where everyone wanted to go again.</p>
-      <div class="meta"><span class="chip">Roblox / Luau</span><span class="chip live">● Public on Roblox · see the pitch ↗</span></div>
-    </a>
-    <div class="card">
-      <div class="emoji">📆</div>
-      <h3>Life Visualizer</h3>
-      <p>Your whole life at a glance, week by week. The project where I'm chasing polish and feel above everything.</p>
-      <div class="meta"><span class="chip">Flutter / Dart</span><span class="chip wip">In development</span></div>
-    </div>
-    <div class="card">
-      <div class="emoji">🧪</div>
-      <h3>Experiments</h3>
-      <p>Smaller builds in Dart and TypeScript while I figure out what people actually want to use.</p>
-      <div class="meta"><span class="chip">Dart / TypeScript</span><span class="chip wip">Ongoing</span></div>
+
+    <h2>How this works</h2>
+    <div class="prose">
+      <p><strong>One person, one AI.</strong> Claude does the heavy lifting on code. I bring the ideas, the taste, the testing, and the stubbornness to actually ship.</p>
+      <p>I was never going to hand copy thousands of lines of code from tutorials into folders. Claude didn't make me a developer. It made me the director of a tiny dev team that happens to not be human. Turns out that's enough to ship.</p>
+      <p>The working repos stay private while things are in development, but the goal is to share the parts of the journey that can help other people build their own somedays.</p>
+      <p><strong>Start with the playbook:</strong> <a href="how-i-build.html">How I Build: real apps with Claude, from a guy who can't code</a>.</p>
     </div>
   </div>
-</section>
+</main>
 
-<section class="wrap">
-  <h2><span>▸</span>How this works</h2>
-  <div class="how">
-    <p><strong>One person, one AI, five projects.</strong> Claude does the heavy lifting on code. I bring the ideas, the taste, the testing, and the stubbornness to actually ship.</p>
-    <p>I was never going to hand copy thousands of lines of code from tutorials into folders. Way too much work. Claude didn't make me a developer. It made me the director of a tiny dev team that happens to not be human. Turns out that's enough to ship.</p>
-    <p>The working repos stay private while things are in development, but the goal is to share the parts of the journey that can help other people build their own somedays.</p>
-    <p><strong>Start with the playbook:</strong> <a href="how-i-build.html" style="color: var(--accent); font-weight: 600;">How I Build: real apps with Claude, from a guy who can't code</a>.</p>
+<footer class="bwc-foot">
+  <div class="wrap">
+    <span>Built by Anthony · E4D, with Claude.</span>
+    <a href="../">E4D home</a>
+    <span class="fine">© 2026 E4 Developers.</span>
   </div>
-</section>
-
-<footer class="wrap">
-  <a class="btn" href="https://github.com/Corporalv1/built-with-claude">View on GitHub</a>
-  <p>Built by <a href="https://github.com/Corporalv1">Anthony (Corporalv1)</a>, with Claude, naturally. 🤝</p>
 </footer>
 
 </body>
