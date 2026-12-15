@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How I Build Real Apps With Claude — Built with Claude</title>
+<meta name="description" content="How I Build: real apps with Claude, from a guy who can't code. The process behind the Built with Claude projects.">
+<link rel="canonical" href="https://e4developers.github.io/built-with-claude/how-i-build.html">
+<style>
+  :root { --bg: #0f1117; --panel: #171a23; --text: #e8eaf0; --muted: #b4bac8; --accent: #d97757; --border: #2a2f3d; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 17px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 32px 22px 72px; }
+  .back { display: inline-block; margin-bottom: 28px; color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+  .back:hover { text-decoration: underline; }
+  h1 { font-size: clamp(1.7rem, 5vw, 2.3rem); line-height: 1.2; margin: 0 0 20px; letter-spacing: -0.01em; }
+  h2 { font-size: 1.3rem; margin: 40px 0 12px; }
+  p, li { color: var(--muted); }
+  strong { color: var(--text); }
+  ul, ol { padding-left: 1.3em; }
+  li + li { margin-top: 6px; }
+  a { color: var(--accent); }
+  code { background: var(--panel); border: 1px solid var(--border); border-radius: 5px; padding: 1px 5px; font-size: 0.9em; color: var(--text); }
+  pre { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px; overflow-x: auto; }
+  pre code { border: 0; padding: 0; }
+  blockquote { margin: 16px 0; padding: 4px 16px; border-left: 3px solid var(--border); }
+</style>
+</head>
+<body>
+<main class="wrap">
+<a class="back" href="./">Built with Claude</a>
+<h1>How I Build Real Apps With Claude (From a Guy Who Can't Code)</h1>
+<p>I can't write code from scratch. Not Dart, not Luau, none of it. Two years ago "ship an app" was not a sentence in my vocabulary. Today I have an app live on Google Play and four more projects in the works, all built by a two-member team: me and Claude.</p>
+<p>The trick wasn't learning to be a developer. It was learning to run Claude like a tiny dev team that forgets everything overnight.</p>
+<p>This is the actual process. Before writing this we went back through every repo I have and pulled out the stuff that shows up in all of them. Nothing here is theory. Every point came from doing it wrong first.</p>
+<h2>1. Every project gets a constitution</h2>
+<p>Each repo has a <code>CLAUDE.md</code> at the root that loads into every Claude session automatically. The rule for that file: keep it short, durable rules only. Everything temporary goes somewhere else. Mine have things like:</p>
+<ul>
+<li>What the project is, in one paragraph, and where the design truth lives</li>
+<li>Who decides what. Straight from one of my docs: <em>"Anthony directs (feel, fun, priorities); Claude sessions implement."</em></li>
+<li>Code laws. No god files, no API keys in the app, tuning values live in config, one supported build path and no hand-built releases</li>
+<li>A doc index so a fresh session knows exactly what to read first</li>
+</ul>
+<p>When a session goes sideways I don't argue in chat. I point Claude at the constitution. It's the contract that survives when the conversation doesn't.</p>
+<h2>2. Build a memory system, because chat doesn't have one</h2>
+<p>The biggest problem with building this way is every session starts with amnesia. Here's what fixes it, and I ended up doing the same thing on every project without planning to:</p>
+<ul>
+<li><strong>A backlog file.</strong> One list, every open work item, first thing every session reads.</li>
+<li><strong>A one page roadmap.</strong> Where are we, what's next. Updated in the same commit as the work, because if the status change and the work don't land together, the status lies.</li>
+<li><strong>Plan docs</strong> for anything big, ordered by most likely active first. Shelved plans stay in the list with a note saying why and what decision they're waiting on.</li>
+<li><strong>Runbooks</strong> for stuff that fires later. The launch day checklist, the rare admin procedure. You write them when the knowledge is fresh and file them until needed.</li>
+<li><strong>An archive.</strong> Finished work moves out of the active docs but never gets deleted. Solved problems come back, so the notes stay findable.</li>
+</ul>
+<p>You, the human, are the memory and the referee. These files are how one person keeps five projects straight.</p>
+<h2>3. Write down the lesson, not just the fix</h2>
+<p>When something breaks, the fix goes in the code and the lesson goes in the constitution, with a date. Real example from one of my projects: two Claude sessions were sharing one folder, and a lazy <code>git commit -a</code> swept the other session's work into an unrelated commit. The fix took a minute. The lesson (only stage the files you actually edited, read <code>git status</code> before every commit) is now law, dated the day we learned it. Hasn't happened since.</p>
+<p>Same deal when a locked decision has to change, like a package that won't install or a store rejection. We write down what changed, why, and what forced it. Next session doesn't re-fight a settled battle.</p>
+<h2>4. Run multiple Claudes like a small team</h2>
+<p>This is the part people don't expect. On my bigger projects there isn't one Claude. There are lanes:</p>
+<ul>
+<li><strong>Split by machine.</strong> On one app, the Claude on my Windows PC writes and tests code. The Claude on the Mac only builds and uploads to the store, and its instructions literally forbid it from "fixing" source code. They hand off through a build log in the repo, newest entry on top.</li>
+<li><strong>Split by territory.</strong> On my game, two sessions run at the same time and own different folders. Each one has an "owns" list and a "does NOT touch" list. Shared files get small additive edits only. When they disagree, they bring it to me. They never resolve it by overwriting each other.</li>
+<li><strong>Sync rules.</strong> Pull before starting any work. Push at every checkpoint. Update the status board in the same commit as the work.</li>
+</ul>
+<p>If that sounds like managing a tiny dev team, that's because it is. That's the actual job. Nobody on the team is human except the boss.</p>
+<h2>5. Be the director, and keep the verdicts</h2>
+<p>The most important sentence in any of my project docs: <strong>"Feel verdicts come only from Anthony's playtests. Never assume a tuning change worked."</strong></p>
+<p>Claude can make a change perfectly and still be wrong about whether it feels right. So the decisions that matter get marked director-signed once I've tested them myself, and locked decisions don't get quietly reopened. My game also has a thesis doc: the one line law the whole project lives or dies on, plus a checklist every new feature idea has to pass before it gets built. Ideas show up mid-session constantly. They go through the filter, not over the roadmap.</p>
+<p>Taste rules count too. Mine include "no bottom sheet modals, short info gets a centered dialog and forms get a full page" and "don't stop to ask keep going? between queued tasks." Neither one is technical. That's taste, and it's the part of this whole partnership that's genuinely yours.</p>
+<h2>6. Get a second AI to audit, then close every finding</h2>
+<p>Before my biggest launch-bound app went out, I ran the codebase through a different AI as an outside auditor. Multiple rounds. Every round produced a numbered list of findings, every finding got fixed and checked off with a reference in the code for the paper trail, then a follow-up spot audit confirmed nothing drifted. Rounds of 80 findings went to zero.</p>
+<p>You don't need to read code to run this play. You just have to insist on it, keep the list, and not let anything get waved off.</p>
+<h2>7. You are the QA department. Act like it.</h2>
+<p>I run every build on a real device and use it like a stranger would. Not "does it compile." Does it survive me tapping fast, rotating the phone, going offline and coming back. I can't read most of the code and it doesn't matter. Saying exactly what's wrong ("the list jumps when I pull to refresh") beats pretending to review code you can't read. For the game it means actual playtests. Me, a controller, and notes.</p>
+<h2>8. Treat it like a business from day one</h2>
+<p>My repos don't just have code docs. They have unit economics (per-tier margins, monthly usage caps), a pre-launch funding plan (how much API money to float before revenue shows up), store listing docs with every form field pre-written for submission day, and roadmap tables with a "why wait" column, because deciding NOT to build something yet is a decision worth writing down. One app has a subscription feature sitting fully planned and deliberately unbuilt until it hits real user numbers, because a paywall hurts growth more than it helps revenue when you're small. Claude helped me reason through all of it. I made the calls.</p>
+<h2>9. Ship something small first</h2>
+<p>My first shipped app checks lottery tickets. It was never going to change the world. It was the test: can this partnership take an idea all the way through store review, the listing, signing keys, and release builds? It could. Now every project after it moves faster because that road is mapped. Take your smallest real idea all the way to shipped before you touch the dream project.</p>
+<h2>10. What this doesn't fix</h2>
+<p>Being honest. Claude does not remove the need to:</p>
+<ul>
+<li><strong>Make decisions.</strong> It will hand you options forever if you let it. Your project moves at the speed of your decisions.</li>
+<li><strong>Show up.</strong> Five projects means five sets of docs to keep true. That's the price of being the memory.</li>
+<li><strong>Care.</strong> The gap between "works" and "worth using" gets closed by you insisting on it, feature by feature.</li>
+</ul>
+<h2>The point</h2>
+<p>I was never going to hand copy thousands of lines of code from tutorials into folders. That path was closed to me, and I'd made peace with my ideas staying imaginary.</p>
+<p>Claude didn't make me a developer. It made me the director of a tiny dev team that happens to not be human. That's a different job, and it turns out it's enough to ship.</p>
+<p>If you're like me, ideas and no degree, willing to be the referee, the memory, and the QA department, then the wall you think is standing between you and shipping isn't there anymore.</p>
+<p>Anthony (<a href="https://github.com/Corporalv1">@Corporalv1</a>)</p>
+</main>
+</body>
+</html>
