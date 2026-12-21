@@ -25,9 +25,9 @@
 .go { margin-top: 18px; display: inline-block; color: var(--on-green); background: var(--green); padding: 12px 22px; border-radius: 999px; font-weight: 700; }
 .go:hover { background: #7AF5BA; }
 
-#results { margin-top: 22px; }
-#results .err { color: #B00020; font-weight: 700; }
-#results .sum { color: var(--text); font-weight: 700; }
+#results, .results { margin-top: 22px; }
+#results .err, .results .err { color: #B00020; font-weight: 700; }
+#results .sum, .results .sum { color: var(--text); font-weight: 700; }
 .draws { list-style: none; margin-top: 12px; border-top: 1px solid var(--line); }
 .draws li { display: grid; gap: 6px; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .draws .d { color: var(--muted); font-size: 15px; }
@@ -99,4 +99,22 @@ html[data-device="ios"] .top a.get[href^="get"] { display: inline; }
 /* Very narrow screens, or large text: keep "numbers" inside the page. */
 @media (max-width: 300px) {
   .check-hero h1 { font-size: 34px; }
+}
+
+/* check-lottery-ticket-online.html: pick a game, then its checker. */
+.check-hero.online h1 { font-size: clamp(34px, 5vw, 60px); max-width: 18ch; }
+.game-pick { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 24px; }
+.game-pick[hidden], .check-game[hidden] { display: none; }
+.game-pick button { padding: 12px 20px; min-height: 48px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--card); color: var(--text); font-weight: 700; }
+.game-pick button[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: #fff; }
+.game-pick a { padding: 12px 8px; }
+.check-game .checker h2 { font-size: clamp(22px, 2.6vw, 28px); }
+.game-links { display: grid; gap: 20px 40px; margin-top: 18px; }
+.game-links ul { list-style: none; margin-top: 4px; }
+.game-links h3 { font-family: var(--body); font-size: 17px; }
+.game-links li a { display: inline-block; padding: 8px 0; }
+@media (min-width: 560px) { .game-links { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) {
+  .game-links { grid-template-columns: repeat(4, 1fr); }
+  .check-game .check-grid { grid-template-columns: 1.4fr 1fr; }
 }

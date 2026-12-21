@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+/* Same device switch as drawwatch.html (the header button hides on iPhone
+   until the App Store release). */
+(function () {
+  var u = navigator.userAgent || "", d = "desktop";
+  if (/Android/i.test(u)) d = "android";
+  else if (/iPhone|iPad|iPod/i.test(u) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) d = "ios";
+  document.documentElement.setAttribute("data-device", d);
+})();
+</script>
+<title>Check a lottery ticket online, free | DrawWatch</title>
+<meta name="description" content="Check a lottery ticket online for free. Type your Powerball, Mega Millions or state game numbers and see what they won. No account, nothing to install.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://drawwatch.app/check-lottery-ticket-online">
+<meta name="theme-color" content="#F5F5F2">
+<meta property="og:title" content="Check a lottery ticket online, free">
+<meta property="og:description" content="Type the numbers on your ticket and see what they won. No account, nothing to install.">
+<meta property="og:url" content="https://drawwatch.app/check-lottery-ticket-online">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DrawWatch">
+<meta property="og:image" content="https://drawwatch.app/img/drawwatch/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I scan my ticket on this page?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. This page checks numbers you type in. To scan a ticket with your phone's camera, use the DrawWatch app. It's free on iPhone and Android."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I check a ticket that covers several drawings?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Powerball and Mega Millions checker here shows your numbers against the last 10 drawings. Look for the dates printed on your ticket. The app does this for you: it reads the dates and checks every drawing on the ticket as results come in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I check a scratch-off here?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. DrawWatch checks draw games only. Only your state lottery can tell you if a scratch-off won. Use its official app if it has one, or ask at a store that sells lottery tickets."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. This page is free, with no account and nothing to install. The app is free too, and shows ads."
+      }
+    }
+  ]
+}
+</script>
+<link rel="icon" type="image/png" href="img/drawwatch/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Unbounded:wght@700&display=swap">
+<link rel="stylesheet" href="drawwatch.css">
+<link rel="stylesheet" href="check.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="top-brand" href="drawwatch.html"><img src="img/drawwatch/icon-192.png" alt="" width="32" height="32">DrawWatch</a>
+    <nav aria-label="Site">
+      <a class="hide-sm" href="#games">All games</a>
+      <a class="get" href="get?c=web_online_header" rel="nofollow">Get the app</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="check-hero online">
+    <div class="wrap">
+      <h1>Check your lottery ticket online, free</h1>
+      <p class="lead">Pick your game, type the numbers on your ticket and see what they won. No account, nothing to install.</p>
+      <div class="game-pick" role="group" aria-label="Pick your game" hidden>
+        <button type="button" data-pick="powerball" aria-pressed="true">Powerball</button>
+        <button type="button" data-pick="mega-millions" aria-pressed="false">Mega Millions</button>
+        <a href="#games">Other games</a>
+      </div>
+      <section class="check-game" id="powerball" data-game="powerball" aria-label="Powerball">
+        <div class="check-grid">
+          <div class="checker">
+            <h2>Powerball: did your numbers win?</h2>
+            <form novalidate>
+            <div class="picks">
+              <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" data-white aria-label="Number 1" required>
+              <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" data-white aria-label="Number 2" required>
+              <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" data-white aria-label="Number 3" required>
+              <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" data-white aria-label="Number 4" required>
+              <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" data-white aria-label="Number 5" required>
+              <span class="plus" aria-hidden="true">+</span>
+              <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" class="bonus" data-bonus aria-label="Powerball" required>
+            </div>
+            <p class="check-fine">5 numbers from 1 to 69, then the Powerball from 1 to 26.</p>
+            <div class="opts"><label><input type="checkbox" id="addon"> I added Power Play</label></div>
+            <button class="go" type="submit">Check my numbers</button>
+          </form>
+            <div class="results" aria-live="polite"></div>
+          </div>
+          <div class="box latest" aria-live="polite">
+            <p>Loading the latest Powerball numbers&hellip;</p>
+            <noscript><p>Turn on JavaScript to check numbers here, or check your state lottery's site.</p></noscript>
+          </div>
+        </div>
+      </section>
+      <section class="check-game" id="mega-millions" data-game="megamillions" aria-label="Mega Millions">
+        <div class="check-grid">
+          <div class="checker">
+            <h2>Mega Millions: did your numbers win?</h2>
+            <form novalidate>
+            <div class="picks">
+              <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" data-white aria-label="Number 1" required>
+              <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" data-white aria-label="Number 2" required>
+              <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" data-white aria-label="Number 3" required>
+              <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" data-white aria-label="Number 4" required>
+              <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" data-white aria-label="Number 5" required>
+              <span class="plus" aria-hidden="true">+</span>
+              <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" class="bonus" data-bonus aria-label="Mega Ball" required>
+            </div>
+            <p class="check-fine">5 numbers from 1 to 70, then the Mega Ball from 1 to 24.</p>
+            <div class="opts"><label for="mult">Multiplier printed on your line</label> <select id="mult"><option value="">Not sure</option><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option><option value="5">5×</option><option value="10">10×</option></select></div>
+            <button class="go" type="submit">Check my numbers</button>
+          </form>
+            <div class="results" aria-live="polite"></div>
+          </div>
+          <div class="box latest" aria-live="polite">
+            <p>Loading the latest Mega Millions numbers&hellip;</p>
+            <noscript><p>Turn on JavaScript to check numbers here, or check your state lottery's site.</p></noscript>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="check-how" id="games">
+    <div class="wrap">
+      <h2>Check another game</h2>
+      <div class="game-links">
+        <div><h3>Many states</h3><ul>
+          <li><a href="check-lotto-america-numbers">Lotto America</a></li>
+          <li><a href="check-millionaire-for-life-numbers">Millionaire for Life</a></li>
+        </ul></div>
+        <div><h3>New York</h3><ul>
+          <li><a href="check-take-5-numbers">Take 5</a></li>
+          <li><a href="check-ny-lotto-numbers">NY Lotto</a></li>
+          <li><a href="check-ny-numbers">Numbers</a></li>
+          <li><a href="check-win-4-numbers">Win 4</a></li>
+        </ul></div>
+        <div><h3>Texas</h3><ul>
+          <li><a href="check-lotto-texas-numbers">Lotto Texas</a></li>
+          <li><a href="check-texas-two-step-numbers">Texas Two Step</a></li>
+          <li><a href="check-texas-cash-five-numbers">Cash Five</a></li>
+          <li><a href="check-texas-pick-3-numbers">Pick 3</a></li>
+          <li><a href="check-texas-daily-4-numbers">Daily 4</a></li>
+          <li><a href="check-texas-all-or-nothing-numbers">All or Nothing</a></li>
+        </ul></div>
+        <div><h3>Pennsylvania</h3><ul>
+          <li><a href="check-pa-cash-5-numbers">Cash 5</a></li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="check-cta">
+    <div class="wrap">
+      <div class="box">
+        <h2>Rather scan it?</h2>
+        <p>Take a photo of your ticket in the DrawWatch app. It fills in your numbers, checks every drawing on the ticket and shows what each line won. Free, no account.</p>
+        <div class="get-block for-android">
+          <a class="badge" href="https://play.google.com/store/apps/details?id=com.numcheck.app&amp;referrer=utm_source%3Dweb_online_check%26utm_medium%3Dbutton%26utm_campaign%3Dticket_checks" rel="noopener"><img src="img/drawwatch/google-play-badge.png" alt="Get it on Google Play" width="564" height="168" loading="lazy"></a>
+        </div>
+        <div class="get-block for-desktop">
+          <div class="qr">
+            <img src="img/drawwatch/qr-get.svg" alt="QR code that opens DrawWatch in your phone's app store" width="112" height="112" loading="lazy">
+            <div><strong>Scan with your phone</strong><span>Opens DrawWatch in your phone's app store.</span></div>
+          </div>
+          <a class="badge" href="https://play.google.com/store/apps/details?id=com.numcheck.app&amp;referrer=utm_source%3Dweb_online_desktop%26utm_medium%3Dbutton%26utm_campaign%3Dticket_checks" rel="noopener"><img src="img/drawwatch/google-play-badge.png" alt="Get it on Google Play" width="564" height="168" loading="lazy"></a>
+          <a class="badge apple" href="https://apps.apple.com/us/app/id6760988938" rel="noopener"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="120" height="40" loading="lazy"></a>
+        </div>
+        <div class="get-block for-ios">
+          <a class="badge apple" href="https://apps.apple.com/us/app/id6760988938" rel="noopener"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="120" height="40" loading="lazy"></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="check-how">
+    <div class="wrap">
+      <h2>Questions</h2>
+      <div class="qa-grid">
+        <div class="qa"><h3>Can I scan my ticket on this page?</h3><p>No. This page checks numbers you type in. To scan a ticket with your phone's camera, use the DrawWatch app. It's free on iPhone and Android.</p></div>
+        <div class="qa"><h3>How do I check a ticket that covers several drawings?</h3><p>The Powerball and Mega Millions checker here shows your numbers against the last 10 drawings. Look for the dates printed on your ticket. The app does this for you: it reads the dates and checks every drawing on the ticket as results come in.</p></div>
+        <div class="qa"><h3>Can I check a scratch-off here?</h3><p>No. DrawWatch checks draw games only. Only your state lottery can tell you if a scratch-off won. Use its official app if it has one, or ask at a store that sells lottery tickets.</p></div>
+        <div class="qa"><h3>Is it free?</h3><p>Yes. This page is free, with no account and nothing to install. The app is free too, and shows ads.</p></div>
+      </div>
+      <p class="check-fine">Powerball and Mega Millions results here come from New York State's open data and usually appear by the morning after the drawing. Prizes shown follow the national prize charts; California pays pari-mutuel amounts, and some prizes can differ. Always confirm a win with your state lottery before you throw a ticket away. DrawWatch isn't affiliated with or endorsed by any lottery and doesn't sell tickets. Drawings are random, and past results don't predict future ones. If gambling stops being fun, call or text 1-800-MY-RESET (1-800-697-3738).</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Number checkers">
+      <a href="check-lottery-ticket-online" aria-current="page">Check a ticket online</a>
+      <a href="check-powerball-numbers">Powerball</a>
+      <a href="check-mega-millions-numbers">Mega Millions</a>
+      <a href="check-lotto-america-numbers">Lotto America</a>
+      <a href="check-millionaire-for-life-numbers">Millionaire for Life</a>
+      <a href="check-take-5-numbers">Take 5</a>
+      <a href="check-ny-lotto-numbers">NY Lotto</a>
+      <a href="check-ny-numbers">NY Numbers</a>
+      <a href="check-win-4-numbers">Win 4</a>
+      <a href="check-texas-cash-five-numbers">Texas Cash Five</a>
+      <a href="check-lotto-texas-numbers">Lotto Texas</a>
+      <a href="check-texas-two-step-numbers">Texas Two Step</a>
+      <a href="check-texas-pick-3-numbers">Texas Pick 3</a>
+      <a href="check-texas-daily-4-numbers">Texas Daily 4</a>
+      <a href="check-texas-all-or-nothing-numbers">All or Nothing</a>
+      <a href="check-pa-cash-5-numbers">PA Cash 5</a>
+    </nav>
+    <nav aria-label="Footer">
+      <a href="drawwatch.html">DrawWatch</a>
+      <a href="privacy-policy.html">Privacy policy</a>
+      <a href="terms-of-service.html">Terms of service</a>
+    </nav>
+    <p class="fine">Game names are trademarks of their owners. Please play responsibly. &copy; 2026 E4 Developers.</p>
+  </div>
+</footer>
+<script src="check.js" defer></script>
+</body>
+</html>

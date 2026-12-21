@@ -1,5 +1,6 @@
-/* Number checker for check-powerball-numbers.html and
- * check-mega-millions-numbers.html. Results come from New York State's open
+/* Number checker for check-powerball-numbers.html,
+ * check-mega-millions-numbers.html and check-lottery-ticket-online.html, which
+ * holds both games: each [data-game] block is its own checker. Results come from New York State's open
  * data (data.ny.gov), which allows reads from any site. Prize amounts are the
  * national prize chart; the page tells people to confirm with their lottery. */
 (function () {
@@ -20,12 +21,12 @@
     }
   };
 
-  var main = document.querySelector("main[data-game]");
-  if (!main) return;
-  var game = GAMES[main.getAttribute("data-game")];
-  var latestBox = document.getElementById("latest");
-  var form = document.getElementById("checker");
-  var out = document.getElementById("results");
+  function start(root) {
+  var game = GAMES[root.getAttribute("data-game")];
+  if (!game) return;
+  var latestBox = root.querySelector(".latest");
+  var form = root.querySelector("form");
+  var out = root.querySelector("#results, .results");
   var draws = null;
 
   function money(n) { return "$" + n.toLocaleString("en-US"); }
@@ -153,4 +154,22 @@
   });
 
   load();
+  }
+
+  var blocks = document.querySelectorAll("[data-game]");
+  blocks.forEach(start);
+
+  // Two games on one page: buttons show one at a time. Without this script both show.
+  var picker = document.querySelector(".game-pick");
+  if (!picker) return;
+  var buttons = picker.querySelectorAll("[data-pick]");
+  function pick(id) {
+    buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-pick") === id)); });
+    blocks.forEach(function (s) { s.hidden = s.id !== id; });
+  }
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () { pick(b.getAttribute("data-pick")); });
+  });
+  picker.hidden = false;
+  pick(location.hash === "#mega-millions" ? "mega-millions" : "powerball");
 })();
