@@ -57,6 +57,16 @@
     return new TextDecoder().decode(all);
   }
 
+  /* A phone opens the app from a link to another site, never from a link to
+     the site it is on, and the app answers to both addresses. So the button
+     goes to the one this page isn't on, marked so that page knows it. */
+  var HOSTS = ["drawwatch.app", "e4developers.github.io"];
+  function openInApp(at) {
+    var other = at.hostname === HOSTS[0] ? HOSTS[1] : HOSTS[0];
+    return "https://" + other + "/pool?from=open" + at.hash;
+  }
+  function cameFromOpen(at) { return /[?&]from=open(?:&|$)/.test(at.search); }
+
   function text(v, max) {
     return typeof v === "string" ? v.trim().slice(0, max) : "";
   }
@@ -172,7 +182,8 @@
   }
 
   global.DrawWatchPool = {
-    readPool: readPool, el: el, dayWords: dayWords, lineWords: lineWords,
+    readPool: readPool, openInApp: openInApp, cameFromOpen: cameFromOpen,
+    el: el, dayWords: dayWords, lineWords: lineWords,
     lineBalls: lineBalls, resultBalls: resultBalls
   };
 })(window);

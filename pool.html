@@ -14,7 +14,20 @@
 })();
 </script>
 <title>A lottery pool was shared with you</title>
-<meta name="description" content="See a lottery pool's lines and its latest result, and follow it in DrawWatch.">
+<meta name="description" content="See its numbers, who's in and the latest result. Nothing to install.">
+<!-- One preview for every pool: the pool is behind the "#", which nobody
+     asking for this page sends, so there is no name or number to put here. -->
+<meta property="og:title" content="A lottery pool was shared with you">
+<meta property="og:description" content="See its numbers, who's in and the latest result. Nothing to install.">
+<meta property="og:url" content="https://drawwatch.app/pool">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DrawWatch">
+<meta property="og:image" content="https://drawwatch.app/img/drawwatch/og-pool.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A lottery pool was shared with you. Tap to see it. Nothing to install.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://drawwatch.app/img/drawwatch/og-pool.png">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#F5F5F2">
@@ -48,7 +61,7 @@
         <h2>Who's in</h2>
         <p class="who" id="who"></p>
       </section>
-      <p class="fine">A copy from the organizer's DrawWatch app, as of when they sent this link. Only they can change the pool. This page reads it from the link itself; nothing is sent to DrawWatch.</p>
+      <p class="fine">Anyone who has this link can see these names and numbers. It is a copy from the organizer's DrawWatch app, as of when they sent it, and only they can change the pool. This page reads it from the link itself; nothing is sent to DrawWatch.</p>
       <p><strong>Want to know when the pool wins?</strong> Add it to the DrawWatch app. The app checks every drawing for you and shows what the pool won. It's free, with no account.</p>
     </div>
     <div id="plain">
@@ -59,7 +72,8 @@
       <a class="badge" href="https://play.google.com/store/apps/details?id=com.numcheck.app&amp;referrer=utm_source%3Dpool_invite%26utm_medium%3Dpool_page%26utm_campaign%3Doffice_pools" rel="noopener"><img src="img/drawwatch/google-play-badge.png" alt="Get it on Google Play" width="564" height="168"></a>
     </div>
     <div class="get-block for-ios">
-      <a class="badge apple" href="https://apps.apple.com/us/app/id6760988938" rel="noopener"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="120" height="40"></a>
+      <!-- The App Store page for lottery pools: App Store Connect counts its installs on its own. -->
+      <a class="badge apple" href="https://apps.apple.com/us/app/id6760988938?ppid=8d4ca7ac-e210-41a0-8e91-9fad7a173a88" rel="noopener"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="120" height="40"></a>
     </div>
     <div class="get-block for-desktop">
       <div class="qr">
@@ -72,7 +86,8 @@
     </div>
     <div class="steps">
       <strong>Already have DrawWatch?</strong>
-      <span>Copy this link, then in the app open Pools, tap the menu, choose "Add a shared pool" and tap Paste.</span>
+      <a class="copy" id="open" hidden>Open this pool in the app</a>
+      <span id="how">Copy this link, then in the app open Pools, tap the menu, choose "Add a shared pool" and tap Paste.</span>
       <button class="copy" type="button" id="copy">Copy this link</button><span class="copied" id="copied" role="status"></span>
     </div>
     <a class="sheet-link" id="sheet" href="pool-sheet">Print a sign-up sheet for this pool</a>
@@ -81,12 +96,27 @@
 <footer><a href="lottery-pool-split-calculator">Split a prize</a> · <a href="drawwatch.html">About DrawWatch</a> · <a href="pool-sheet">Office pool sheet</a> · <a href="privacy-policy.html">Privacy</a></footer>
 <script src="pool-view.js"></script>
 <script>
+/* "Open this pool in the app": a link to the pool's other address, which the
+   phone hands to DrawWatch when it is installed. When this page opens instead,
+   it didn't, so only the copy and paste way is left. */
+(function () {
+  var P = window.DrawWatchPool, open = document.getElementById("open");
+  var phone = document.documentElement.getAttribute("data-device") !== "desktop";
+  if (!P || !phone || !location.hash) return;
+  if (P.cameFromOpen(location)) {
+    document.getElementById("how").textContent = "The app didn't open. " + document.getElementById("how").textContent;
+    return;
+  }
+  open.href = P.openInApp(location);
+  open.hidden = false;
+  document.getElementById("how").textContent = "Or copy this link, then in the app open Pools, tap the menu, choose \"Add a shared pool\" and tap Paste.";
+})();
 /* Copies the whole link, pool included, on this phone only. */
 (function () {
   var button = document.getElementById("copy"), note = document.getElementById("copied");
   if (!location.hash || !navigator.clipboard) { button.hidden = true; return; }
   button.addEventListener("click", function () {
-    navigator.clipboard.writeText(location.href).then(function () {
+    navigator.clipboard.writeText("https://drawwatch.app/pool" + location.hash).then(function () {
       note.textContent = "Copied";
     }, function () {
       note.textContent = "Couldn't copy. Press and hold the address bar to copy it.";
@@ -102,7 +132,6 @@
     if (!pool) return;
     var $ = function (id) { return document.getElementById(id); };
     $("title").textContent = pool.name || pool.game + " pool";
-    document.title = (pool.name || pool.game + " pool") + " · DrawWatch";
     var sub = [pool.game, pool.lines.length === 1 ? "1 line" : pool.lines.length + " lines"];
     if (pool.members.length) sub.push(pool.members.length === 1 ? "1 person" : pool.members.length + " people");
     if (pool.draws === 0) sub.push("every drawing");

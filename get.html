@@ -6,6 +6,10 @@
 <script>
 (function () {
   const app='https://apps.apple.com/us/app/id6760988938';
+  // Without a provider number an App Store link can't carry a campaign, so
+  // installs from pools go through the App Store page made for pools, which
+  // App Store Connect counts on its own.
+  const poolsPage='8d4ca7ac-e210-41a0-8e91-9fad7a173a88';
   const play='https://play.google.com/store/apps/details?id=com.numcheck.app';
   const groups={scanner:'ticket_checks',pools:'office_pools',texas:'texas_draws'};
   function readProvider(value) {
@@ -27,6 +31,7 @@
     const g=new URL(play);
     g.searchParams.set('referrer',ref.toString());
     const a=new URL(app);
+    if (audience==='pools') a.searchParams.set('ppid',poolsPage);
     if (/^\d{1,20}$/.test(pt) && !/^0+$/.test(pt)) {
       a.searchParams.set('pt',pt); a.searchParams.set('ct',campaign); a.searchParams.set('mt','8');
     }

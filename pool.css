@@ -35,6 +35,8 @@
 .pool .fine { font-size: 14px; color: var(--muted); margin: 6px 0 18px; }
 .pool .steps { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 16px 18px; margin: 22px 0 0; }
 .pool .steps strong { display: block; color: var(--text); font-size: 16px; margin-bottom: 4px; }
+.pool .steps a.copy { display: inline-flex; align-items: center; margin: 8px 0 14px; text-decoration: none; }
+.pool .steps a.copy[hidden] { display: none; }
 .pool .steps span { display: block; color: var(--muted); font-size: 15px; line-height: 1.45; }
 .pool .copy { margin-top: 14px; font: 600 16px var(--body); color: var(--text); background: var(--card); border: 1px solid var(--line-strong); border-radius: 999px; padding: 12px 20px; min-height: 48px; cursor: pointer; }
 .pool .copied { margin-left: 10px; color: var(--money); font-size: 15px; }
