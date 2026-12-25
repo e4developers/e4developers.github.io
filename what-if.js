@@ -142,7 +142,8 @@
         var r = R.replay(g, line, draws, all.last);
         var waiting = all.missing.filter(function (d) { return d > all.last; });
         status.textContent = "";
-        show(r, waiting, more === null, ask);
+        // A link that asks for more than we can count today keeps its address, so it can be opened again later.
+        show(r, waiting, more === null, ask, !!to && (more === null || end < to));
       });
     }).catch(function () {
       if (mine !== run) return;
@@ -160,7 +161,7 @@
     return tr;
   }
 
-  function show(r, waiting, unread, ask) {
+  function show(r, waiting, unread, ask, keepAddress) {
     shown = r;
     about.hidden = true;
     result.hidden = false;
@@ -181,6 +182,7 @@
     $("wi-amount").className = "wi-amount" + (v.amount.length > 12 ? " long" : "");
     $("wi-spent").textContent = W.money(r.spent);
     $("wi-won").textContent = W.range(r.min, r.max);
+    $("wi-won-label").textContent = r.jackpots ? "Other prizes" : "Won";
     $("wi-back").textContent = W.cameBack(r);
     $("wi-back").parentNode.hidden = !W.cameBack(r);
     $("wi-best").textContent = W.best(r, R.closest(r));
@@ -200,8 +202,7 @@
     window.DrawWatchReplayChart.draw($("wi-chart"), $("wi-tip"), r);
     years(r);
     prizes(r, false);
-    var hash = L.write(r.game, r.line, r.last);
-    window.history.replaceState(null, "", hash);
+    if (!keepAddress) window.history.replaceState(null, "", L.write(r.game, r.line, r.last));
     if (ask) {
       $("wi-answer").focus({ preventScroll: true });
       var top = result.getBoundingClientRect().top;
@@ -220,7 +221,10 @@
   function years(r) {
     var body = $("wi-years");
     body.textContent = "";
-    R.byYear(r).forEach(function (y) { body.appendChild(row([y.year, W.grouped(y.count), W.money(y.spent), W.range(y.min, y.max)])); });
+    R.byYear(r).forEach(function (y) {
+      var jackpot = r.wins.some(function (w) { return w.jackpot && w.date.slice(0, 4) === String(y.year); });
+      body.appendChild(row([y.year, W.grouped(y.count), W.money(y.spent), W.range(y.min, y.max) + (jackpot ? " + jackpot" : "")]));
+    });
   }
   function prizes(r, all) {
     var body = $("wi-prizes"), wins = r.wins.slice().reverse(), more = $("wi-more");

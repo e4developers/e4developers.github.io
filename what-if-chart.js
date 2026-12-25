@@ -45,7 +45,7 @@
       ticks: steps(top).map(function (v) { return { y: y(v), label: tick(v) }; }),
       years: years.filter(function (_, i) { return i % every === 0; }),
       spentLabel: { x: width - pad.right, y: spentY, text: "Spent" },
-      wonLabel: { x: width - pad.right, y: Math.min(wonY, height - pad.bottom - text * 0.4), text: "Won" }
+      wonLabel: { x: width - pad.right, y: Math.min(wonY, height - pad.bottom - text * 0.4), text: r.jackpots ? "Other prizes" : "Won" }
     };
   }
 

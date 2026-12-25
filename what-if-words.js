@@ -78,16 +78,17 @@
   function notes(gaps, waiting, unread, last) {
     var out = [];
     if (gaps.length) out.push(count(gaps.length, "drawing has", "drawings have") + " no result here, so nothing was spent or won on " + (gaps.length === 1 ? "it" : "them") + ": " + days(gaps) + ".");
-    if (waiting.length && unread) out.push("The newest drawings could not be loaded. This stops at " + day(last, true) + ".");
+    if (waiting.length && unread) out.push("The newest drawings could not be loaded. This stops at " + day(last, true) + ". Load this page again to get the rest.");
     else if (waiting.length) out.push("Not in yet, so not counted: " + days(waiting) + ".");
     return out;
   }
 
   /** The words sent along with the link or the picture. */
   function share(r) {
-    var start = r.line.whites.join(" ") + " and " + r.game.bonusName + " " + r.line.bonus + " in every " + r.game.name + " drawing since 2020: ";
+    var start = r.line.whites.join(" ") + " and " + r.game.bonusName + " " + r.line.bonus + " in " + coverage(r) + ": ";
+    var least = r.spent - r.max, most = r.spent - r.min;
     if (r.jackpots) return start + "a jackpot match on " + verdict(r).amount + ".";
-    return start + money(r.spent) + " spent, " + range(r.min, r.max) + " won.";
+    return start + money(r.spent) + " spent, " + range(r.min, r.max) + " won" + (least > 0 ? ", " + range(least, most) + " lost" : "") + ".";
   }
 
   window.DrawWatchReplayWords = {

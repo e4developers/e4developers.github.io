@@ -47,7 +47,7 @@
 .wi-sums { display: flex; flex-wrap: wrap; gap: 6px 32px; margin-top: 12px; }
 .wi-sums dt { color: var(--muted); font-size: 15px; }
 .wi-sums dd { color: var(--text); font-weight: 700; font-size: 19px; }
-.wi-sums dd.money { font-family: var(--body); color: var(--money); }
+.wi-sums dd.money { font-family: var(--body); color: #006C43; }
 #wi-notes { font-size: 15px; }
 #wi-notes p { margin-top: 10px; padding-left: 12px; border-left: 3px solid var(--text); color: var(--text); }
 #wi-best { margin-top: 10px; font-size: 16px; }
