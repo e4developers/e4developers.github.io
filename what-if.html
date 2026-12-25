@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What if you had played every lottery drawing? | DrawWatch</title>
+<meta name="description" content="Type your lottery numbers and play them in every drawing since January 2020. See what you would have spent and won. No sign-in, nothing to install.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://drawwatch.app/what-if">
+<meta name="theme-color" content="#F5F5F2">
+<meta property="og:title" content="What if you had played every drawing?">
+<meta property="og:description" content="Your numbers in every drawing since January 2020: what they would have cost and what they would have won.">
+<meta property="og:url" content="https://drawwatch.app/what-if">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DrawWatch">
+<meta property="og:image" content="https://drawwatch.app/img/drawwatch/og-what-if.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="What if you had played every drawing? Money spent climbs year after year, money won stays near the bottom.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://drawwatch.app/img/drawwatch/og-what-if.png">
+<link rel="icon" type="image/png" href="img/drawwatch/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Unbounded:wght@700&display=swap">
+<link rel="stylesheet" href="drawwatch.css">
+<link rel="stylesheet" href="check.css">
+<link rel="stylesheet" href="what-if.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="top-brand" href="drawwatch.html"><img src="img/drawwatch/icon-192.png" alt="" width="32" height="32">DrawWatch</a>
+    <nav aria-label="Site">
+      <a class="hide-sm" href="check-lottery-ticket-online">Check a ticket</a>
+      <a class="get" href="get?c=web_whatif_header" rel="nofollow">Get the app</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wi">
+    <div class="wrap wi-grid2">
+      <div>
+        <h1>What if you had played every drawing?</h1>
+        <p class="lead">Type your numbers. This page plays them in every drawing since January 2020 and adds up what you would have spent and won.</p>
+        <p class="wi-free">Free, no sign-in. Not affiliated with any lottery.</p>
+        <div class="game-pick" role="group" aria-label="Pick a game">
+          <button type="button" data-pick="pb" aria-pressed="true">Powerball</button>
+          <button type="button" data-pick="mm" aria-pressed="false">Mega Millions</button>
+        </div>
+        <form id="wi-form" novalidate>
+          <div class="picks pb">
+            <div class="wi-group" role="group" aria-labelledby="wi-whites-label">
+              <span class="cap" id="wi-whites-label">5 numbers, 1 to 69</span>
+              <span class="boxes">
+                <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" data-white aria-label="Number 1" aria-describedby="wi-error">
+                <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" data-white aria-label="Number 2" aria-describedby="wi-error">
+                <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" data-white aria-label="Number 3" aria-describedby="wi-error">
+                <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" data-white aria-label="Number 4" aria-describedby="wi-error">
+                <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" data-white aria-label="Number 5" aria-describedby="wi-error">
+              </span>
+            </div>
+            <div class="wi-group">
+              <span class="cap" id="wi-bonus-label" aria-hidden="true">Powerball</span>
+              <span class="boxes"><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" class="bonus" data-bonus aria-label="Powerball, 1 to 26" aria-describedby="wi-error"></span>
+            </div>
+          </div>
+          <p id="wi-error" role="alert"></p>
+          <p class="wi-price" id="wi-price">One $2 play in every drawing, no extras.</p>
+          <div class="wi-go">
+            <button class="go" type="submit">Play every drawing</button>
+            <button class="wi-plain" type="button" id="wi-quick">Quick pick</button>
+          </div>
+        </form>
+        <p id="wi-status" role="status"></p>
+        <noscript><p class="check-fine">This page needs JavaScript to play your numbers.</p></noscript>
+      </div>
+
+      <div>
+        <section class="wi-card" id="wi-about" aria-labelledby="wi-about-title">
+          <h2 id="wi-about-title">What you will see</h2>
+          <ul class="wi-facts">
+            <li><strong>Spent.</strong> The price of one play in each drawing, as it was that day.</li>
+            <li><strong>Won.</strong> Every prize your numbers would have hit, with its date.</li>
+            <li><strong>The difference.</strong> What you would have lost, or come out ahead.</li>
+            <li><strong>Every drawing counts.</strong> More than 1,000 for Powerball and more than 700 for Mega Millions since January 1, 2020.</li>
+          </ul>
+        </section>
+
+        <section class="wi-card" id="wi-result" aria-labelledby="wi-answer" hidden>
+          <div id="wi-balls"></div>
+          <p id="wi-coverage"></p>
+          <h2 id="wi-answer" tabindex="-1"><span id="wi-label"></span> <span class="wi-amount" id="wi-amount"></span></h2>
+          <dl class="wi-sums">
+            <div><dt>Spent</dt><dd id="wi-spent"></dd></div>
+            <div><dt>Won</dt><dd id="wi-won" class="money"></dd></div>
+            <div><dt>Came back</dt><dd id="wi-back"></dd></div>
+          </dl>
+          <div id="wi-notes"></div>
+          <div id="wi-chart"></div>
+          <div id="wi-tip" hidden></div>
+          <p id="wi-best"></p>
+          <p class="wi-next">Past drawings say nothing about the next one.</p>
+          <div class="wi-send">
+            <button class="wi-plain" type="button" id="wi-copy">Copy link</button>
+            <button class="wi-plain" type="button" id="wi-save">Save picture</button>
+            <button class="wi-plain" type="button" id="wi-send" hidden>Send picture</button>
+          </div>
+          <p id="wi-said" role="status"></p>
+          <input id="wi-link" type="text" readonly aria-label="Link to this result" hidden>
+          <p class="wi-small">The link opens this same result. It holds these numbers and the last date counted, nothing about you.</p>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section id="wi-details" hidden>
+    <div class="wrap">
+      <div class="wi-two">
+        <div>
+          <h2 id="wi-prizes-title" tabindex="-1">Prizes</h2>
+          <table class="wi-table" aria-labelledby="wi-prizes-title">
+            <thead><tr><th scope="col">Drawing</th><th scope="col">Matched</th><th scope="col">Prize</th></tr></thead>
+            <tbody id="wi-prizes"></tbody>
+          </table>
+          <button class="wi-plain" type="button" id="wi-more" hidden>Show all</button>
+        </div>
+        <div>
+          <h2 id="wi-years-title">Year by year</h2>
+          <table class="wi-table" aria-labelledby="wi-years-title">
+            <thead><tr><th scope="col">Year</th><th scope="col">Drawings</th><th scope="col">Spent</th><th scope="col">Won</th></tr></thead>
+            <tbody id="wi-years"></tbody>
+          </table>
+        </div>
+      </div>
+      <p class="wi-app">If you have a ticket for the next drawing, <a href="get?c=web_whatif" rel="nofollow">DrawWatch can check it for you</a>. Free, no account.</p>
+    </div>
+  </section>
+
+  <section class="wi-how">
+    <div class="wrap">
+      <h2>How this is counted</h2>
+      <div class="qa-grid">
+        <div class="qa"><h3>One play, every drawing</h3><p>The same numbers, once in each drawing since January 1, 2020, up to yesterday. Powerball added Monday drawings on August 23, 2021.</p></div>
+        <div class="qa"><h3>The price and prizes of that day</h3><p>Powerball is $2 a play. Mega Millions was $2 a play until April 4, 2025. Since April 8, 2025 it is $5, with its own prize chart.</p></div>
+        <div class="qa"><h3>Why Mega Millions shows a range</h3><p>Since April 8, 2025 every Mega Millions play has a multiplier printed on it at random, from 2× to 10×. Nobody can know which one you would have had, so those prizes run from the lowest to the highest.</p></div>
+        <div class="qa"><h3>Jackpots have no amount</h3><p>If your numbers hit a jackpot, you see the date and no dollar amount. What one winner is paid depends on how many share it, on cash or yearly payments, and on tax.</p></div>
+        <div class="qa"><h3>What is left out</h3><p>Extras such as Power Play, Double Play and Megaplier, and tax. California pays different amounts. Idaho and Montana include Power Play and charge $3 a Powerball play.</p></div>
+        <div class="qa"><h3>Where the numbers come from</h3><p>New York State's open data. We found one mistake in it, the Mega Ball of May 10, 2022, and use the <a href="https://www.megamillions.com/News/2022/Statement-on-the-May-10%2C-2022%2C-Mega-Millions%C2%AE-Draw.aspx" rel="noopener">number Mega Millions confirmed</a>. A drawing we have no result for is listed and never guessed.</p></div>
+      </div>
+      <p class="check-fine">This is a calculation with past results, not a ticket and not a prediction. Drawings are random. DrawWatch isn't affiliated with or endorsed by any lottery and doesn't sell tickets. If gambling stops being fun, call or text 1-800-MY-RESET (1-800-697-3738).</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a href="drawwatch.html">DrawWatch</a>
+      <a href="check-lottery-ticket-online">Check a ticket online</a>
+      <a href="lottery-pool-split-calculator">Pool split calculator</a>
+      <a href="lottery-tax-calculator">Lottery tax calculator</a>
+      <a href="privacy-policy.html">Privacy policy</a>
+      <a href="terms-of-service.html">Terms of service</a>
+    </nav>
+    <p class="fine">Powerball and Mega Millions are trademarks of their owners. Please play responsibly. &copy; 2026 E4 Developers.</p>
+  </div>
+</footer>
+<script src="what-if-math.js" defer></script>
+<script src="what-if-link.js" defer></script>
+<script src="what-if-words.js" defer></script>
+<script src="what-if-chart.js" defer></script>
+<script src="what-if-picture.js" defer></script>
+<script src="what-if.js" defer></script>
+</body>
+</html>

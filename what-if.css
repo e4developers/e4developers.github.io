@@ -1,0 +1,104 @@
+/* what-if.html: your numbers against every drawing since 2020.
+ * Builds on drawwatch.css and check.css (the number boxes and balls). */
+
+.wi { padding: 28px 0 40px; }
+.wi-grid2 { display: grid; gap: 28px; }
+.wi h1 { font-size: clamp(32px, 3.6vw, 46px); line-height: 1.06; }
+.wi .lead { margin-top: 14px; max-width: 42ch; }
+.wi-free { color: var(--muted); font-size: 15px; margin-top: 8px; }
+
+/* The form */
+.wi .game-pick { margin-top: 20px; }
+.wi .picks { gap: 14px 12px; align-items: flex-end; margin-top: 20px; }
+.wi-group { display: grid; gap: 6px; }
+.wi-group .boxes { display: flex; gap: 6px; }
+.wi-group .cap { color: var(--text); font-size: 15px; font-weight: 700; }
+.wi .picks input { width: 48px; height: 48px; font-size: 17px; padding: 0; }
+.wi .picks.pb input.bonus { border-color: #C8102E; }
+.wi .picks.mm input.bonus { border-color: #A86C00; }
+.wi .picks input[aria-invalid="true"] { border-color: #B00020; border-width: 2px; }
+.wi-price { font-size: 15px; color: var(--text-soft); margin-top: 12px; }
+.wi-go { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.wi-go .go { margin-top: 0; min-height: 48px; }
+.wi-plain { min-height: 48px; padding: 11px 20px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--card); color: var(--text); font-weight: 700; }
+.wi-plain:hover { border-color: var(--text); }
+.wi-text { color: var(--text); text-decoration: underline; text-underline-offset: 3px; padding: 6px 0; font-weight: 700; }
+#wi-error { color: #B00020; font-weight: 700; margin-top: 10px; }
+#wi-error:empty, #wi-status:empty, #wi-said:empty { display: none; }
+#wi-status { color: var(--text); font-weight: 700; margin-top: 12px; }
+
+/* The answer */
+.wi-card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 22px; }
+.wi-card h2 { font-size: 22px; }
+.wi-card[hidden], [hidden] { display: none; }
+.wi-facts { margin-top: 8px; list-style: none; }
+.wi-facts li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.wi-facts li:last-child { border-bottom: 0; padding-bottom: 0; }
+.wi-facts strong { color: var(--text); }
+#wi-balls { display: flex; flex-wrap: wrap; gap: 6px; }
+#wi-balls .ball { width: 38px; height: 38px; font-size: 15px; }
+#wi-coverage { margin-top: 10px; font-size: 15px; color: var(--muted); }
+#wi-answer { font-family: var(--body); letter-spacing: 0; line-height: 1.15; margin-top: 12px; }
+#wi-answer:focus-visible { outline-offset: 6px; }
+#wi-label { display: block; font-size: 19px; font-weight: 700; color: var(--text); line-height: 1.35; }
+.wi-amount { display: block; font-family: var(--display); font-weight: 700; font-size: clamp(42px, 5.4vw, 70px); line-height: 1.08; letter-spacing: -0.025em; color: var(--text); margin-top: 4px; }
+.wi-amount.long { font-size: clamp(30px, 3.5vw, 46px); }
+.wi-sums { display: flex; flex-wrap: wrap; gap: 6px 32px; margin-top: 12px; }
+.wi-sums dt { color: var(--muted); font-size: 15px; }
+.wi-sums dd { color: var(--text); font-weight: 700; font-size: 19px; }
+.wi-sums dd.money { font-family: var(--body); color: var(--money); }
+#wi-notes { font-size: 15px; }
+#wi-notes p { margin-top: 10px; padding-left: 12px; border-left: 3px solid var(--text); color: var(--text); }
+#wi-best { margin-top: 10px; font-size: 16px; }
+.wi-next { font-size: 16px; color: var(--text); font-weight: 700; margin-top: 4px; }
+
+/* The chart */
+#wi-chart { position: relative; font-size: 14px; margin-top: 12px; }
+#wi-chart svg { display: block; max-width: 100%; touch-action: pan-y; }
+.wi-grid { stroke: var(--line); stroke-width: 1; }
+.wi-tick { fill: var(--muted); font-size: inherit; }
+.wi-spent, .wi-won { fill: none; stroke-width: 2; stroke-linejoin: round; }
+.wi-spent { stroke: var(--text); }
+.wi-won { stroke: var(--money); }
+.wi-band { fill: var(--money); opacity: 0.18; }
+.wi-name { fill: var(--text); font-weight: 700; font-size: 1.07em; paint-order: stroke; stroke: var(--card); stroke-width: 5px; stroke-linejoin: round; }
+.wi-hair { stroke: var(--muted); stroke-width: 1; }
+#wi-tip { position: absolute; top: 0; max-width: 100%; background: var(--text); color: #fff; font-size: 14px; line-height: 1.35; padding: 5px 9px; border-radius: 8px; pointer-events: none; }
+
+.wi-send { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.wi-send .wi-plain { padding: 10px 18px; }
+.wi-send .wi-plain:first-child { background: var(--text); border-color: var(--text); color: #fff; }
+#wi-said { color: var(--text); font-weight: 700; margin-top: 10px; }
+#wi-link { width: 100%; margin-top: 10px; padding: 12px; font: inherit; font-size: 15px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--bg); color: var(--text); }
+.wi-small { color: var(--muted); font-size: 14px; margin-top: 10px; }
+
+/* Prizes and years */
+#wi-details { padding: 8px 0 32px; }
+#wi-details .wi-two { display: grid; gap: 36px; }
+#wi-details h2, .wi-how h2 { font-size: clamp(22px, 2.4vw, 28px); }
+.wi-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+.wi-table th, .wi-table td { text-align: left; padding: 9px 10px 9px 0; border-bottom: 1px solid var(--line); font-size: 16px; font-weight: 400; color: var(--text-soft); vertical-align: top; }
+.wi-table thead th { color: var(--muted); font-size: 14px; }
+.wi-table tr > :last-child { text-align: right; padding-right: 0; color: var(--text); font-weight: 700; }
+.wi-table thead tr > :last-child { color: var(--muted); font-weight: 400; }
+#wi-details .wi-plain { margin-top: 16px; }
+
+.wi-how { padding: 24px 0 8px; }
+.wi-app { margin-top: 28px; font-size: 17px; color: var(--text); }
+
+@media (min-width: 760px) {
+  #wi-details .wi-two { grid-template-columns: 1.25fr 1fr; gap: 56px; }
+}
+@media (min-width: 1024px) {
+  .wi { padding: 32px 0 40px; }
+  .wi-grid2 { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; }
+  .wi-card { padding: 26px 30px; }
+}
+@media (max-width: 380px) {
+  .wi .picks input { width: 44px; }
+  .wi-card { padding: 18px 16px; }
+}
+@media (forced-colors: active) {
+  .wi-spent { stroke: CanvasText; }
+  .wi-won { stroke: Highlight; }
+}
