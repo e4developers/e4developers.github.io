@@ -93,7 +93,7 @@
       count: 5, max: 58, bonusMax: 5, bonusName: "Millionaire Ball", bonusCls: "mfl",
       prize: function (h, b) {
         var key = h + "," + (b ? 1 : 0);
-        if (key === "5,1") return "$1,000,000 a year for life. Contact your state lottery right away.";
+        if (key === "5,1") return "$1,000,000 a year for life, shared if several tickets win. Contact your state lottery right away.";
         if (key === "5,0") return "$100,000 a year for life. Contact your state lottery right away.";
         var tiers = { "4,1": 7500, "4,0": 500, "3,1": 250, "3,0": 50, "2,1": 25, "2,0": 8, "1,1": 8 };
         return tiers[key] ? money(tiers[key] * 100) : null;
@@ -222,13 +222,23 @@
     return wins;
   }
 
+
+  // The answer's first line is read out by screen readers; the list below it is
+  // there to go through. Typing something else clears both.
+  var said = el("p"), body = el("div");
+  said.setAttribute("aria-live", "polite");
+  out.removeAttribute("aria-live");
+  out.appendChild(said);
+  out.appendChild(body);
+  function say(text, cls) { said.className = cls; said.textContent = text; body.textContent = ""; }
+  form.addEventListener("input", function () { say("", ""); });
+
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    out.textContent = "";
     var p = readPicks();
-    if (p.err) { out.appendChild(el("p", "err", p.err)); return; }
+    if (p.err) { say(p.err, "err"); return; }
     if (!draws.length) {
-      out.appendChild(el("p", "err", "The latest results aren't on this page right now. Check your ticket in the DrawWatch app or on your state lottery's site."));
+      say("The latest results aren't on this page right now. Check your ticket in the DrawWatch app or on your state lottery's site.", "err");
       return;
     }
     var withAddon = !!(addon && addon.checked);
@@ -263,14 +273,18 @@
         text = hits + (hits === 1 ? " number" : " numbers") + (bonusHit ? " + " + game.bonusName : "") + ": " + (prize || "no prize");
       }
       if (isWin) { li.className = "won"; won++; }
+      row.appendChild(el("span", "sr", "Drawn: " + d.nums.join(", ") + (d.bonus != null ? ", " + (game.bonusName || "bonus") + " " + d.bonus : "") +
+        (d.fireball != null ? ", FIREBALL " + d.fireball : "") + "."));
       li.appendChild(row);
       li.appendChild(el("span", "r", text));
       list.appendChild(li);
     });
-    out.appendChild(el("p", "sum", won
-      ? "Your numbers won in " + won + " of the last " + draws.length + " drawings. Confirm any win with your state lottery before you throw a ticket away."
-      : "No prize in the last " + draws.length + " drawings."));
-    out.appendChild(list);
+    var confirm = " Confirm any win with your state lottery before you throw a ticket away.";
+    say(!won ? "No prize in the " + draws.length + " drawings listed here. Keep your ticket if one of its dates is not in this list."
+      : game.digits
+        ? "Your digits match in " + won + " of the last " + draws.length + " drawings. What you won depends on how you played them: look on your ticket." + confirm
+        : "Your numbers won in " + won + " of the last " + draws.length + " drawings." + confirm, "sum");
+    body.appendChild(list);
   });
 
   // Typing a full number moves to the next box

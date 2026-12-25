@@ -32,8 +32,9 @@
 .draws li { display: grid; gap: 6px; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .draws .d { color: var(--muted); font-size: 15px; }
 .draws .r { color: var(--text-soft); }
-.draws li.won .r { color: var(--money); font-weight: 700; }
-.ball.miss { opacity: 0.35; box-shadow: none; }
+.draws li.won .r { color: #006C43; font-weight: 700; }
+/* Numbers you don't have: flat and grey, still easy to read against a ticket. */
+.ball.miss { background: #E1E3E0; color: #4A4F57; box-shadow: none; }
 
 .check-pays { padding: 16px 0 8px; }
 .check-pays h2 { font-size: clamp(24px, 3vw, 32px); }
@@ -133,4 +134,5 @@ html[data-device="ios"] .top a.get[href^="get"] { display: inline; }
 .state-facts p { margin-top: 8px; font-size: 16px; }
 .state-facts .src { color: var(--muted); font-size: 14px; }
 @media (min-width: 900px) { .state-facts { grid-template-columns: 1fr 1fr 1.2fr; } }
-.check-game .opts input[type="checkbox"] { width: 24px; height: 24px; vertical-align: -6px; margin-right: 6px; }
+.check-game .opts label { display: inline-flex; align-items: center; min-height: 44px; }
+.check-game .opts input[type="checkbox"] { width: 24px; height: 24px; margin: 0 10px 0 0; }

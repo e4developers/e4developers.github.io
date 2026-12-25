@@ -51,14 +51,15 @@
     return d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
   }
 
+  function inRange(n, max) { return Number.isInteger(n) && n >= 1 && n <= max; }
+  /* A row as a drawing, or null when any number in it can't be right. */
   function parse(row) {
     var n = String(row.winning_numbers || "").trim().split(/\s+/).map(Number);
-    if (game === GAMES.powerball) {
-      if (n.length < 6) return null;
-      return { date: row.draw_date, whites: n.slice(0, 5), bonus: n[5], mult: Number(row.multiplier) || null };
-    }
-    if (n.length < 5 || !row.mega_ball) return null;
-    return { date: row.draw_date, whites: n.slice(0, 5), bonus: Number(row.mega_ball), mult: null };
+    var pb = game === GAMES.powerball;
+    var whites = n.slice(0, 5), bonus = pb ? n[5] : Number(row.mega_ball);
+    if (n.length !== (pb ? 6 : 5) || new Set(whites).size !== 5 || !inRange(bonus, game.bonusMax)) return null;
+    if (!whites.every(function (x) { return inRange(x, game.max); })) return null;
+    return { date: row.draw_date, whites: whites, bonus: bonus, mult: pb ? Number(row.multiplier) || null : null };
   }
 
   function showLatest() {
@@ -111,6 +112,8 @@
         var amount = base === 1000000 ? 2000000 : base * d.mult;
         return money(amount) + " with Power Play " + d.mult + "× (" + money(base) + " without)";
       }
+      if (pp && base === 1000000) return "$2,000,000 with Power Play";
+      if (pp) return money(base) + ", and more with Power Play. That multiplier is not in the results yet";
       return money(base) + (d.mult ? " (" + money(base === 1000000 ? 2000000 : base * d.mult) + " with Power Play)" : "");
     }
     var m = Number(form.querySelector("#mult").value);
@@ -118,12 +121,27 @@
     return money(base * 2) + " to " + money(base * 10) + ", depending on the multiplier printed on your line";
   }
 
+
+  // The answer's first line is read out by screen readers; the list below it is
+  // there to go through. Typing something else clears both.
+  var said = el("p"), body = el("div");
+  said.setAttribute("aria-live", "polite");
+  out.removeAttribute("aria-live");
+  out.appendChild(said);
+  out.appendChild(body);
+  function say(text, cls) { said.className = cls; said.textContent = text; body.textContent = ""; }
+  form.addEventListener("input", function () { say("", ""); });
+
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    out.textContent = "";
     var p = readPicks();
-    if (p.err) { out.appendChild(el("p", "err", p.err)); return; }
-    if (!draws || !draws.length) { out.appendChild(el("p", "err", "The results haven't loaded yet. Try again in a moment.")); return; }
+    if (p.err) { say(p.err, "err"); return; }
+    if (!draws || !draws.length) {
+      // An empty list is a read that failed: start it again.
+      if (draws) { draws = null; load(); }
+      say("The results haven't loaded yet. Try again in a moment.", "err");
+      return;
+    }
     var wins = 0;
     var list = el("ol", "draws");
     draws.forEach(function (d) {
@@ -135,16 +153,17 @@
       var row = el("span", "balls");
       d.whites.forEach(function (n) { row.appendChild(ball(n, "sm", p.whites.indexOf(n) >= 0)); });
       row.appendChild(ball(d.bonus, "sm " + game.cls, bonusHit));
+      row.appendChild(el("span", "sr", "Drawn: " + d.whites.join(", ") + ", " + game.bonusName + " " + d.bonus + "."));
       li.appendChild(row);
       var what = hits + (hits === 1 ? " number" : " numbers") + (bonusHit ? " + " + game.bonusName : "");
       li.appendChild(el("span", "r", base ? what + ": " + prizeText(base, d) : what + ": no prize"));
       if (base) wins++;
       list.appendChild(li);
     });
-    out.appendChild(el("p", "sum", wins
-      ? "Your numbers won in " + wins + " of the last " + draws.length + " draws. Confirm any win with your state lottery before you throw a ticket away."
-      : "No prize in the last " + draws.length + " draws."));
-    out.appendChild(list);
+    say(wins
+      ? "Your numbers won in " + wins + " of the last " + draws.length + " drawings. Confirm any win with your state lottery before you throw a ticket away."
+      : "No prize in the " + draws.length + " drawings listed here. Keep your ticket if one of its dates is not in this list.", "sum");
+    body.appendChild(list);
   });
 
   // Typing a full number moves to the next box
@@ -176,4 +195,8 @@
   var asked = location.hash.slice(1);
   var known = [].some.call(buttons, function (b) { return b.getAttribute("data-pick") === asked; });
   pick(known ? asked : buttons[0].getAttribute("data-pick"));
+  window.addEventListener("hashchange", function () {
+    var next = picker.querySelector('[data-pick="' + CSS.escape(location.hash.slice(1)) + '"]');
+    if (next) next.click();
+  });
 })();

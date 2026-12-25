@@ -83,6 +83,7 @@
     return s.split("").map(Number);
   }
 
+  function inRange(n) { return Number.isInteger(n) && n >= 1 && n <= game.max; }
   function parse(row) {
     var list = [];
     game.cols.forEach(function (c) {
@@ -91,9 +92,14 @@
       var nums = game.kind === "digits"
         ? digitsOf(raw)
         : String(raw).trim().split(/\s+/).map(Number);
-      if (!nums || nums.length !== game.count || nums.some(isNaN)) return;
+      if (!nums || nums.length !== game.count) return;
+      // A drawing with a number that can't be right is left out, not scored.
+      if (game.kind === "balls" && (new Set(nums).size !== game.count || !nums.every(inRange))) return;
       var d = { date: row.draw_date, session: c[0], nums: nums };
-      if (game.bonus) d.bonus = Number(row[game.bonus]) || null;
+      if (game.bonus) {
+        d.bonus = Number(row[game.bonus]);
+        if (!inRange(d.bonus)) return;
+      }
       if (game.kind === "digits") {
         var boost = Number(row[c[1] + "_booster"]);
         if (boost > 0 && boost <= 100) d.boost = boost;
@@ -167,19 +173,38 @@
     var exact = p.join("") === d.nums.join("");
     var w = ways(p);
     if (exact) wins.push("Straight " + money(boosted(game.straight, d)));
-    if (sameDigits(p, d.nums) && game.box[w]) wins.push("Box " + money(boosted(game.box[w], d)));
+    if (sameDigits(p, d.nums) && game.box[w]) {
+      wins.push("Box " + money(boosted(game.box[w], d)));
+      // Combination plays every order straight.
+      wins.push("Combination " + money(boosted(game.straight, d)));
+    }
     var n = game.count;
     if (p[0] === d.nums[0] && p[1] === d.nums[1]) wins.push("Front pair " + money(boosted(game.pair, d)));
     if (p[n - 2] === d.nums[n - 2] && p[n - 1] === d.nums[n - 1]) wins.push("Back pair " + money(boosted(game.pair, d)));
     return wins;
   }
 
+
+  // The answer's first line is read out by screen readers; the list below it is
+  // there to go through. Typing something else clears both.
+  var said = el("p"), body = el("div");
+  said.setAttribute("aria-live", "polite");
+  out.removeAttribute("aria-live");
+  out.appendChild(said);
+  out.appendChild(body);
+  function say(text, cls) { said.className = cls; said.textContent = text; body.textContent = ""; }
+  form.addEventListener("input", function () { say("", ""); });
+
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    out.textContent = "";
     var p = readPicks();
-    if (p.err) { out.appendChild(el("p", "err", p.err)); return; }
-    if (!draws || !draws.length) { out.appendChild(el("p", "err", "The results haven't loaded yet. Try again in a moment.")); return; }
+    if (p.err) { say(p.err, "err"); return; }
+    if (!draws || !draws.length) {
+      // An empty list is a read that failed: start it again.
+      if (draws) { draws = null; load(); }
+      say("The results haven't loaded yet. Try again in a moment.", "err");
+      return;
+    }
     var won = 0;
     var list = el("ol", "draws");
     draws.forEach(function (d) {
@@ -204,14 +229,17 @@
         text = hits + (hits === 1 ? " number" : " numbers") + (bonusHit && hits === 5 ? " + bonus" : "") + ": " + (prize || "no prize");
       }
       if (isWin) { li.className = "won"; won++; }
+      row.appendChild(el("span", "sr", "Drawn: " + d.nums.join(", ") + (d.bonus ? ", bonus " + d.bonus : "") + "."));
       li.appendChild(row);
       li.appendChild(el("span", "r", text));
       list.appendChild(li);
     });
-    out.appendChild(el("p", "sum", won
-      ? "Your numbers won in " + won + " of the last " + draws.length + " drawings. Confirm any win with the NY Lottery before you throw a ticket away."
-      : "No prize in the last " + draws.length + " drawings."));
-    out.appendChild(list);
+    var confirm = " Confirm any win with the NY Lottery before you throw a ticket away.";
+    say(!won ? "No prize in the " + draws.length + " drawings listed here. Keep your ticket if one of its dates is not in this list."
+      : game.kind === "digits"
+        ? "Your digits match in " + won + " of the last " + draws.length + " drawings. What you won depends on how you played them: look for Straight, Box, Combination or a pair on your ticket." + confirm
+        : "Your numbers won in " + won + " of the last " + draws.length + " drawings." + confirm, "sum");
+    body.appendChild(list);
   });
 
   // Typing a full number moves to the next box
