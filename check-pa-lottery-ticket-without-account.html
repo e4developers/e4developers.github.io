@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+/* Same device switch as drawwatch.html: Android gets the Play badge,
+   iPhone the App Store badge, desktop a QR code. */
+(function () {
+  var u = navigator.userAgent || "", d = "desktop";
+  if (/Android/i.test(u)) d = "android";
+  else if (/iPhone|iPad|iPod/i.test(u) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) d = "ios";
+  document.documentElement.setAttribute("data-device", d);
+})();
+</script>
+<title>Check a Pennsylvania lottery ticket without an account | DrawWatch</title>
+<meta name="description" content="Type the numbers on your Pennsylvania lottery ticket and see what they won: Powerball, Mega Millions, Cash 5 and Millionaire for Life. No sign-in.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://drawwatch.app/check-pa-lottery-ticket-without-account">
+<meta name="theme-color" content="#F5F5F2">
+<meta property="og:title" content="Check a Pennsylvania lottery ticket without an account">
+<meta property="og:description" content="Type the numbers on your Pennsylvania lottery ticket and see what they won: Powerball, Mega Millions, Cash 5 and Millionaire for Life. No sign-in.">
+<meta property="og:url" content="https://drawwatch.app/check-pa-lottery-ticket-without-account">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DrawWatch">
+<meta property="og:image" content="https://drawwatch.app/img/drawwatch/og-check-pa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Check a Pennsylvania lottery ticket without an account. Powerball, Mega Millions, Cash 5 and Millionaire for Life. Not affiliated with any lottery.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://drawwatch.app/img/drawwatch/og-check-pa.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do I need an account here?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Type your numbers and the result shows on this page. The numbers you type stay in your browser. We don't ask for your name or email."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I use the dates?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The result lists the last 10 drawings with their dates. Only the dates printed on your ticket count. If a date on your ticket is not in the list, this page has not checked it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why not Pick 3 or Match 6?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "DrawWatch doesn't check those games today. Cash 5 is the one Pennsylvania-only game here. The others on this page are sold in many states."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "My numbers won. What now?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sign the back of your ticket and keep it safe. Then confirm it with the Pennsylvania Lottery, which has the last word. Draw game prizes expire one year after the drawing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I scan my ticket or a scratch-off?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not on this page. The free DrawWatch app reads a photo of a ticket for the games listed above, with no account. It shows ads. It does not check scratch-offs. For those, use the lottery's app, or ask at a store that sells lottery tickets."
+      }
+    }
+  ]
+}
+</script>
+<link rel="icon" type="image/png" href="img/drawwatch/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Unbounded:wght@700&display=swap">
+<link rel="stylesheet" href="drawwatch.css">
+<link rel="stylesheet" href="check.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="top-brand" href="drawwatch.html"><img src="img/drawwatch/icon-192.png" alt="" width="32" height="32">DrawWatch</a>
+    <nav aria-label="Site">
+      <a class="hide-sm" href="check-lottery-ticket-online#games">All games</a>
+      <a class="get" href="get?c=web_pa_noaccount_header" rel="nofollow">Get the app</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="check-hero online state">
+    <div class="wrap">
+      <h1>Check a Pennsylvania lottery ticket without an account</h1>
+      <p class="lead">Pick your game, type the numbers on your ticket and see what they won in the last 10 drawings. No sign-in, nothing to install.</p>
+      <p class="check-fine">DrawWatch is not affiliated with the Pennsylvania Lottery.</p>
+      <div class="game-pick" role="group" aria-label="Pick your game" hidden>
+        <button type="button" data-pick="powerball" aria-pressed="true">Powerball</button>
+        <button type="button" data-pick="mega-millions" aria-pressed="false">Mega Millions</button>
+        <button type="button" data-pick="cash-5" aria-pressed="false">Cash 5</button>
+        <button type="button" data-pick="millionaire-for-life" aria-pressed="false">Millionaire for Life</button>
+      </div>
+      <section class="check-game" id="powerball" data-game="powerball" aria-label="Powerball">
+        <div class="check-grid">
+          <div class="checker">
+            <h2>Powerball: did your numbers win?</h2>
+            <form novalidate>
+            <div class="picks">
+              <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" data-white aria-label="Number 1" required>
+              <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" data-white aria-label="Number 2" required>
+              <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" data-white aria-label="Number 3" required>
+              <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" data-white aria-label="Number 4" required>
+              <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" data-white aria-label="Number 5" required>
+              <span class="plus" aria-hidden="true">+</span>
+              <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" class="bonus" data-bonus aria-label="Powerball" required>
+            </div>
+            <p class="check-fine">5 numbers from 1 to 69, then the Powerball from 1 to 26. This checks the main Powerball drawing, not Double Play.</p>
+            <div class="opts"><label><input type="checkbox" id="addon"> I added Power Play</label></div>
+            <button class="go" type="submit">Check my numbers</button>
+            </form>
+            <p class="keep-note"><strong>Only the dates printed on your ticket count.</strong> Keep your ticket until the Pennsylvania Lottery confirms the result.</p>
+            <div class="results" aria-live="polite"></div>
+          </div>
+          <div>
+            <div class="box latest" aria-live="polite">
+              <p>Loading the latest Powerball numbers&hellip;</p>
+              <noscript><p>Turn on JavaScript to check numbers here, or check the Pennsylvania Lottery's site.</p></noscript>
+            </div>
+            <p class="check-fine">Older ticket? See <a href="https://drawwatch.app/results/powerball">past Powerball numbers by date</a>.</p>
+          </div>
+        </div>
+      </section>
+      <section class="check-game" id="mega-millions" data-game="megamillions" aria-label="Mega Millions">
+        <div class="check-grid">
+          <div class="checker">
+            <h2>Mega Millions: did your numbers win?</h2>
+            <form novalidate>
+            <div class="picks">
+              <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" data-white aria-label="Number 1" required>
+              <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" data-white aria-label="Number 2" required>
+              <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" data-white aria-label="Number 3" required>
+              <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" data-white aria-label="Number 4" required>
+              <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" data-white aria-label="Number 5" required>
+              <span class="plus" aria-hidden="true">+</span>
+              <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" class="bonus" data-bonus aria-label="Mega Ball" required>
+            </div>
+            <p class="check-fine">5 numbers from 1 to 70, then the Mega Ball from 1 to 24.</p>
+            <div class="opts"><label for="mult">Multiplier printed on your line</label> <select id="mult"><option value="">Not sure</option><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option><option value="5">5×</option><option value="10">10×</option></select></div>
+            <button class="go" type="submit">Check my numbers</button>
+            </form>
+            <p class="keep-note"><strong>Only the dates printed on your ticket count.</strong> Keep your ticket until the Pennsylvania Lottery confirms the result.</p>
+            <div class="results" aria-live="polite"></div>
+          </div>
+          <div>
+            <div class="box latest" aria-live="polite">
+              <p>Loading the latest Mega Millions numbers&hellip;</p>
+              <noscript><p>Turn on JavaScript to check numbers here, or check the Pennsylvania Lottery's site.</p></noscript>
+            </div>
+            <p class="check-fine">Older ticket? See <a href="https://drawwatch.app/results/mega-millions">past Mega Millions numbers by date</a>.</p>
+          </div>
+        </div>
+      </section>
+      <section class="check-game" id="cash-5" data-game="pacash5" aria-label="Cash 5">
+        <div class="check-grid">
+          <div class="checker">
+            <h2>Cash 5: did your numbers win?</h2>
+            <form novalidate>
+            <div class="picks">
+              <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" data-pick aria-label="Number 1" required>
+              <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" data-pick aria-label="Number 2" required>
+              <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" data-pick aria-label="Number 3" required>
+              <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" data-pick aria-label="Number 4" required>
+              <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" data-pick aria-label="Number 5" required>
+            </div>
+            <p class="check-fine">5 different numbers from 1 to 43. This checks the Cash 5 drawing, not the Quick Cash game that prints with it.</p>
+            <button class="go" type="submit">Check my numbers</button>
+            </form>
+            <p class="keep-note"><strong>Only the dates printed on your ticket count.</strong> Keep your ticket until the Pennsylvania Lottery confirms the result.</p>
+            <div class="results" aria-live="polite"></div>
+          </div>
+          <div>
+            <div class="box latest">
+<!--dw:latest:pacash5-->
+              <p class="when">Latest Cash 5 numbers</p>
+              <p>See the latest numbers in <a href="get?c=web_pa5_latest" rel="nofollow">the app</a>.</p>
+<!--/dw:latest:pacash5-->
+            </div>
+            <p class="check-fine">Older ticket? See <a href="https://drawwatch.app/results/pa-cash-5">past Cash 5 numbers by date</a>.</p>
+          </div>
+        </div>
+      </section>
+      <section class="check-game" id="millionaire-for-life" data-game="millionaire" aria-label="Millionaire for Life">
+        <div class="check-grid">
+          <div class="checker">
+            <h2>Millionaire for Life: did your numbers win?</h2>
+            <form novalidate>
+            <div class="picks">
+              <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" data-pick aria-label="Number 1" required>
+              <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" data-pick aria-label="Number 2" required>
+              <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" data-pick aria-label="Number 3" required>
+              <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" data-pick aria-label="Number 4" required>
+              <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" data-pick aria-label="Number 5" required>
+              <span class="plus" aria-hidden="true">+</span>
+              <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" class="bonus" data-bonus aria-label="Millionaire Ball" required>
+            </div>
+            <p class="check-fine">5 numbers from 1 to 58, then the Millionaire Ball from 1 to 5.</p>
+            <button class="go" type="submit">Check my numbers</button>
+            </form>
+            <p class="keep-note"><strong>Only the dates printed on your ticket count.</strong> Keep your ticket until the Pennsylvania Lottery confirms the result.</p>
+            <div class="results" aria-live="polite"></div>
+          </div>
+          <div>
+            <div class="box latest">
+<!--dw:latest:millionaire-->
+              <p class="when">Latest Millionaire for Life numbers</p>
+              <p>See the latest numbers in <a href="get?c=web_mfl_latest" rel="nofollow">the app</a>.</p>
+<!--/dw:latest:millionaire-->
+            </div>
+            <p class="check-fine">Older ticket? See <a href="https://drawwatch.app/results/millionaire-for-life">past Millionaire for Life numbers by date</a>.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="check-how">
+    <div class="wrap">
+      <h2>What this page checks</h2>
+      <div class="state-facts">
+        <div><h3>Checked here</h3><ul>
+          <li>Powerball, the main drawing</li>
+          <li>Mega Millions</li>
+          <li>Cash 5</li>
+          <li>Millionaire for Life</li>
+        </ul></div>
+        <div><h3>Not checked here</h3><ul>
+          <li>Scratch-offs and Fast Play</li>
+          <li>Pick 2, Pick 3, Pick 4 and Pick 5</li>
+          <li>Match 6, Treasure Hunt, Cash Pop, Keno and Derby Cash</li>
+          <li>Double Play, the second Powerball drawing</li>
+          <li>Quick Cash, the instant game that prints with Cash 5</li>
+          <li>Raffles</li>
+        </ul></div>
+        <div><h3>The lottery's own app</h3>
+          <p>The Pennsylvania Lottery has its own app, and it scans tickets. It asks you to log in first.</p>
+          <p>The lottery says: <q>You must log into your PA Lottery VIP Players Club account before scanning your tickets.</q></p>
+          <p class="src">From the lottery's <a href="https://www.linkedin.com/posts/pennsylvania-lottery_welcome-to-episode-three-of-our-ask-the-lottery-activity-7503119968876527616-adw1" rel="noopener">post of September 8, 2026</a>, read on December 25, 2026. See also its <a href="https://www.palottery.pa.gov/mobile-app/" rel="noopener">app page</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="check-how">
+    <div class="wrap">
+      <h2>Questions</h2>
+      <div class="qa-grid">
+        <div class="qa"><h3>Do I need an account here?</h3><p>No. Type your numbers and the result shows on this page. The numbers you type stay in your browser. We don't ask for your name or email.</p></div>
+        <div class="qa"><h3>How do I use the dates?</h3><p>The result lists the last 10 drawings with their dates. Only the dates printed on your ticket count. If a date on your ticket is not in the list, this page has not checked it.</p></div>
+        <div class="qa"><h3>Why not Pick 3 or Match 6?</h3><p>DrawWatch doesn't check those games today. Cash 5 is the one Pennsylvania-only game here. The others on this page are sold in many states.</p></div>
+        <div class="qa"><h3>My numbers won. What now?</h3><p>Sign the back of your ticket and keep it safe. Then confirm it with the Pennsylvania Lottery, which has the last word. Draw game prizes expire one year after the drawing.</p></div>
+        <div class="qa"><h3>Can I scan my ticket or a scratch-off?</h3><p>Not on this page. The free DrawWatch app reads a photo of a ticket for the games listed above, with no account. It shows ads. It does not check scratch-offs. For those, use the lottery's app, or ask at a store that sells lottery tickets.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="check-cta">
+    <div class="wrap">
+      <div class="box">
+        <h2>Have your next ticket checked for you</h2>
+        <p>Take a photo of it in the DrawWatch app. It checks every drawing printed on the ticket and shows what each line won. Free, with ads. No account.</p>
+        <div class="get-block for-android">
+          <a class="badge" href="https://play.google.com/store/apps/details?id=com.numcheck.app&amp;referrer=utm_source%3Dweb_pa_noaccount%26utm_medium%3Dbutton%26utm_campaign%3Dticket_checks" rel="noopener"><img src="img/drawwatch/google-play-badge.png" alt="Get it on Google Play" width="564" height="168" loading="lazy"></a>
+        </div>
+        <div class="get-block for-desktop">
+          <div class="qr">
+            <img src="img/drawwatch/qr-get.svg" alt="QR code that opens DrawWatch in your phone's app store" width="112" height="112" loading="lazy">
+            <div><strong>Scan with your phone</strong><span>Opens DrawWatch in your phone's app store.</span></div>
+          </div>
+          <a class="badge" href="https://play.google.com/store/apps/details?id=com.numcheck.app&amp;referrer=utm_source%3Dweb_pa_noaccount_desktop%26utm_medium%3Dbutton%26utm_campaign%3Dticket_checks" rel="noopener"><img src="img/drawwatch/google-play-badge.png" alt="Get it on Google Play" width="564" height="168" loading="lazy"></a>
+          <a class="badge apple" href="https://apps.apple.com/us/app/id6760988938" rel="noopener"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="120" height="40" loading="lazy"></a>
+        </div>
+        <div class="get-block for-ios">
+          <a class="badge apple" href="https://apps.apple.com/us/app/id6760988938" rel="noopener"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="120" height="40" loading="lazy"></a>
+        </div>
+      </div>
+      <p class="check-fine">Powerball and Mega Millions results come from New York State's open data and usually show here by the morning after the drawing. Cash 5 and Millionaire for Life results usually show within an hour. Only the Pennsylvania Lottery can confirm a win. DrawWatch is an independent app. It isn't affiliated with or endorsed by any lottery and doesn't sell tickets. Drawings are random, and past results don't predict future ones. If gambling stops being fun, call or text 1-800-MY-RESET (1-800-697-3738).</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Number checkers">
+      <a href="check-lottery-ticket-online">Check a ticket online</a>
+      <a href="check-powerball-numbers">Powerball</a>
+      <a href="check-mega-millions-numbers">Mega Millions</a>
+      <a href="check-millionaire-for-life-numbers">Millionaire for Life</a>
+      <a href="check-pa-cash-5-numbers">PA Cash 5</a>
+      <a href="check-ny-lottery-ticket-without-account">New York tickets</a>
+      <a href="what-if">What if you had played every drawing?</a>
+    </nav>
+    <nav aria-label="Footer">
+      <a href="drawwatch.html">DrawWatch</a>
+      <a href="privacy-policy.html">Privacy policy</a>
+      <a href="terms-of-service.html">Terms of service</a>
+    </nav>
+    <p class="fine">Game names are trademarks of their owners. Please play responsibly. &copy; 2026 E4 Developers.</p>
+  </div>
+</footer>
+<script src="check.js" defer></script>
+<script src="check-state.js" defer></script>
+</body>
+</html>

@@ -118,3 +118,17 @@ html[data-device="ios"] .top a.get[href^="get"] { display: inline; }
   .game-links { grid-template-columns: repeat(4, 1fr); }
   .check-game .check-grid { grid-template-columns: 1.4fr 1fr; }
 }
+
+/* The two "without an account" pages: several games of one state. */
+.check-hero.state h1 { font-size: clamp(30px, 4.2vw, 50px); max-width: 22ch; }
+.check-hero.state .lead + .check-fine { margin-top: 10px; }
+.keep-note { margin-top: 20px; padding-left: 14px; border-left: 3px solid var(--text); color: var(--text-soft); font-size: 16px; }
+.keep-note strong { color: var(--text); }
+.state-facts { display: grid; gap: 28px 48px; margin-top: 18px; }
+.state-facts h3 { font-family: var(--body); font-size: 17px; }
+.state-facts ul { list-style: none; margin-top: 4px; }
+.state-facts li { padding: 8px 0; border-bottom: 1px solid var(--line); color: var(--text-soft); }
+.state-facts p { margin-top: 8px; font-size: 16px; }
+.state-facts .src { color: var(--muted); font-size: 14px; }
+@media (min-width: 900px) { .state-facts { grid-template-columns: 1fr 1fr 1.2fr; } }
+.check-game .opts input[type="checkbox"] { width: 24px; height: 24px; vertical-align: -6px; margin-right: 6px; }
