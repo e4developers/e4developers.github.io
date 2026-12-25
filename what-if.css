@@ -3,6 +3,7 @@
 
 .wi { padding: 28px 0 40px; }
 .wi-grid2 { display: grid; gap: 28px; }
+.wi-grid2 > *, .wi-two > * { min-width: 0; }
 .wi h1 { font-size: clamp(32px, 3.6vw, 46px); line-height: 1.06; }
 .wi .lead { margin-top: 14px; max-width: 42ch; }
 .wi-free { color: var(--muted); font-size: 15px; margin-top: 8px; }
@@ -11,7 +12,7 @@
 .wi .game-pick { margin-top: 20px; }
 .wi .picks { gap: 14px 12px; align-items: flex-end; margin-top: 20px; }
 .wi-group { display: grid; gap: 6px; }
-.wi-group .boxes { display: flex; gap: 6px; }
+.wi-group .boxes { display: flex; flex-wrap: wrap; gap: 6px; }
 .wi-group .cap { color: var(--text); font-size: 15px; font-weight: 700; }
 .wi .picks input { width: 48px; height: 48px; font-size: 17px; padding: 0; }
 .wi .picks.pb input.bonus { border-color: #C8102E; }
@@ -97,6 +98,9 @@
 @media (max-width: 380px) {
   .wi .picks input { width: 44px; }
   .wi-card { padding: 18px 16px; }
+}
+@media (max-width: 300px) {
+  .wi-table th, .wi-table td { font-size: 14px; padding-right: 6px; }
 }
 @media (forced-colors: active) {
   .wi-spent { stroke: CanvasText; }

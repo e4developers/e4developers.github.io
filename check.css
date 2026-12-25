@@ -99,6 +99,8 @@ html[data-device="ios"] .top a.get[href^="get"] { display: inline; }
 /* Very narrow screens, or large text: keep "numbers" inside the page. */
 @media (max-width: 300px) {
   .check-hero h1 { font-size: 34px; }
+  .top .wrap { flex-wrap: wrap; gap: 8px; padding-top: 8px; padding-bottom: 8px; }
+  .check-grid > * { min-width: 0; }
 }
 
 /* check-lottery-ticket-online.html: pick a game, then its checker. */
