@@ -55,15 +55,16 @@
         <h2 id="check-title">Did your numbers win?</h2>
         <form id="checker" novalidate>
           <div class="picks">
-            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" data-white aria-label="Number 1" aria-describedby="ranges">
-            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" data-white aria-label="Number 2" aria-describedby="ranges">
-            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" data-white aria-label="Number 3" aria-describedby="ranges">
-            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" data-white aria-label="Number 4" aria-describedby="ranges">
-            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" data-white aria-label="Number 5" aria-describedby="ranges">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" data-white aria-label="Number 1" aria-describedby="ranges moves">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" data-white aria-label="Number 2" aria-describedby="ranges moves">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" data-white aria-label="Number 3" aria-describedby="ranges moves">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" data-white aria-label="Number 4" aria-describedby="ranges moves">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" data-white aria-label="Number 5" aria-describedby="ranges moves">
             <span class="plus" aria-hidden="true">+</span>
-            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" class="bonus" data-bonus aria-label="Bonus ball" aria-describedby="ranges">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" class="bonus" data-bonus aria-label="Bonus ball" aria-describedby="ranges moves">
           </div>
           <p class="check-fine" id="ranges"></p>
+          <p class="sr" id="moves">After two digits you move to the next box.</p>
           <div class="opts">
             <label id="opt-power" hidden><input type="checkbox" id="power"> I added Power Play</label>
             <label id="opt-times" hidden>Multiplier printed on your line

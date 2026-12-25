@@ -102,7 +102,8 @@
 (function () {
   var P = window.DrawWatchPool, open = document.getElementById("open");
   var phone = document.documentElement.getAttribute("data-device") !== "desktop";
-  if (!P || !phone || !location.hash) return;
+  // A browser can hold an older pool-view.js for some minutes after an update.
+  if (!P || !P.openInApp || !phone || !location.hash) return;
   if (P.cameFromOpen(location)) {
     document.getElementById("how").textContent = "The app didn't open. " + document.getElementById("how").textContent;
     return;

@@ -58,6 +58,8 @@
     $("ready").hidden = false;
     more();
 
+    /* An answer is for the numbers it was asked for: typing clears it. */
+    form.addEventListener("input", function () { $("answer").textContent = ""; });
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var out = $("answer");
@@ -68,6 +70,7 @@
       var r = D.check(ask, draw, line, times);
       var words = D.words(ask, draw, r, times);
       out.appendChild(balls(draw, ask.page.cls, line));
+      out.appendChild(el("p", "sr", D.lineWords(ask, draw, line)));
       out.appendChild(el("h3", r.min || r.jackpot ? "won" : "", words[0]));
       out.appendChild(el("p", null, words[1]));
       $("app").hidden = false;

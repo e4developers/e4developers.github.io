@@ -59,22 +59,29 @@
     return draw;
   }
 
+  function same(a, b) {
+    return a.bonus === b.bonus && a.whites.join() === b.whites.join();
+  }
+
   /**
    * The drawing in the history file and New York's rows, or null. The file
    * goes first: it was compared with the app's results server and corrects
-   * a drawing New York has wrong. Only New York has the Power Play number.
+   * a drawing New York has wrong. So without the file there is no answer,
+   * and a drawing newer than the file comes from New York. Only New York has
+   * the Power Play number, taken from a row with these same numbers.
    */
   function fromSources(ask, file, rows) {
     var game = ask.page.game;
+    if (!file || !Array.isArray(file.draws)) return null;
     rows = Array.isArray(rows) ? rows : [];
-    var lines = file && Array.isArray(file.draws) ? file.draws : [];
-    var draw = pick(ask, lines.map(R.fromFileLine)) ||
+    var draw = pick(ask, file.draws.map(R.fromFileLine)) ||
       pick(ask, rows.map(function (row) { return R.fromOpenData(game, row); }));
     if (!draw) return null;
     draw.mult = null;
     if (game.key === "pb") {
       rows.forEach(function (row) {
-        if (String(row && row.draw_date || "").slice(0, 10) === ask.date) draw.mult = multiplier(row.multiplier);
+        var d = pick(ask, [R.fromOpenData(game, row)]);
+        if (d && same(d, draw)) draw.mult = multiplier(row.multiplier);
       });
     }
     return draw;
@@ -118,6 +125,13 @@
     if (r.whites) parts.push(r.whites === 5 ? "all 5 numbers" : r.whites + (r.whites === 1 ? " number" : " numbers"));
     if (r.bonus) parts.push("the " + ask.page.game.bonusName);
     return parts.join(" and ");
+  }
+
+  /** The checked line for a screen reader: "Your numbers: 31, drawn. 2, not drawn. ... Powerball 19, drawn." */
+  function lineWords(ask, draw, line) {
+    var said = function (n, hit) { return n + (hit ? ", drawn." : ", not drawn."); };
+    return "Your numbers: " + line.whites.map(function (n) { return said(n, draw.whites.indexOf(n) >= 0); }).join(" ") +
+      " " + ask.page.game.bonusName + " " + said(line.bonus, line.bonus === draw.bonus);
   }
 
   /** The answer: [what it won, what matched and what to know]. */
@@ -164,6 +178,6 @@
 
   global.DrawWatchDrawing = {
     PAGES: PAGES, read: read, refusal: refusal, fromPage: fromPage, fromSources: fromSources,
-    check: check, words: words, refusalWords: refusalWords, easternToday: easternToday, longDate: longDate
+    check: check, words: words, lineWords: lineWords, refusalWords: refusalWords, easternToday: easternToday, longDate: longDate
   };
 })(window);
