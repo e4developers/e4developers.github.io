@@ -134,5 +134,6 @@ html[data-device="ios"] .top a.get[href^="get"] { display: inline; }
 .state-facts p { margin-top: 8px; font-size: 16px; }
 .state-facts .src { color: var(--muted); font-size: 14px; }
 @media (min-width: 900px) { .state-facts { grid-template-columns: 1fr 1fr 1.2fr; } }
+.check-game .ball.sm { width: 30px; height: 30px; font-size: 13px; }
 .check-game .opts label { display: inline-flex; align-items: center; min-height: 44px; }
 .check-game .opts input[type="checkbox"] { width: 24px; height: 24px; margin: 0 10px 0 0; }

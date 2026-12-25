@@ -250,7 +250,8 @@
       var row = el("span", "balls");
       var text, isWin;
       if (game.digits) {
-        d.nums.forEach(function (n, i) { row.appendChild(ball(n, "sm " + game.cls, n === p.nums[i])); });
+        var any = sameDigits(p.nums, d.nums); // Any Order or Box: every digit is a match, in any place
+        d.nums.forEach(function (n, i) { row.appendChild(ball(n, "sm " + game.cls, any || n === p.nums[i])); });
         if (d.fireball != null) {
           var fb = el("span", "fb", "FIREBALL");
           fb.setAttribute("aria-hidden", "true");

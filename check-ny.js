@@ -213,7 +213,8 @@
       var row = el("span", "balls");
       var text, isWin;
       if (game.kind === "digits") {
-        d.nums.forEach(function (n, i) { row.appendChild(ball(n, "sm", d.nums[i] === p.nums[i])); });
+        var any = sameDigits(p.nums, d.nums); // Box: every digit is a match, in any place
+        d.nums.forEach(function (n, i) { row.appendChild(ball(n, "sm", any || n === p.nums[i])); });
         var wins = digitWins(p.nums, d);
         isWin = wins.length > 0;
         text = isWin
