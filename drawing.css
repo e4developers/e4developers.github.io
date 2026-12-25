@@ -1,0 +1,25 @@
+/* One drawing sent from the app (drawing.html). Builds on drawwatch.css and
+   check.css. */
+.dr { padding: 36px 0 56px; }
+.dr .wrap { max-width: 720px; }
+.dr h1 { font-size: clamp(34px, 6vw, 52px); }
+.dr h2 { font-size: clamp(22px, 3.4vw, 28px); }
+.dr .day { color: var(--text-soft); font-size: 19px; margin-top: 8px; }
+.dr .box { margin-top: 22px; }
+.dr .balls { display: flex; flex-wrap: wrap; gap: 8px; }
+.dr .box .balls { margin-bottom: 4px; }
+.dr .box .note { color: var(--text); font-weight: 700; margin-top: 10px; }
+.dr .checker { margin-top: 32px; }
+.dr #ranges { margin-top: 12px; }
+.dr .opts:has(label[hidden]):not(:has(label:not([hidden]))) { display: none; }
+.dr .opts label[hidden] { display: none; }
+.dr .go { font: inherit; font-weight: 700; min-height: 48px; }
+.dr #answer { margin-top: 26px; }
+.dr #answer .err { color: #B00020; font-weight: 700; }
+.dr #answer h3 { font-size: clamp(26px, 5vw, 36px); margin-top: 16px; }
+.dr #answer h3.won { color: var(--money); }
+.dr #answer p { margin-top: 8px; max-width: 56ch; }
+.dr .app { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); }
+.dr .more { margin-top: 20px; }
+.dr .more a, .dr .app a { display: inline-block; padding: 10px 0; }
+.dr .plain { margin-top: 16px; padding: 12px 20px; min-height: 48px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--card); color: var(--text); font-weight: 700; }

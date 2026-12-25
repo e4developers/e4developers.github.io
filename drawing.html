@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- The Worker puts the game and the date of the drawing in these (worker.js, withDrawing). -->
+<title>Check your numbers in one drawing | DrawWatch</title>
+<meta name="description" content="See the winning numbers of one Powerball or Mega Millions drawing and check your own numbers. Nothing to install.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#F5F5F2">
+<meta property="og:title" content="Did your numbers win?">
+<meta property="og:description" content="See the winning numbers of this drawing and check your own. Nothing to install.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DrawWatch">
+<meta property="og:image" content="https://drawwatch.app/img/drawwatch/og-drawing.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Did your numbers win? See this drawing and check your own numbers.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://drawwatch.app/img/drawwatch/og-drawing.png">
+<link rel="icon" type="image/png" href="img/drawwatch/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Unbounded:wght@700&display=swap">
+<link rel="stylesheet" href="drawwatch.css">
+<link rel="stylesheet" href="check.css">
+<link rel="stylesheet" href="drawing.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="top-brand" href="drawwatch.html"><img src="img/drawwatch/icon-192.png" alt="" width="32" height="32">DrawWatch</a>
+    <nav aria-label="Site"><a href="check-lottery-ticket-online">Check a ticket</a></nav>
+  </div>
+</header>
+
+<main id="main" class="dr">
+  <div class="wrap">
+    <h1 id="title">Did your numbers win?</h1>
+    <p class="day" id="day" hidden></p>
+
+    <p class="box" id="loading">Loading the numbers&hellip;</p>
+    <noscript><p class="box">Turn on JavaScript to see this drawing, or check your state lottery's site.</p></noscript>
+
+    <div class="box" id="missing" role="status" hidden>
+      <p id="missing-words"></p>
+      <button class="plain" type="button" id="again" hidden>Try again</button>
+    </div>
+
+    <div id="ready" hidden>
+      <div class="box" id="drawn"></div>
+      <section class="checker" aria-labelledby="check-title">
+        <h2 id="check-title">Did your numbers win?</h2>
+        <form id="checker" novalidate>
+          <div class="picks">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" data-white aria-label="Number 1" aria-describedby="ranges">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" data-white aria-label="Number 2" aria-describedby="ranges">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" data-white aria-label="Number 3" aria-describedby="ranges">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" data-white aria-label="Number 4" aria-describedby="ranges">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" data-white aria-label="Number 5" aria-describedby="ranges">
+            <span class="plus" aria-hidden="true">+</span>
+            <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" class="bonus" data-bonus aria-label="Bonus ball" aria-describedby="ranges">
+          </div>
+          <p class="check-fine" id="ranges"></p>
+          <div class="opts">
+            <label id="opt-power" hidden><input type="checkbox" id="power"> I added Power Play</label>
+            <label id="opt-times" hidden>Multiplier printed on your line
+              <select id="times">
+                <option value="">Not sure</option>
+                <option value="2">2×</option>
+                <option value="3">3×</option>
+                <option value="4">4×</option>
+                <option value="5">5×</option>
+                <option value="10">10×</option>
+              </select>
+            </label>
+          </div>
+          <button class="go" type="submit">Check my numbers</button>
+        </form>
+        <div id="answer" aria-live="polite"></div>
+        <p class="app" id="app" hidden>DrawWatch can check your tickets in every drawing for you. It's free, with no account. <a href="get?c=share_drawing" rel="nofollow">Get the app</a></p>
+      </section>
+      <p class="check-fine"><span id="double" hidden>This page checks the main drawing, not Double Play. </span>Your numbers are checked on this page and aren't sent anywhere. Prizes follow the national prize chart. California pays different amounts, and some prizes can differ. Confirm any win with your state lottery. DrawWatch isn't affiliated with any lottery. If gambling stops being fun, call or text 1-800-MY-RESET (1-800-697-3738).</p>
+    </div>
+
+    <p class="more"><a id="more" href="check-lottery-ticket-online">Check a lottery ticket online</a></p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a href="drawwatch.html">DrawWatch</a>
+      <a href="check-lottery-ticket-online">Check a ticket online</a>
+      <a href="what-if">What if you had played every drawing</a>
+      <a href="privacy-policy.html">Privacy policy</a>
+      <a href="terms-of-service.html">Terms of service</a>
+    </nav>
+    <p class="fine">Powerball and Mega Millions are trademarks of their owners. Please play responsibly. &copy; 2026 E4 Developers.</p>
+  </div>
+</footer>
+<!--dw:drawing-->
+<script src="what-if-math.js"></script>
+<script src="drawing.js"></script>
+<script src="drawing-page.js"></script>
+</body>
+</html>
