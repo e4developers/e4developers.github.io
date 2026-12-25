@@ -1,5 +1,7 @@
 /* Number checker for the New York game pages: check-take-5-numbers,
- * check-ny-lotto-numbers, check-ny-numbers and check-win-4-numbers.
+ * check-ny-lotto-numbers, check-ny-numbers and check-win-4-numbers, and for
+ * check-ny-lottery-ticket-without-account, which holds several games: each
+ * [data-game] block is its own checker.
  * Results come from New York State's open data (data.ny.gov), which allows
  * reads from any site. New York sets Take 5 and Lotto prizes per drawing and
  * that data has no amounts, so those pages say what was matched and where to
@@ -42,13 +44,12 @@
     }
   };
 
-  var main = document.querySelector("main[data-game]");
-  if (!main) return;
-  var game = GAMES[main.getAttribute("data-game")];
+  function start(root) {
+  var game = GAMES[root.getAttribute("data-game")];
   if (!game) return;
-  var latestBox = document.getElementById("latest");
-  var form = document.getElementById("checker");
-  var out = document.getElementById("results");
+  var latestBox = root.querySelector(".latest");
+  var form = root.querySelector("form");
+  var out = root.querySelector("#results, .results");
   var draws = null;
 
   function money(n) { return "$" + n.toLocaleString("en-US"); }
@@ -222,4 +223,7 @@
   });
 
   load();
+  }
+
+  document.querySelectorAll("[data-game]").forEach(start);
 })();

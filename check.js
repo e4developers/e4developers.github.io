@@ -1,6 +1,7 @@
 /* Number checker for check-powerball-numbers.html,
- * check-mega-millions-numbers.html and check-lottery-ticket-online.html, which
- * holds both games: each [data-game] block is its own checker. Results come from New York State's open
+ * check-mega-millions-numbers.html, and the pages that hold several games
+ * (check-lottery-ticket-online.html and the two "without account" pages): each
+ * [data-game] block is its own checker. Results come from New York State's open
  * data (data.ny.gov), which allows reads from any site. Prize amounts are the
  * national prize chart; the page tells people to confirm with their lottery. */
 (function () {
@@ -159,7 +160,8 @@
   var blocks = document.querySelectorAll("[data-game]");
   blocks.forEach(start);
 
-  // Two games on one page: buttons show one at a time. Without this script both show.
+  // Several games on one page: buttons show one at a time. Without this script all
+  // show. "#mega-millions" in the address opens that game, else the first one.
   var picker = document.querySelector(".game-pick");
   if (!picker) return;
   var buttons = picker.querySelectorAll("[data-pick]");
@@ -171,5 +173,7 @@
     b.addEventListener("click", function () { pick(b.getAttribute("data-pick")); });
   });
   picker.hidden = false;
-  pick(location.hash === "#mega-millions" ? "mega-millions" : "powerball");
+  var asked = location.hash.slice(1);
+  var known = [].some.call(buttons, function (b) { return b.getAttribute("data-pick") === asked; });
+  pick(known ? asked : buttons[0].getAttribute("data-pick"));
 })();

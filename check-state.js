@@ -1,8 +1,10 @@
 /* Number checker for the Texas, Pennsylvania, Lotto America and
  * Millionaire for Life pages (check-texas-*-numbers, check-lotto-texas-numbers,
  * check-pa-cash-5-numbers, check-lotto-america-numbers,
- * check-millionaire-for-life-numbers). It makes no requests: drawwatch.app's
- * Worker writes the latest drawings into the page (<script id="draws">), from
+ * check-millionaire-for-life-numbers), and for the two "without account" pages,
+ * which hold several games: each [data-game] block is its own checker. It makes
+ * no requests: drawwatch.app's Worker writes the latest drawings into the block
+ * (<script type="application/json">), from
  * the same results server the app reads. Without them (the github.io copy,
  * or a failed read) the checker says to use the app. Prizes match the app's
  * game specs (lib/core/games); amounts set per drawing come with the
@@ -117,17 +119,23 @@
   };
   var SESSIONS = { morning: "Morning", day: "Day", evening: "Evening", night: "Night" };
 
-  var main = document.querySelector("main[data-game]");
-  if (!main) return;
-  var game = GAMES[main.getAttribute("data-game")];
+  function paid(d, key) { return d.prizes && d.prizes[key] > 0 ? d.prizes[key] : 0; }
+  /* Cents as "$1,738" or "$1,738.50". */
+  function money(cents) {
+    var whole = Math.floor(cents / 100), rest = cents % 100;
+    return "$" + whole.toLocaleString("en-US") + (rest ? "." + (rest < 10 ? "0" : "") + rest : "");
+  }
+
+  function start(root) {
+  var game = GAMES[root.getAttribute("data-game")];
   if (!game) return;
-  var form = document.getElementById("checker");
-  var out = document.getElementById("results");
-  var addon = document.getElementById("addon");
+  var form = root.querySelector("form");
+  var out = root.querySelector("#results, .results");
+  var addon = root.querySelector("#addon");
   var draws = readDraws();
 
   function readDraws() {
-    var node = document.getElementById("draws");
+    var node = root.querySelector('script[type="application/json"]');
     if (!node) return [];
     try {
       var data = JSON.parse(node.textContent);
@@ -135,12 +143,6 @@
     } catch (e) {
       return [];
     }
-  }
-  function paid(d, key) { return d.prizes && d.prizes[key] > 0 ? d.prizes[key] : 0; }
-  /* Cents as "$1,738" or "$1,738.50". */
-  function money(cents) {
-    var whole = Math.floor(cents / 100), rest = cents % 100;
-    return "$" + whole.toLocaleString("en-US") + (rest ? "." + (rest < 10 ? "0" : "") + rest : "");
   }
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -278,4 +280,7 @@
       if (i.value.length >= size && all[idx + 1]) all[idx + 1].focus();
     });
   });
+  }
+
+  document.querySelectorAll("[data-game]").forEach(start);
 })();
