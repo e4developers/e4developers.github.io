@@ -87,13 +87,21 @@
   }
   blank([], [], null);
   document.getElementById("print").addEventListener("click", function () { window.print(); });
-  if (!P || !location.hash) return;
-  P.readPool(location.hash).then(function (pool) {
-    if (!pool) return;
-    document.getElementById("f-name").textContent = pool.name;
-    document.getElementById("f-game").textContent = pool.game;
-    blank(pool.members, pool.lines, pool);
-  });
+  function load() {
+    var hash = location.hash;
+    document.getElementById("f-name").textContent = "";
+    document.getElementById("f-game").textContent = "";
+    blank([], [], null);
+    if (!P || !hash) return;
+    P.readPool(hash).then(function (pool) {
+      if (!pool || hash !== location.hash) return;
+      document.getElementById("f-name").textContent = pool.name;
+      document.getElementById("f-game").textContent = pool.game;
+      blank(pool.members, pool.lines, pool);
+    });
+  }
+  window.addEventListener("hashchange", load);
+  load();
 })();
 </script>
 </body>

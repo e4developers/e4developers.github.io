@@ -96,71 +96,79 @@
 <footer><a href="lottery-pool-split-calculator">Split a prize</a> · <a href="drawwatch.html">About DrawWatch</a> · <a href="pool-sheet">Office pool sheet</a> · <a href="privacy-policy.html">Privacy</a></footer>
 <script src="pool-view.js"></script>
 <script>
-/* "Open this pool in the app": a link to the pool's other address, which the
-   phone hands to DrawWatch when it is installed. When this page opens instead,
-   it didn't, so only the copy and paste way is left. */
-(function () {
-  var P = window.DrawWatchPool, open = document.getElementById("open");
-  var phone = document.documentElement.getAttribute("data-device") !== "desktop";
-  // A browser can hold an older pool-view.js for some minutes after an update.
-  if (!P || !P.openInApp || !phone || !location.hash) return;
-  if (P.cameFromOpen(location)) {
-    document.getElementById("how").textContent = "The app didn't open. " + document.getElementById("how").textContent;
-    return;
-  }
-  open.href = P.openInApp(location);
-  open.hidden = false;
-  document.getElementById("how").textContent = "Or copy this link, then in the app open Pools, tap the menu, choose \"Add a shared pool\" and tap Paste.";
-})();
-/* Copies the whole link, pool included, on this phone only. */
-(function () {
-  var button = document.getElementById("copy"), note = document.getElementById("copied");
-  if (!location.hash || !navigator.clipboard) { button.hidden = true; return; }
-  button.addEventListener("click", function () {
-    navigator.clipboard.writeText("https://drawwatch.app/pool" + location.hash).then(function () {
-      note.textContent = "Copied";
-    }, function () {
-      note.textContent = "Couldn't copy. Press and hold the address bar to copy it.";
-    });
-  });
-})();
-/* Shows the pool in the link. Without one, or in an older browser, the
-   plain words above stay. */
 (function () {
   var P = window.DrawWatchPool;
-  if (!P || !location.hash) return;
-  P.readPool(location.hash).then(function (pool) {
-    if (!pool) return;
-    var $ = function (id) { return document.getElementById(id); };
-    $("title").textContent = pool.name || pool.game + " pool";
-    var sub = [pool.game, pool.lines.length === 1 ? "1 line" : pool.lines.length + " lines"];
-    if (pool.members.length) sub.push(pool.members.length === 1 ? "1 person" : pool.members.length + " people");
-    if (pool.draws === 0) sub.push("every drawing");
-    else if (pool.draws) sub.push(pool.draws === 1 ? "1 drawing" : pool.draws + " drawings");
-    $("sub").textContent = sub.join(" · ");
-    var r = pool.result;
-    if (r) {
-      $("day").textContent = P.dayWords(r.date, r.session);
-      $("drawn").appendChild(P.resultBalls(pool));
-      r.words.forEach(function (w) { $("said").appendChild(P.el("p", "said", w)); });
-      $("latest").hidden = false;
-    }
-    $("lines-title").textContent = pool.lines.length === 1 ? "Our line" : "Our " + pool.lines.length + " lines";
-    pool.lines.forEach(function (line, i) {
-      var li = P.el("li");
-      li.appendChild(P.el("span", "n", i + 1));
-      li.appendChild(P.lineBalls(pool, line));
-      li.setAttribute("aria-label", "Line " + (i + 1) + ": " + P.lineWords(pool, line));
-      $("lines").appendChild(li);
+  if (!P) return;
+  var $ = function (id) { return document.getElementById(id); };
+  var button = $("copy"), note = $("copied"), open = $("open");
+  var initial = $("how").textContent, revision = 0, shown = "";
+  button.addEventListener("click", function () {
+    var id = revision;
+    if (!shown || shown !== location.hash || !navigator.clipboard) return;
+    navigator.clipboard.writeText("https://drawwatch.app/pool" + shown).then(function () {
+      if (id === revision) note.textContent = "Copied";
+    }, function () {
+      if (id === revision) note.textContent = "Couldn't copy. Press and hold the address bar to copy it.";
     });
-    if (pool.members.length) {
-      $("who").textContent = pool.members.join(", ");
-      $("who-card").hidden = false;
-    }
-    $("sheet").href = "pool-sheet" + location.hash;
-    $("plain").hidden = true;
-    $("view").hidden = false;
   });
+  function load() {
+    var hash = location.hash, id = ++revision;
+    shown = "";
+    note.textContent = "";
+    $("how").textContent = initial;
+    $("view").hidden = $("latest").hidden = $("who-card").hidden = true;
+    $("plain").hidden = false;
+    ["lines", "drawn", "said", "who", "title", "sub", "day"].forEach(function (name) {
+      $(name).textContent = "";
+    });
+    button.hidden = open.hidden = true;
+    open.removeAttribute("href");
+    $("sheet").href = "pool-sheet";
+    if (!hash) return;
+    if (P.openInApp && document.documentElement.getAttribute("data-device") !== "desktop") {
+      if (P.cameFromOpen(location)) $("how").textContent = "The app didn't open. " + initial;
+      else {
+        open.href = P.openInApp(location);
+        open.hidden = false;
+        $("how").textContent = "Or copy this link, then in the app open Pools, tap the menu, choose \"Add a shared pool\" and tap Paste.";
+      }
+    }
+    P.readPool(hash).then(function (pool) {
+      if (!pool || id !== revision || hash !== location.hash) return;
+      shown = hash;
+      button.hidden = !navigator.clipboard;
+      $("title").textContent = pool.name || pool.game + " pool";
+      var sub = [pool.game, pool.lines.length === 1 ? "1 line" : pool.lines.length + " lines"];
+      if (pool.members.length) sub.push(pool.members.length === 1 ? "1 person" : pool.members.length + " people");
+      if (pool.draws === 0) sub.push("every drawing");
+      else if (pool.draws) sub.push(pool.draws === 1 ? "1 drawing" : pool.draws + " drawings");
+      $("sub").textContent = sub.join(" · ");
+      var r = pool.result;
+      if (r) {
+        $("day").textContent = P.dayWords(r.date, r.session);
+        $("drawn").appendChild(P.resultBalls(pool));
+        r.words.forEach(function (w) { $("said").appendChild(P.el("p", "said", w)); });
+        $("latest").hidden = false;
+      }
+      $("lines-title").textContent = pool.lines.length === 1 ? "Our line" : "Our " + pool.lines.length + " lines";
+      pool.lines.forEach(function (line, i) {
+        var li = P.el("li");
+        li.appendChild(P.el("span", "n", i + 1));
+        li.appendChild(P.lineBalls(pool, line));
+        li.setAttribute("aria-label", "Line " + (i + 1) + ": " + P.lineWords(pool, line));
+        $("lines").appendChild(li);
+      });
+      if (pool.members.length) {
+        $("who").textContent = pool.members.join(", ");
+        $("who-card").hidden = false;
+      }
+      $("sheet").href = "pool-sheet" + hash;
+      $("plain").hidden = true;
+      $("view").hidden = false;
+    });
+  }
+  window.addEventListener("hashchange", load);
+  load();
 })();
 </script>
 </body>

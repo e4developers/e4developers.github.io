@@ -156,13 +156,15 @@
       row.appendChild(el("span", "sr", "Drawn: " + d.whites.join(", ") + ", " + game.bonusName + " " + d.bonus + "."));
       li.appendChild(row);
       var what = hits + (hits === 1 ? " number" : " numbers") + (bonusHit ? " + " + game.bonusName : "");
-      li.appendChild(el("span", "r", base ? what + ": " + prizeText(base, d) : what + ": no prize"));
+      var main = game === GAMES.powerball ? "Main drawing only. " : "";
+      li.appendChild(el("span", "r", main + what + ": " + (base ? prizeText(base, d) : "no prize")));
       if (base) wins++;
       list.appendChild(li);
     });
-    say(wins
+    var scope = game === GAMES.powerball ? "Main drawing only. Check Double Play separately. " : "";
+    say(scope + (wins
       ? "Your numbers won in " + wins + " of the last " + draws.length + " drawings. Confirm any win with your state lottery before you throw a ticket away."
-      : "No prize in the " + draws.length + " drawings listed here. Keep your ticket if one of its dates is not in this list.", "sum");
+      : "No prize in the " + draws.length + " drawings listed here. Keep your ticket if one of its dates is not in this list."), "sum");
     body.appendChild(list);
   });
 

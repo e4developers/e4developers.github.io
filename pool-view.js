@@ -165,7 +165,9 @@
     var row = el("div", "balls");
     var r = pool.result, match = r && !pool.look.digits;
     line.whites.forEach(function (n) {
-      row.appendChild(ball(n, "", match && r.whites.indexOf(n) < 0));
+      var extra = match && pool.look.drawnBonus && n === r.bonus;
+      row.appendChild(ball(n, extra ? pool.look.cls : "", match && !extra && r.whites.indexOf(n) < 0,
+        extra ? pool.look.drawnBonus : null));
     });
     if (line.bonus != null && pool.look.bonus) {
       row.appendChild(ball(line.bonus, pool.look.cls, match && line.bonus !== r.bonus, pool.look.bonus));

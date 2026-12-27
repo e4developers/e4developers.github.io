@@ -121,6 +121,9 @@
   function hideResult() {
     run++;
     shown = null;
+    linkBox.value = "";
+    linkBox.hidden = true;
+    said.textContent = "";
     result.hidden = true;
     details.hidden = true;
     about.hidden = false;
@@ -129,6 +132,7 @@
 
   /** Plays [line] up to [to] (a link's last day), or up to yesterday. [ask] moves focus to the answer. */
   function play(line, to, ask) {
+    hideResult();
     var g = game, mine = ++run, end = yesterday();
     if (to && to < end) end = to;
     status.textContent = "Playing every drawing\u2026";
@@ -242,8 +246,11 @@
 
   function url() { return "https://drawwatch.app/what-if" + L.write(shown.game, shown.line, shown.last); }
   function copy() {
+    if (!shown) return;
+    var id = run;
     var link = url();
     function byHand() {
+      if (id !== run) return;
       linkBox.hidden = false;
       linkBox.value = link;
       linkBox.focus();
@@ -251,10 +258,13 @@
       said.textContent = "Copy the link from the box.";
     }
     if (!navigator.clipboard || !navigator.clipboard.writeText) { byHand(); return; }
-    navigator.clipboard.writeText(link).then(function () { said.textContent = "Link copied. It opens this same result."; }, byHand);
+    navigator.clipboard.writeText(link).then(function () { if (id === run) said.textContent = "Link copied. It opens this same result."; }, byHand);
   }
   function save() {
+    if (!shown) return;
+    var id = run;
     window.DrawWatchReplayPicture.make(shown).then(function (blob) {
+      if (id !== run) return;
       var a = el("a");
       a.href = URL.createObjectURL(blob);
       a.download = "what-if.png";
@@ -263,14 +273,16 @@
       a.remove();
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
       said.textContent = "Picture saved to your downloads.";
-    }).catch(function () { said.textContent = "The picture could not be made. The link still works."; });
+    }).catch(function () { if (id === run) said.textContent = "The picture could not be made. The link still works."; });
   }
   function send() {
+    if (!shown) return;
     var r = shown, words = W.share(r) + "\n" + url();
     window.DrawWatchReplayPicture.make(r).then(function (blob) {
+      if (r !== shown) return;
       return navigator.share({ files: [new File([blob], "what-if.png", { type: "image/png" })], text: words });
     }).catch(function (e) {
-      if (e && e.name === "AbortError") return; // closed the share sheet
+      if (r !== shown || (e && e.name === "AbortError")) return;
       said.textContent = "Sharing did not open. Copy the link instead.";
     });
   }
@@ -284,6 +296,7 @@
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
+    hideResult();
     var line = typed();
     if (line) play(line, null, true);
   });
@@ -308,10 +321,13 @@
   boxes.forEach(function (i, k) {
     i.addEventListener("focus", function () { i.select(); });
     i.addEventListener("input", function (e) {
+      hideResult();
+      if (location.hash) window.history.replaceState(null, "", location.pathname);
       if (i.value.length >= 2 && e.inputType !== "deleteContentBackward" && boxes[k + 1] && !boxes[k + 1].value) boxes[k + 1].focus();
     });
   });
   $("wi-more").addEventListener("click", function () {
+    if (!shown) return;
     prizes(shown, true);
     $("wi-prizes-title").focus();
   });
@@ -327,6 +343,7 @@
 
   /** Opens what the address says: a result, or an empty form. */
   function open() {
+    hideResult();
     var link = L.read(location.hash);
     if (!link) {
       choose(game);

@@ -30,7 +30,7 @@
 <main class="legal">
   <div class="wrap narrow">
     <h1>Privacy policy</h1>
-    <p class="updated">Effective and last updated December 14, 2026. Applies to DrawWatch on Android and iPhone, all versions, and to this website.</p>
+    <p class="updated">Effective and last updated December 26, 2026. Applies to DrawWatch on Android and iPhone, all versions, and to this website.</p>
 
     <p style="margin-top:24px">DrawWatch is a lottery ticket checker made by E4 Developers ("we", "us"). This policy explains what the app keeps on your phone, what it sends, who receives it, and the choices you have.</p>
 
@@ -70,8 +70,8 @@
       <li>Our server doesn't store the photo. Anthropic processes it for us under its commercial terms: it doesn't use it to train its models, and it deletes it within 30 days. If its safety systems flag a request, it may keep it longer, up to 2 years, as described in Anthropic's privacy policy.</li>
       <li>If you choose "Read on this phone only", or turn off "Double-check scans online" in You &gt; Games &amp; scanning, or you're offline, the photo never leaves your phone. Reading on the phone uses Google ML Kit, which runs on your device.</li>
       <li>To check that scan and ad-reward requests come from the real DrawWatch app, the app gets a short-lived token from Google Firebase App Check, which uses Google Play Integrity on Android and Apple's App Attest on iPhone. These services check the app and the device. They don't receive your photo or your tickets.</li>
-      <li>To limit use, our server counts how many photos each install sends per day, using a random ID the app makes and a scrambled (hashed) form of your IP address. Past the daily limit, your phone reads tickets on its own. The counts are deleted after 2 days.</li>
-      <li>Past the daily limit, you can choose to watch a short ad for a few more double-checks. Only then does the app give that ad the same random ID and a one-time code. Google AdMob sends our server a signed confirmation that the ad was watched, and our server records it with the daily counts to add the double-checks. These records are also deleted after 2 days.</li>
+      <li>To limit use, our server counts how many photos each install sends per day, using a random ID the app makes and a scrambled (hashed) form of your IP address. Past the daily limit, your phone reads tickets on its own. Each count expires after 48 hours. Our server removes expired records during cleanup, which can take longer if a scheduled cleanup is delayed.</li>
+      <li>Past the daily limit, you can choose to watch a short ad for a few more double-checks. Only then does the app give that ad the same random ID and a one-time code. Google AdMob sends our server a signed confirmation that the ad was watched, and our server records it with the daily counts to add the double-checks. These records also expire after 48 hours and are removed during cleanup.</li>
       <li>Versions before 2.0 never sent photos anywhere.</li>
     </ul>
 
@@ -84,7 +84,7 @@
     <p>If the app crashes, Firebase Crashlytics (Google) receives a report: what went wrong, the device model, the operating system and app versions, and a random installation ID. It doesn't include your tickets.</p>
 
     <h3>Usage statistics</h3>
-    <p>Firebase Analytics (Google) receives app opens, sessions and a few events. For example: "a win was found" with the game's name; how a scan went, such as how long it took to save and how many numbers you changed, as counts; whether your phone's reading and the AI's reading agreed; and which ad spots showed ads and what they earned. It never receives your numbers, dates or photos. Versions before 2.0 also sent the smallest possible prize amount with the win event; 2.0 doesn't. It uses an app-instance ID and, on Android, may use the advertising ID. It may also record the link that led to your install, such as a campaign code in a download link. We use these statistics only as totals, to see which parts of the app are used and to fix problems.</p>
+    <p>Firebase Analytics (Google) receives app opens, sessions and a few events. When you check a ticket line, the app can report the game, whether the line won or lost and the number of days since the drawing. Other examples include a win with the game's name, how a scan went, such as how long it took to save and how many numbers you changed, as counts, whether your phone's reading and the AI's reading agreed, and which ad spots showed ads and what they earned. It never receives your numbers, exact drawing dates or photos. Versions before 2.0 also sent the smallest possible prize amount with the win event, 2.0 doesn't. It uses an app-instance ID and, on Android, may use the advertising ID. It may also record the link that led to your install, such as a campaign code in a download link. We use these statistics only as totals, to see which parts of the app are used and to fix problems.</p>
 
     <h3>Ads</h3>
     <p>The app shows ads from Google AdMob. AdMob collects the advertising ID and app set ID, approximate location from your IP address, device information, and how you interact with ads. It uses them to show and measure ads and to prevent fraud.</p>
@@ -137,7 +137,7 @@
     <table>
       <thead><tr><th scope="col">Who</th><th scope="col">What</th><th scope="col">Why</th></tr></thead>
       <tbody>
-        <tr><td>Cloudflare (hosts our server and website)</td><td>IP address; scan photos in transit; request logs (up to 7 days); daily scan counts and ad-reward confirmations (2 days)</td><td>Running and securing the server, limiting use</td></tr>
+        <tr><td>Cloudflare (hosts our server and website)</td><td>IP address; scan photos in transit; request logs (up to 7 days); daily scan counts and ad-reward confirmations (48 hours until expiry, then removed during cleanup)</td><td>Running and securing the server, limiting use</td></tr>
         <tr><td>Anthropic</td><td>Cropped, masked scan photos, while online double-checks are on (only if you allow it; on by default on Android before version 2.0.16)</td><td>Reading the numbers on the ticket</td></tr>
         <tr><td>Google Firebase</td><td>Device token and alert topics, crash reports, usage statistics, installation IDs, App Check tokens</td><td>Alerts, fixing crashes, understanding use, confirming requests come from the real app</td></tr>
         <tr><td>Google Play Integrity (Android) and Apple App Attest (iPhone)</td><td>Information about the app and device, when you scan or earn extra scans</td><td>Confirming requests come from the real app</td></tr>
@@ -155,7 +155,7 @@
     <ul>
       <li>On your phone: until you delete it or uninstall the app.</li>
       <li>Automatic backup files: in the folder you chose, until you delete them there.</li>
-      <li>Our server: no personal data is stored, apart from the daily scan counts and ad-reward confirmations, which are deleted after 2 days, and Cloudflare's request logs, which are deleted within 7 days.</li>
+      <li>Our server: no personal data is stored, apart from the daily scan counts and ad-reward confirmations, which expire after 48 hours and are removed during cleanup, and Cloudflare's request logs, which are deleted within 7 days.</li>
       <li>Anthropic: scan photos are deleted within 30 days, unless flagged as described above.</li>
       <li>Google: according to Google's own retention settings and policies.</li>
       <li>Meta Audience Network on Android: according to Meta's own retention policies.</li>
@@ -177,6 +177,7 @@
 
     <h2>Children</h2>
     <p>DrawWatch is meant for adults 18 and over and isn't directed to children. We don't knowingly collect information from anyone under 18. If you believe a child has used the app and data was collected, contact us and we'll help remove it. If we learn that we collected personal information from a child under 13, we'll delete it.</p>
+    <p>Where required, the app asks a supported phone for an age range. The app keeps its decision on the device, outside ticket backups. It does not save a birth date or send the age range to our server. If the phone reports that you are under 18, the app restricts access and turns off ads, usage reporting and ticket alerts. You can use Check again to request a new answer. The restriction stays in place until the phone confirms you are an adult.</p>
 
     <h2>Security</h2>
     <p>Everything the app sends uses encrypted connections (HTTPS). Our data provider's key is kept on our server, never in the app. Automatic backup files are encrypted, and only your recovery code opens them. A backup file you save or share yourself isn't encrypted, so keep it somewhere private (see Backups). No method of storage or transfer is perfectly secure, but we keep what we collect to a minimum.</p>
