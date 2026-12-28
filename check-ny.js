@@ -52,7 +52,8 @@
   var out = root.querySelector("#results, .results");
   var draws = null;
 
-  function money(n) { return "$" + n.toLocaleString("en-US"); }
+  /* Dollars as "$1,738" or "$27.50". */
+  function money(n) { return "$" + n.toLocaleString("en-US", { minimumFractionDigits: n % 1 ? 2 : 0 }); }
   function el(tag, cls, text) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -176,7 +177,8 @@
     if (sameDigits(p, d.nums) && game.box[w]) {
       wins.push("Box " + money(boosted(game.box[w], d)));
       // Combination plays every order straight.
-      wins.push("Combination " + money(boosted(game.straight, d)));
+      wins.push("Combination " + money(boosted(game.straight, d)) + " (50 cents on each order)");
+      wins.push("Straight/Box " + money(boosted((exact ? game.straight : 0) + game.box[w], d)) + " ($1 play)");
     }
     var n = game.count;
     if (p[0] === d.nums[0] && p[1] === d.nums[1]) wins.push("Front pair " + money(boosted(game.pair, d)));
@@ -218,7 +220,7 @@
         var wins = digitWins(p.nums, d);
         isWin = wins.length > 0;
         text = isWin
-          ? "If you played it: " + wins.join(", ") + " per 50 cents"
+          ? "If you played it for 50 cents: " + wins.join(", ")
           : "No match for any bet";
       } else {
         var hits = d.nums.filter(function (n) { return p.nums.indexOf(n) >= 0; }).length;
@@ -238,7 +240,7 @@
     var confirm = " Confirm any win with the NY Lottery before you throw a ticket away.";
     say(!won ? "No prize in the " + draws.length + " drawings listed here. Keep your ticket if one of its dates is not in this list."
       : game.kind === "digits"
-        ? "Your digits match in " + won + " of the last " + draws.length + " drawings. What you won depends on how you played them: look for Straight, Box, Combination or a pair on your ticket." + confirm
+        ? "Your digits match in " + won + " of the last " + draws.length + " drawings. What you won depends on how you played them: look for Straight, Box, Straight/Box, Combination or a pair on your ticket." + confirm
         : "Your numbers won in " + won + " of the last " + draws.length + " drawings." + confirm, "sum");
     body.appendChild(list);
   });

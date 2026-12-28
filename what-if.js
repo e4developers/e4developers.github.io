@@ -355,6 +355,8 @@
     fault("");
     play(link.line, link.to, false);
   }
-  window.addEventListener("hashchange", open);
+  window.addEventListener("hashchange", function () {
+    if (location.hash !== "#main") open(); // "Skip to content" leaves the result alone.
+  });
   open();
 })();

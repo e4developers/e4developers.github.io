@@ -16,7 +16,9 @@
   var SET = "A prize set for that drawing";
 
   // Ball games: `prize(hits, bonusHit, drawing, addon)` says what a line won, or null.
-  // Digit games: `bets`, each prize per 50 cents played, and its FIREBALL prize per win.
+  // Digit games: `bets`, each prize per 50 cents played, and its FIREBALL prize per win;
+  // a combo pays what the straight bet above it does. `split` is the $1 play
+  // that is both the straight and the box bet.
   var GAMES = {
     txcashfive: {
       count: 5, max: 35, cls: "tx5",
@@ -59,11 +61,11 @@
       count: 12, max: 24, cls: "aon",
       prize: function (h, b, d) {
         if (h === 12 || h === 0) {
-          var c = paid(d, String(h));
-          var opposite = paid(d, String(12 - h));
-          if (c && opposite && c !== opposite) return "Top prize. Confirm the amount with the Texas Lottery.";
-          return c || opposite ? money(c || opposite) + " (top prize)" :
-            "Top prize, up to $250,000. Confirm the amount with the Texas Lottery.";
+          // 12 and 0 share one amount, in whole dollars. Anything else published can't be right.
+          var top = 25000000, c = paid(d, String(h)), opposite = paid(d, String(12 - h)), share = c || opposite;
+          return share && share <= top && share % 100 === 0 && (!c || !opposite || c === opposite)
+            ? money(share) + " (top prize)"
+            : "Top prize, up to " + money(top) + ". Confirm the amount with the Texas Lottery.";
         }
         var pays = { 11: 500, 1: 500, 10: 50, 2: 50, 9: 10, 3: 10, 8: 2, 4: 2 };
         return pays[h] ? money(pays[h] * 100) : null;
@@ -103,17 +105,18 @@
       }
     },
     txpick3: {
-      digits: 3, cls: "p3",
+      digits: 3, cls: "p3", split: "Exact/Any Order",
       bets: [
         { name: "Exact Order", kind: "straight", prize: 250, fb: 90 },
+        { name: "Combo", kind: "combo" },
         { name: "Any Order", kind: "box", prize: { 3: 80, 6: 40 }, fb: { 3: 30, 6: 15 } }
       ]
     },
     txdaily4: {
-      digits: 4, cls: "d4",
+      digits: 4, cls: "d4", split: "Straight/Box",
       bets: [
         { name: "Straight", kind: "straight", prize: 2500, fb: 675 },
-        { name: "Combo", kind: "combo", prize: 2500, fb: 675 },
+        { name: "Combo", kind: "combo" },
         { name: "Box", kind: "box", prize: { 4: 600, 6: 400, 12: 200, 24: 100 }, fb: { 4: 170, 6: 112, 12: 56, 24: 28 } },
         { name: "Front Pair", kind: "pair", at: 0, prize: 25, fb: 7 },
         { name: "Mid Pair", kind: "pair", at: 1, prize: 25, fb: 7 },
@@ -202,6 +205,7 @@
     return p[bet.at] === drawn[bet.at] && p[bet.at + 1] === drawn[bet.at + 1];
   }
   function betPrize(bet, p, withFireball) {
+    if (bet.kind === "combo") bet = game.bets[0]; // every order played straight
     var chart = withFireball ? bet.fb : bet.prize;
     return bet.kind === "box" ? chart[ways(p)] : chart;
   }
@@ -210,13 +214,14 @@
      pays the FIREBALL prize (the Texas Lottery's FIREBALL prize charts). */
   function digitWins(p, d, withFireball) {
     var wins = [];
-    // A $1 Straight/Box includes two 50-cent wagers. Combo is one
-    // Straight in each possible order, including FIREBALL replacements.
+    // The $1 split play includes two 50-cent wagers. Combo is one
+    // straight in each possible order, including FIREBALL replacements.
     var split = 0;
-    var combined = game.digits === 4 && ways(p) > 1;
+    var combined = ways(p) > 1;
     function add(bet, value, fire, count) {
       var cents = value * count * 100;
       wins.push((fire ? "FIREBALL " : "") + bet.name + " " + money(cents) +
+        (bet.kind === "combo" ? " (50 cents on each order)" : "") +
         (count > 1 ? " (" + count + " wins)" : ""));
       if (combined && (bet.kind === "box" || bet.kind === "straight")) split += cents;
     }
@@ -234,7 +239,7 @@
         if (n) add(bet, betPrize(bet, p, true), true, n);
       });
     }
-    if (split) wins.push("Straight/Box ($1 base play) " + money(split));
+    if (split) wins.push(game.split + " " + money(split) + " ($1 play" + (withFireball ? " plus FIREBALL" : "") + ")");
     return wins;
   }
 
@@ -276,7 +281,7 @@
         }
         var wins = digitWins(p.nums, d, withAddon);
         isWin = wins.length > 0;
-        text = isWin ? "If you played it, per 50 cents per wager unless marked: " + wins.join(", ") : "No match for any play" + (withAddon ? ", with or without FIREBALL" : "");
+        text = isWin ? "If you played it for 50 cents" + (withAddon ? " plus FIREBALL" : "") + ": " + wins.join(", ") : "No match for any play" + (withAddon ? ", with or without FIREBALL" : "");
       } else {
         var hits = d.nums.filter(function (n) { return p.nums.indexOf(n) >= 0; }).length;
         d.nums.forEach(function (n) { row.appendChild(ball(n, "sm" + (game.cls ? " " + game.cls : ""), p.nums.indexOf(n) >= 0)); });

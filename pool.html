@@ -125,6 +125,9 @@
     open.removeAttribute("href");
     $("sheet").href = "pool-sheet";
     if (!hash) return;
+    // The link can be copied whether or not this browser can read what is in it.
+    shown = hash;
+    button.hidden = !navigator.clipboard;
     if (P.openInApp && document.documentElement.getAttribute("data-device") !== "desktop") {
       if (P.cameFromOpen(location)) $("how").textContent = "The app didn't open. " + initial;
       else {
@@ -135,8 +138,6 @@
     }
     P.readPool(hash).then(function (pool) {
       if (!pool || id !== revision || hash !== location.hash) return;
-      shown = hash;
-      button.hidden = !navigator.clipboard;
       $("title").textContent = pool.name || pool.game + " pool";
       var sub = [pool.game, pool.lines.length === 1 ? "1 line" : pool.lines.length + " lines"];
       if (pool.members.length) sub.push(pool.members.length === 1 ? "1 person" : pool.members.length + " people");
