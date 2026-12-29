@@ -112,6 +112,7 @@ html[data-device="ios"] .top .get { display: none; }
 .ios-note strong { color: var(--text); }
 .ios-note span { color: var(--muted); font-size: 15px; }
 .cta-note { color: var(--muted); font-size: 15px; }
+.draw-only { margin-top: 18px; font-size: 16px; color: var(--text-soft); }
 
 /* A phone: the real screen in a plain dark frame */
 .device { background: #050506; border-radius: 46px; padding: 9px; box-shadow: 0 0 0 1px var(--line-strong), 0 40px 70px -30px rgba(14, 15, 17, 0.55), 0 16px 30px -18px rgba(14, 15, 17, 0.35); }
@@ -185,6 +186,8 @@ html[data-device="ios"] .top .get { display: none; }
 .closing .lead { color: var(--ink-muted); margin-top: 14px; max-width: 36ch; }
 .closing .balls { display: flex; gap: 12px; margin-bottom: 26px; }
 .closing .get-block { margin-top: 0; }
+.closing .draw-only { color: var(--ink-muted); }
+.closing .draw-only a { color: var(--ink-text); }
 .closing .qr { background: var(--card); }
 .closing .ios-note { background: var(--ink-surface); border-color: var(--ink-line); }
 .closing .ios-note strong { color: var(--ink-text); }
