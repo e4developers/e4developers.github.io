@@ -35,7 +35,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Unbounded:wght@700&display=swap">
 <link rel="stylesheet" href="drawwatch.css">
-<link rel="preload" as="image" href="img/drawwatch/phone-tickets.webp">
+<link rel="preload" as="image" href="img/drawwatch/app-tickets.webp">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -61,7 +61,7 @@
     { "@type": "Question", "name": "Does DrawWatch check scratch-offs?", "acceptedAnswer": { "@type": "Answer", "text": "No. DrawWatch checks draw-game tickets only. Instant prizes printed when you buy, like Take 5 Instant Win and Pennsylvania Quick Cash, aren't checked either." } },
     { "@type": "Question", "name": "Are the prize amounts official?", "acceptedAnswer": { "@type": "Answer", "text": "DrawWatch shows each game's standard prizes, including Power Play, the Mega Millions multiplier, All Star Bonus, Double Play, Extra! and FIREBALL. Some prizes, and every prize in California, are pari-mutuel: they're shared among that drawing's winners, so the amount can differ. DrawWatch says when an amount isn't known yet. Always confirm a win with your state lottery before you throw a ticket away." } },
     { "@type": "Question", "name": "Which states does it work in?", "acceptedAnswer": { "@type": "Answer", "text": "Powerball, Mega Millions, Lotto America and Millionaire for Life tickets from any state that sells them, plus state games from New York, Texas and Pennsylvania. For New York, Texas and Pennsylvania tickets, DrawWatch also fills in the claim deadline. For other states, you add the date your lottery gives you. Double Play and All Star Bonus are only sold in some states." } },
-    { "@type": "Question", "name": "What else does DrawWatch do?", "acceptedAnswer": { "@type": "Answer", "text": "Alerts when results are in and when a ticket wins. Jackpot alerts at an amount you pick. Claim reminders after a win. Home-screen widgets. What you spent and won each month. Number stats, What if replays against past drawings, a year recap and a take-home estimate after taxes. Encrypted automatic backups to a folder you choose, or a backup file you save yourself. A light or dark look." } },
+    { "@type": "Question", "name": "What else does DrawWatch do?", "acceptedAnswer": { "@type": "Answer", "text": "Tickets sorted into All, Waiting, Won and No win. Alerts when results are in and when a ticket wins. A drawing you can send to a friend. Jackpot alerts at an amount you pick. Claim reminders after a win. Home-screen widgets. What you spent and won each month. Number stats, What if replays against past drawings, a year recap and a take-home estimate after taxes. Encrypted automatic backups to a folder you choose, or a backup file you save yourself. A light or dark look." } },
     { "@type": "Question", "name": "What happens to my ticket photos?", "acceptedAnswer": { "@type": "Answer", "text": "Your phone reads the photo first. If you allow it, a cropped, partly masked copy goes to our AI provider for a second read. The app asks before the first scan that would send a photo. Masking may not remove every barcode or serial number. We don't store the photo. The provider deletes it within 30 days, unless it's flagged for a safety review. You can switch to reading on your phone only at any time." } },
     { "@type": "Question", "name": "Is DrawWatch on iPhone?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. DrawWatch is free on iPhone and Android." } },
     { "@type": "Question", "name": "Where can I get help with gambling?", "acceptedAnswer": { "@type": "Answer", "text": "If gambling stops being fun, free and confidential help is available. Call or text 1-800-MY-RESET (1-800-697-3738)." } }
@@ -112,9 +112,9 @@
         </div>
       </div>
       <div class="phones">
-        <div class="device side left"><img src="img/drawwatch/phone-scan.webp" width="720" height="1559" alt="Adding a ticket after a scan: the numbers filled in, Power Play on, 3 draws"></div>
-        <div class="device"><img src="img/drawwatch/phone-tickets.webp" width="720" height="1559" alt="The Tickets screen: tonight's $607M Powerball jackpot with a countdown, the last draw, and your tickets with a $21 win"></div>
-        <div class="device side right"><img src="img/drawwatch/phone-win.webp" width="720" height="1559" alt="A $21 win: matched 2 numbers and the Powerball, $7 prize times Power Play 3x"></div>
+        <div class="device side left"><img src="img/drawwatch/app-scan.webp" width="720" height="1558" alt="After a scan: the ticket with its three lines, Power Play and the draw date filled in, and the question Is this right?"></div>
+        <div class="device"><img src="img/drawwatch/app-tickets.webp" width="720" height="1558" alt="The Tickets screen: tonight's Powerball draw, and four tickets sorted by waiting, won and no win"></div>
+        <div class="device side right"><img src="img/drawwatch/app-win.webp" width="720" height="1558" alt="A Powerball win: matched 3 numbers and the Powerball, $100 prize times Power Play 2x is $200"></div>
       </div>
     </div>
   </section>
@@ -134,32 +134,32 @@
         </div>
         <div class="tabs" role="tablist" aria-label="Features" aria-orientation="vertical">
           <button class="tab" role="tab" id="tab-scan" aria-controls="stage" aria-selected="true" data-screen="0"><span class="t">Scan your ticket</span><span class="d">Take a photo, or pick one you already took. DrawWatch fills in every line, the add-ons and the draw dates, and rings anything it isn't sure of. You can also type the numbers in.</span></button>
-          <button class="tab" role="tab" id="tab-win" aria-controls="stage" aria-selected="false" tabindex="-1" data-screen="1"><span class="t">See what you won</span><span class="d">Each line shows what it matched and what it pays, with the math: <span class="money">$7 × 3 = $21</span>. Each printed ticket gets one card with every drawing on it and the total.</span></button>
+          <button class="tab" role="tab" id="tab-win" aria-controls="stage" aria-selected="false" tabindex="-1" data-screen="1"><span class="t">See what you won</span><span class="d">Each line shows what it matched and what it pays, with the math: <span class="money">$100 × 2 = $200</span>. Each printed ticket gets one card with every drawing on it and the total.</span></button>
           <button class="tab" role="tab" id="tab-draw" aria-controls="stage" aria-selected="false" tabindex="-1" data-screen="2"><span class="t">Watch the draw</span><span class="d">On draw night the balls drop one at a time and your numbers light up as they match. Or skip it and see results right away.</span></button>
-          <button class="tab" role="tab" id="tab-prizes" aria-controls="stage" aria-selected="false" tabindex="-1" data-screen="3"><span class="t">Prizes and add-ons</span><span class="d">Each drawing has its prize table, with the rows you matched. Power Play, Double Play, the Mega Millions multiplier, All Star Bonus, Extra! and FIREBALL are included.</span></button>
+          <button class="tab" role="tab" id="tab-prizes" aria-controls="stage" aria-selected="false" tabindex="-1" data-screen="3"><span class="t">Prizes and add-ons</span><span class="d">Power Play, Double Play, the Mega Millions multiplier, All Star Bonus, Extra! and FIREBALL are counted in. Each drawing has its prize table too, with the rows you matched.</span></button>
           <button class="tab" role="tab" id="tab-pools" aria-controls="stage" aria-selected="false" tabindex="-1" data-screen="4"><span class="t">Lottery pools</span><span class="d">Who's in, who paid and what each person gets, to the cent. Send the group a summary, the results or a link to the pool.</span></button>
           <button class="tab" role="tab" id="tab-stats" aria-controls="stage" aria-selected="false" tabindex="-1" data-screen="5"><span class="t">Number stats</span><span class="d">Which numbers come up most, which come up least, and which haven't come up in a while. Draws are random. Stats show the past, not the future.</span></button>
         </div>
         </div>
         <div class="stage" id="stage" role="tabpanel" aria-live="polite">
           <div class="device"><div class="screens">
-            <img class="on" src="img/drawwatch/phone-scan.webp" width="720" height="1559" alt="The ticket editor filled in from a scan, with one number ringed to check">
-            <img src="img/drawwatch/phone-win.webp" width="720" height="1559" loading="lazy" alt="A $21 win with the drawn numbers above your line">
-            <img src="img/drawwatch/phone-reveal.webp" width="720" height="1559" loading="lazy" alt="Draw night: four balls drawn, your three lines with matches ringed">
-            <img src="img/drawwatch/phone-draw.webp" width="720" height="1559" loading="lazy" alt="A draw page with your tickets and the prize table">
-            <img src="img/drawwatch/phone-pool.webp" width="720" height="1559" loading="lazy" alt="A Mega Millions pool: each person gets $6">
-            <img src="img/drawwatch/phone-stats.webp" width="720" height="1559" loading="lazy" alt="Hot, cold and longest-gap Powerball numbers">
+            <img class="on" src="img/drawwatch/app-scan.webp" width="720" height="1558" alt="After a scan: every line, Power Play and the draw date filled in, each with a Change button">
+            <img src="img/drawwatch/app-win.webp" width="720" height="1558" loading="lazy" alt="A win with the drawn numbers above your line">
+            <img src="img/drawwatch/app-reveal.webp" width="720" height="1558" loading="lazy" alt="Draw night: the drawn numbers, and your two lines with the matches ringed">
+            <img src="img/drawwatch/app-addons.webp" width="720" height="1558" loading="lazy" alt="A Texas Pick 3 ticket that won $180 with FIREBALL">
+            <img src="img/drawwatch/app-pool.webp" width="720" height="1558" loading="lazy" alt="A Powerball pool that won $200: each of five people gets $40">
+            <img src="img/drawwatch/app-stats.webp" width="720" height="1558" loading="lazy" alt="Every Powerball number, shaded by how often it came up, and pairs that came up together">
           </div></div>
         </div>
       </div>
 
       <div class="tour-cards" aria-label="Features">
-        <article class="tour-card"><h3>Scan your ticket</h3><p>One photo fills in every line, the add-ons and the draw dates. Anything unclear is ringed. Or type it in.</p><img src="img/drawwatch/crop-scan.webp" width="824" height="760" loading="lazy" alt="The ticket editor after a scan"></article>
-        <article class="tour-card"><h3>See what you won</h3><p>What each line matched and what it pays, with the math: <span class="money">$7 × 3 = $21</span>.</p><img src="img/drawwatch/crop-win.webp" width="824" height="1010" loading="lazy" alt="A $21 win"></article>
-        <article class="tour-card"><h3>Watch the draw</h3><p>The balls drop one at a time and your numbers light up. Or skip it.</p><img src="img/drawwatch/crop-reveal.webp" width="824" height="664" loading="lazy" alt="Draw night with matches ringed"></article>
-        <article class="tour-card"><h3>Prizes and add-ons</h3><p>Each drawing's prize table, with the rows you matched.</p><img src="img/drawwatch/crop-prizes.webp" width="824" height="588" loading="lazy" alt="The Powerball prize table"></article>
-        <article class="tour-card"><h3>Lottery pools</h3><p>Who paid what, and what each person gets, to the cent.</p><img src="img/drawwatch/crop-pool.webp" width="824" height="564" loading="lazy" alt="A pool: each person gets $6"></article>
-        <article class="tour-card"><h3>Number stats</h3><p>Which numbers come up most and least. Stats show the past, not the future.</p><img src="img/drawwatch/crop-stats.webp" width="824" height="804" loading="lazy" alt="Hot and cold Powerball numbers"></article>
+        <article class="tour-card"><h3>Scan your ticket</h3><p>One photo fills in every line, the add-ons and the draw dates. Anything unclear is ringed. Or type it in.</p><img src="img/drawwatch/card-scan.webp" width="824" height="1040" loading="lazy" alt="A ticket after a scan, its lines filled in"></article>
+        <article class="tour-card"><h3>See what you won</h3><p>What each line matched and what it pays, with the math: <span class="money">$100 × 2 = $200</span>.</p><img src="img/drawwatch/card-win.webp" width="824" height="1040" loading="lazy" alt="A Powerball win with the prize math"></article>
+        <article class="tour-card"><h3>Watch the draw</h3><p>The balls drop one at a time and your numbers light up. Or skip it.</p><img src="img/drawwatch/card-reveal.webp" width="824" height="1040" loading="lazy" alt="Draw night with matches ringed"></article>
+        <article class="tour-card"><h3>Prizes and add-ons</h3><p>Power Play, Double Play, FIREBALL and the rest are counted in.</p><img src="img/drawwatch/card-addons.webp" width="824" height="1040" loading="lazy" alt="A Texas Pick 3 win with FIREBALL"></article>
+        <article class="tour-card"><h3>Lottery pools</h3><p>Who paid what, and what each person gets, to the cent.</p><img src="img/drawwatch/card-pool.webp" width="824" height="1040" loading="lazy" alt="A pool: each person gets $40"></article>
+        <article class="tour-card"><h3>Number stats</h3><p>Which numbers come up most and least. Stats show the past, not the future.</p><img src="img/drawwatch/card-stats.webp" width="824" height="1040" loading="lazy" alt="Every Powerball number, shaded by how often it came up"></article>
       </div>
       <p class="swipe-hint">Swipe for more</p>
     </div>
@@ -200,7 +200,7 @@
         <details><summary>Does DrawWatch check scratch-offs?</summary><div><p>No. DrawWatch checks draw-game tickets only. Instant prizes printed when you buy, like Take 5 Instant Win and Pennsylvania Quick Cash, aren't checked either.</p></div></details>
         <details><summary>Are the prize amounts official?</summary><div><p>DrawWatch shows each game's standard prizes, including Power Play, the Mega Millions multiplier, All Star Bonus, Double Play, Extra! and FIREBALL. Some prizes, and every prize in California, are pari-mutuel: they're shared among that drawing's winners, so the amount can differ. DrawWatch says when an amount isn't known yet. Always confirm a win with your state lottery before you throw a ticket away.</p></div></details>
         <details><summary>Which states does it work in?</summary><div><p>Powerball, Mega Millions, Lotto America and Millionaire for Life tickets from any state that sells them, plus state games from New York, Texas and Pennsylvania. For New York, Texas and Pennsylvania tickets, DrawWatch also fills in the claim deadline. For other states, you add the date your lottery gives you. Double Play and All Star Bonus are only sold in some states.</p></div></details>
-        <details><summary>What else does DrawWatch do?</summary><div><p>Alerts when results are in and when a ticket wins. Jackpot alerts at an amount you pick. Claim reminders after a win. Home-screen widgets. What you spent and won each month. Number stats, What if replays against past drawings, a year recap and a take-home estimate after taxes. Encrypted automatic backups to a folder you choose, or a backup file you save yourself. A light or dark look.</p></div></details>
+        <details><summary>What else does DrawWatch do?</summary><div><p>Tickets sorted into All, Waiting, Won and No win. Alerts when results are in and when a ticket wins. A drawing you can send to a friend. Jackpot alerts at an amount you pick. Claim reminders after a win. Home-screen widgets. What you spent and won each month. Number stats, What if replays against past drawings, a year recap and a take-home estimate after taxes. Encrypted automatic backups to a folder you choose, or a backup file you save yourself. A light or dark look.</p></div></details>
         <details><summary>What happens to my ticket photos?</summary><div><p>Your phone reads the photo first. If you allow it, a cropped, partly masked copy goes to our AI provider for a second read. The app asks before the first scan that would send a photo. Masking may not remove every barcode or serial number. We don't store the photo. The provider deletes it within 30 days, unless it's flagged for a safety review. You can switch to reading on your phone only at any time. See the <a href="privacy-policy.html">privacy policy</a>.</p></div></details>
         <details><summary>Is DrawWatch on iPhone?</summary><div><p>Yes. DrawWatch is free on iPhone and Android.</p></div></details>
         <details><summary>Where can I get help with gambling?</summary><div><p>If gambling stops being fun, free and confidential help is available. Call or text 1-800-MY-RESET (1-800-697-3738).</p></div></details>
