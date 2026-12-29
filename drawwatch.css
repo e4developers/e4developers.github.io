@@ -52,13 +52,10 @@ p + p { margin-top: 12px; }
 .note { color: var(--muted); font-size: 15px; }
 .money { color: var(--money); font-family: var(--display); font-weight: 700; }
 
-/* Device-aware blocks: a script in <head> sets html[data-device] to
-   android, ios or desktop. Without it, the Google Play version shows. */
-.for-android, .for-ios, .for-desktop { display: none; }
-html:not([data-device]) .for-android,
-html[data-device="android"] .for-android { display: flex; }
-html[data-device="ios"] .for-ios { display: flex; }
-html[data-device="desktop"] .for-desktop { display: flex; }
+/* A script in <head> sets html[data-device] to android, ios or desktop.
+   Both store buttons show everywhere; the QR code only on a computer. */
+html:not([data-device="desktop"]) .for-desktop { display: none; }
+html[data-device="ios"] .badge.apple { order: -1; }
 
 /* Jackpot note: one line above the top bar while Mega Millions or Powerball is $500 million or more (written in by the drawwatch.app worker) */
 .jackpot-note { background: var(--ink); color: var(--ink-text); font-size: 15px; line-height: 1.4; }
@@ -100,7 +97,13 @@ html[data-device="ios"] .top .get { display: none; }
 .badge img { height: 56px; width: auto; }
 /* Apple's badge has no built-in margin; Google's does. Same visible height. */
 .badge.apple img { height: 54px; }
-.get-block { align-items: center; gap: 18px 22px; flex-wrap: wrap; margin-top: 32px; }
+.get-block { display: flex; align-items: center; gap: 18px 22px; flex-wrap: wrap; margin-top: 32px; }
+/* On a phone the two buttons fit side by side. */
+@media (max-width: 480px) {
+  .badge img { height: 48px; }
+  .badge.apple img { height: 46px; }
+  .get-block { column-gap: 12px; }
+}
 .qr { display: flex; align-items: center; gap: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 14px 18px 14px 14px; }
 .qr img { width: 112px; height: 112px; }
 .qr strong { display: block; color: var(--text); font-size: 16px; }

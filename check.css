@@ -48,7 +48,6 @@
 .check-cta { padding: 40px 0 56px; }
 .check-cta .box { display: grid; gap: 12px; }
 .check-cta h2 { font-size: clamp(24px, 3vw, 32px); }
-.check-cta a.go { justify-self: start; text-decoration: none; }
 .check-fine { color: var(--muted); font-size: 14px; margin-top: 18px; max-width: 80ch; }
 
 @media (min-width: 760px) {

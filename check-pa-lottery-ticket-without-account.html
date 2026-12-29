@@ -4,8 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
-/* Same device switch as drawwatch.html: Android gets the Play badge,
-   iPhone the App Store badge, desktop a QR code. */
+/* Same device switch as drawwatch.html. */
 (function () {
   var u = navigator.userAgent || "", d = "desktop";
   if (/Android/i.test(u)) d = "android";
@@ -277,18 +276,12 @@
       <div class="box">
         <h2>Have your next ticket checked for you</h2>
         <p>Take a photo of it in the DrawWatch app. It checks every drawing printed on the ticket and shows what each line won. Free, with ads. No account.</p>
-        <div class="get-block for-android">
-          <a class="badge" href="https://play.google.com/store/apps/details?id=com.numcheck.app&amp;referrer=utm_source%3Dweb_pa_noaccount%26utm_medium%3Dbutton%26utm_campaign%3Dticket_checks" rel="noopener"><img src="img/drawwatch/google-play-badge.png" alt="Get it on Google Play" width="564" height="168" loading="lazy"></a>
-        </div>
-        <div class="get-block for-desktop">
-          <div class="qr">
+        <div class="get-block">
+          <div class="qr for-desktop">
             <img src="img/drawwatch/qr-get.svg" alt="QR code that opens DrawWatch in your phone's app store" width="112" height="112" loading="lazy">
             <div><strong>Scan with your phone</strong><span>Opens DrawWatch in your phone's app store.</span></div>
           </div>
-          <a class="badge" href="https://play.google.com/store/apps/details?id=com.numcheck.app&amp;referrer=utm_source%3Dweb_pa_noaccount_desktop%26utm_medium%3Dbutton%26utm_campaign%3Dticket_checks" rel="noopener"><img src="img/drawwatch/google-play-badge.png" alt="Get it on Google Play" width="564" height="168" loading="lazy"></a>
-          <a class="badge apple" href="https://apps.apple.com/us/app/id6760988938" rel="noopener"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="120" height="40" loading="lazy"></a>
-        </div>
-        <div class="get-block for-ios">
+          <a class="badge" href="https://play.google.com/store/apps/details?id=com.numcheck.app&amp;referrer=utm_source%3Dweb_pa_noaccount%26utm_medium%3Dbutton%26utm_campaign%3Dticket_checks" rel="noopener"><img src="img/drawwatch/google-play-badge.png" alt="Get it on Google Play" width="564" height="168" loading="lazy"></a>
           <a class="badge apple" href="https://apps.apple.com/us/app/id6760988938" rel="noopener"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="120" height="40" loading="lazy"></a>
         </div>
       </div>

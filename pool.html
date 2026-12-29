@@ -4,8 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>
-/* Same device switch as drawwatch.html: Android gets the Play button,
-   iPhone gets the App Store badge, desktop a QR code. */
+/* Same device switch as drawwatch.html. */
 (function () {
   var u = navigator.userAgent || "", d = "desktop";
   if (/Android/i.test(u)) d = "android";
@@ -68,21 +67,17 @@
       <h1>Someone shared a lottery pool with you</h1>
       <p>This link opens their pool in the DrawWatch app: its lines, and how each draw went. Only the person who shared it can change it.</p>
     </div>
-    <div class="get-block for-android">
-      <a class="badge" href="https://play.google.com/store/apps/details?id=com.numcheck.app&amp;referrer=utm_source%3Dpool_invite%26utm_medium%3Dpool_page%26utm_campaign%3Doffice_pools" rel="noopener"><img src="img/drawwatch/google-play-badge.png" alt="Get it on Google Play" width="564" height="168"></a>
-    </div>
-    <div class="get-block for-ios">
-      <!-- The App Store page for lottery pools: App Store Connect counts its installs on its own. -->
-      <a class="badge apple" href="https://apps.apple.com/us/app/id6760988938?ppid=8d4ca7ac-e210-41a0-8e91-9fad7a173a88" rel="noopener"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="120" height="40"></a>
-    </div>
-    <div class="get-block for-desktop">
-      <div class="qr">
+    <div class="get-block">
+      <div class="qr for-desktop">
         <img src="img/drawwatch/qr-pool_invite.svg" alt="QR code that opens DrawWatch in your phone's app store" width="112" height="112">
         <div>
           <strong>Get DrawWatch on your phone</strong>
           <span>Scan with your phone's camera, then open this link on your phone to add the pool.</span>
         </div>
       </div>
+      <a class="badge" href="https://play.google.com/store/apps/details?id=com.numcheck.app&amp;referrer=utm_source%3Dpool_invite%26utm_medium%3Dpool_page%26utm_campaign%3Doffice_pools" rel="noopener"><img src="img/drawwatch/google-play-badge.png" alt="Get it on Google Play" width="564" height="168"></a>
+      <!-- The App Store page for lottery pools: App Store Connect counts its installs on its own. -->
+      <a class="badge apple" href="https://apps.apple.com/us/app/id6760988938?ppid=8d4ca7ac-e210-41a0-8e91-9fad7a173a88" rel="noopener"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="120" height="40"></a>
     </div>
     <div class="steps">
       <strong>Already have DrawWatch?</strong>
